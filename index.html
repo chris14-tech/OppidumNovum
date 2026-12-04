@@ -85,6 +85,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--brick)}
 .chart svg{display:block;width:100%;height:84px;margin-top:4px;background:#f6f2e8;border-radius:8px}
 .adv{display:grid;grid-template-columns:48px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.adv p{margin:2px 0 0;font-size:14px;color:var(--ink)}.adv small{color:var(--mute)}
 .grade{font:700 22px Fredoka,sans-serif;text-align:center;border-radius:10px;padding:4px 0}.g1,.g2{background:#e3f4dc;color:#2a7334}.g3,.g4{background:#fbf1d2;color:#8a6a0a}.g5,.g6{background:#fbe0dc;color:#b33a2c}.advSum{margin:0 0 8px}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);font-size:14px;justify-content:space-between}.chk input{margin-top:3px;width:18px;height:18px;flex:none}label.chk{justify-content:flex-start}.chk small{color:var(--mute)}
+h3.sub{font:700 16px Fredoka,sans-serif;margin:14px 0 4px}.mute{color:var(--mute);font-size:13px;margin:4px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.grid3 .btn{display:flex;flex-direction:column;font-size:13px;padding:6px 4px;min-height:44px}.grid3 small{font-weight:400;color:var(--mute)}
+.tblw{overflow-x:auto}.dtab{width:100%;border-collapse:collapse;font-size:13px}.dtab td,.dtab th{padding:4px 6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}.dtab td:first-child,.dtab th:first-child{text-align:left}
+.btn.dot{position:relative}.btn.dot::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#d4493a}
+.paper{font-family:Georgia,'Times New Roman',serif;color:#1d1d1b;background:#f7f3ea;padding:14px 16px;border-radius:6px}.mast{font:700 30px/1 Georgia,serif;text-align:center;border-bottom:3px double #1d1d1b;padding-bottom:6px;letter-spacing:.5px}
+.pdate{text-align:center;font-size:12px;border-bottom:1px solid #1d1d1b;padding:4px 0;margin-bottom:10px}.paper h3{font:700 22px/1.15 Georgia,serif;margin:0 0 8px}.pcols{columns:2 180px;column-gap:18px;font-size:14px;line-height:1.4}.pcols p{margin:0 0 8px;break-inside:avoid}
+.pbox{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;border-top:1px solid #1d1d1b;margin-top:8px;padding-top:8px;font-size:13px}
 .scens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}.scens button{text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font:14px/1.3 Rubik,sans-serif;min-height:44px}
 .scens b{display:block;font:700 15px Fredoka,sans-serif}.scens small{color:var(--mute)}
 #goal{position:fixed;left:8px;top:calc(max(8px,env(safe-area-inset-top)) + 80px);padding:10px 12px;width:min(270px,calc(100vw - 16px));font-size:13px}
@@ -109,7 +116,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--brick)}
     <div id="rci" title="Bedarf: Wohnen, Gewerbe, Industrie"><div><i id="dR" style="background:var(--res)"></i><em>W</em></div><div><i id="dC" style="background:var(--com)"></i><em>G</em></div><div><i id="dI" style="background:var(--ind)"></i><em>I</em></div></div>
   </div>
   <div id="speed" class="card"><button class="btn" data-s="0" aria-label="Pause">❚❚</button><button class="btn" data-s="1" aria-label="Normal">▶</button><button class="btn" data-s="2" aria-label="Schnell">▶▶</button><button class="btn" data-s="3" aria-label="Sehr schnell">▶▶▶</button></div>
-  <div id="side"><button class="btn card" id="bRotL" aria-label="Ansicht nach links drehen">⟲</button><button class="btn card" id="bRotR" aria-label="Ansicht nach rechts drehen">⟳</button><button class="btn card" id="bView">Ansicht: Normal</button><button class="btn card" id="bBudget">Finanzen</button><button class="btn card" id="bNb">Nachbarn</button><button class="btn card" id="bAdv">Ratgeber</button><button class="btn card" id="bStat">Statistik</button><button class="btn card" id="bUndo" aria-label="Rückgängig">↶</button><button class="btn card" id="bMenu">Menü</button></div>
+  <div id="side"><button class="btn card" id="bRotL" aria-label="Ansicht nach links drehen">⟲</button><button class="btn card" id="bRotR" aria-label="Ansicht nach rechts drehen">⟳</button><button class="btn card" id="bView">Ansicht: Normal</button><button class="btn card" id="bBudget">Finanzen</button><button class="btn card" id="bNb">Nachbarn</button><button class="btn card" id="bAdv">Ratgeber</button><button class="btn card" id="bPaper">Zeitung</button><button class="btn card" id="bStat">Statistik</button><button class="btn card" id="bUndo" aria-label="Rückgängig">↶</button><button class="btn card" id="bMenu">Menü</button></div>
 </div>
 <div id="mini" class="card" title="Minikarte – klicken zum Springen"><canvas id="miniC" width="384" height="200"></canvas></div><div id="goal" class="card" style="display:none"></div><div id="news"></div>
 <div id="tip" class="card"></div>
@@ -125,7 +132,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--brick)}
   <div id="disRow" style="display:none"><small>Katastrophe auslösen:</small><div class="grid4"><button class="btn" data-d="fire">Brand</button><button class="btn" data-d="flood">Hochwasser</button><button class="btn" data-d="torn">Tornado</button><button class="btn" data-d="quake">Erdbeben</button></div></div>
   <div class="regl" style="margin-top:14px">Szenarien – Aufgaben mit Zeitlimit</div><div id="scens" class="scens"></div>
   <div id="msg"></div>
-  <ol><li><b>Kraftwerk</b> bauen – ohne Strom wächst nichts.</li><li><b>Straßen</b> ziehen (Maus gedrückt halten und ziehen).</li><li><b>Wohnen, Gewerbe, Industrie</b> als Flächen neben die Straßen ziehen.</li><li>Strom fließt über Straßen, Leitungen und Gebäude.</li><li>Die Balken <b>W G I</b> zeigen, was die Stadt gerade braucht.</li><li><b>Parks, Schulen, Polizei</b> machen Wohngebiete schöner, Industrie verschmutzt.</li><li><b>Straße, Autobahn oder Bahn bis an den Kartenrand</b> bauen – dann fragen die Nachbarstädte, ob ihr euch verbindet. Pendler und Handel lassen deine Stadt wachsen.</li><li><b>Neu</b>: Tunnel (Straße durch Hügel/Wald), Güterbahnhof an Gleisen (Güterzüge, weniger LKW), Strand & Promenade und Yachthafen am Wasser, Plätze mit Brunnen, Bäume und Alleen, Deiche gegen Hochwasser, Kläranlage, Friedhof, Funkmast. Denkmalschutz friert Häuser ein und bringt Touristen. Ansicht „Liniennetz“ zeigt alle Linien.</li><li><b>Fähre</b>: Zwei Anleger am Ufer bauen (meist über Wasser verbunden, bis 34 Felder) – eine Fähre pendelt.</li><li><b>Routen</b>: Werkzeug „Routen“ und ein Gebäude antippen – zeigt, wohin die Leute fahren.</li><li><b>Bürgerwünsche</b>: Sprechblasen über Häusern. Erfülle den Wunsch in der Nähe und kassiere eine Belohnung.</li><li><b>Wahrzeichen</b>: Jede Landschaft hat ihr eigenes (Leuchtturm, Burg, Moschee …). Das Rathaus wächst mit der Stadt.</li><li><b>Straßenbahn</b>: Gleise auf vorhandene Straßen oder Hauptstraßen legen – Trams entlasten den Verkehr.</li><li><b>Seilbahn</b>: Zwei Stationen in bis zu 25 Feldern Abstand bauen, sie werden automatisch verbunden. Bringt Touristen-Einnahmen.</li><li><b>Müll</b>: Ab 400 Einwohnern braucht die Stadt eine Deponie, Verbrennung oder Recycling (Ansicht „Müll“).</li><li><b>Stadtteile</b>: Mit dem Werkzeug „Stadtteil“ eine Fläche ziehen und benennen. Antippen eines Stadtteils benennt ihn um.</li><li><b>Wasser</b>: Ab 250 Einwohnern brauchen Gebäude Wasser, um zu wachsen. Ein Wasserwerk am Ufer oder Pumpen, dazu Wasserrohre höchstens 2 Felder von den Gebäuden entfernt (Ansicht „Wasser“).</li><li><b>Hochstraße</b>: Autobahn auf Stelzen über Straßen, Gleise und Wasser. Wo sie endet und an eine Straße oder Autobahn stößt, entsteht eine Rampe. Normale Straßen erreichen die Autobahn nur über eine <b>Ausfahrt</b>.</li><li><b>Bus und U-Bahn</b> verringern Stau. Die Ansicht „Verkehr“ zeigt Staus, „U-Bahn“ die Tunnel.</li><li>Über Wasser baust du automatisch eine <b>Brücke</b>. Gleise über eine Straße werden zum Bahnübergang.</li><li>Wähle eine <b>Landschaft</b>: Nordeuropa, Arabien, Japan, USA, Mittelmeer, Tropen oder Arktis – mit eigener Natur, eigenem Klima und eigenem Baustil.</li><li>Das Gelände hat <b>Hügel</b>. Gebäude und Zonen werden beim Bauen automatisch eingeebnet, mit „Ebnen“ geht es auch von Hand.</li><li>Der <b>Hafen</b> muss mit einer langen Seite am Wasser liegen.</li><li>Große Gebäude wie der <b>Flughafen</b> zeigen vorher ihre Fläche. Taste <b>R</b> dreht sie, auf dem Handy erst tippen (Vorschau), dann nochmal tippen zum Bauen.</li><li><b>Drehen</b>: Mit ⟲ ⟳ (oder Q und E) drehst du die Ansicht, um hinter Hochhäuser zu schauen.</li><li>Verschieben: rechte Maustaste, Leertaste+Ziehen oder zwei Finger. Zoomen: Mausrad oder Finger spreizen.</li></ol>
+  <ol><li><b>Kraftwerk</b> bauen – ohne Strom wächst nichts.</li><li><b>Straßen</b> ziehen (Maus gedrückt halten und ziehen).</li><li><b>Wohnen, Gewerbe, Industrie</b> als Flächen neben die Straßen ziehen.</li><li>Strom fließt über Straßen, Leitungen und Gebäude.</li><li>Die Balken <b>W G I</b> zeigen, was die Stadt gerade braucht.</li><li><b>Parks, Schulen, Polizei</b> machen Wohngebiete schöner, Industrie verschmutzt.</li><li><b>Straße, Autobahn oder Bahn bis an den Kartenrand</b> bauen – dann fragen die Nachbarstädte, ob ihr euch verbindet. Pendler und Handel lassen deine Stadt wachsen.</li><li><b>Finanzen</b>: Getrennte Steuern für Wohnen, Gewerbe, Industrie, dazu Kredite, Verordnungen und Handel mit Nachbarn (Strom, Wasser, Müll).</li><li><b>Bürger</b>: Zufriedenheit je Stadtteil (Gesicht am Namen, Ansicht „Zufriedenheit“), Bürgerinitiativen mit Ja/Nein, Demos, Zeitung jeden Monat, Promi-Besuche ab genug Sehenswürdigkeiten. Ansicht „Lärm“.</li><li><b>Spezialbetrieb</b>: je Landschaft eigene Wirtschaft (Fischerei, Ölfeld, Teeplantage, Maisfarm, Weingut, Bananen, Erzmine).</li><li><b>Neu</b>: Tunnel (Straße durch Hügel/Wald), Güterbahnhof an Gleisen (Güterzüge, weniger LKW), Strand & Promenade und Yachthafen am Wasser, Plätze mit Brunnen, Bäume und Alleen, Deiche gegen Hochwasser, Kläranlage, Friedhof, Funkmast. Denkmalschutz friert Häuser ein und bringt Touristen. Ansicht „Liniennetz“ zeigt alle Linien.</li><li><b>Fähre</b>: Zwei Anleger am Ufer bauen (meist über Wasser verbunden, bis 34 Felder) – eine Fähre pendelt.</li><li><b>Routen</b>: Werkzeug „Routen“ und ein Gebäude antippen – zeigt, wohin die Leute fahren.</li><li><b>Bürgerwünsche</b>: Sprechblasen über Häusern. Erfülle den Wunsch in der Nähe und kassiere eine Belohnung.</li><li><b>Wahrzeichen</b>: Jede Landschaft hat ihr eigenes (Leuchtturm, Burg, Moschee …). Das Rathaus wächst mit der Stadt.</li><li><b>Straßenbahn</b>: Gleise auf vorhandene Straßen oder Hauptstraßen legen – Trams entlasten den Verkehr.</li><li><b>Seilbahn</b>: Zwei Stationen in bis zu 25 Feldern Abstand bauen, sie werden automatisch verbunden. Bringt Touristen-Einnahmen.</li><li><b>Müll</b>: Ab 400 Einwohnern braucht die Stadt eine Deponie, Verbrennung oder Recycling (Ansicht „Müll“).</li><li><b>Stadtteile</b>: Mit dem Werkzeug „Stadtteil“ eine Fläche ziehen und benennen. Antippen eines Stadtteils benennt ihn um.</li><li><b>Wasser</b>: Ab 250 Einwohnern brauchen Gebäude Wasser, um zu wachsen. Ein Wasserwerk am Ufer oder Pumpen, dazu Wasserrohre höchstens 2 Felder von den Gebäuden entfernt (Ansicht „Wasser“).</li><li><b>Hochstraße</b>: Autobahn auf Stelzen über Straßen, Gleise und Wasser. Wo sie endet und an eine Straße oder Autobahn stößt, entsteht eine Rampe. Normale Straßen erreichen die Autobahn nur über eine <b>Ausfahrt</b>.</li><li><b>Bus und U-Bahn</b> verringern Stau. Die Ansicht „Verkehr“ zeigt Staus, „U-Bahn“ die Tunnel.</li><li>Über Wasser baust du automatisch eine <b>Brücke</b>. Gleise über eine Straße werden zum Bahnübergang.</li><li>Wähle eine <b>Landschaft</b>: Nordeuropa, Arabien, Japan, USA, Mittelmeer, Tropen oder Arktis – mit eigener Natur, eigenem Klima und eigenem Baustil.</li><li>Das Gelände hat <b>Hügel</b>. Gebäude und Zonen werden beim Bauen automatisch eingeebnet, mit „Ebnen“ geht es auch von Hand.</li><li>Der <b>Hafen</b> muss mit einer langen Seite am Wasser liegen.</li><li>Große Gebäude wie der <b>Flughafen</b> zeigen vorher ihre Fläche. Taste <b>R</b> dreht sie, auf dem Handy erst tippen (Vorschau), dann nochmal tippen zum Bauen.</li><li><b>Drehen</b>: Mit ⟲ ⟳ (oder Q und E) drehst du die Ansicht, um hinter Hochhäuser zu schauen.</li><li>Verschieben: rechte Maustaste, Leertaste+Ziehen oder zwei Finger. Zoomen: Mausrad oder Finger spreizen.</li></ol>
 </div></div>
 
 <div id="scRes" class="ov hide"><div class="modal card"><h2 id="scT"></h2><p id="scP"></p><div class="grid"><button class="btn go" id="scGo">Weiterspielen</button><button class="btn" id="scMenu">Zum Menü</button></div></div></div>
@@ -136,13 +143,20 @@ input[type=range]{width:100%;height:32px;accent-color:var(--brick)}
 <div id="stat" class="ov hide"><div class="modal card wide"><button class="x" id="statX" aria-label="Schließen">×</button><h2>Statistik</h2><div id="statC"></div></div></div>
 <div id="dist" class="ov hide"><div class="modal card"><h2 id="dT">Neuer Stadtteil</h2><label class="nm">Name<input id="dIn" maxlength="28"></label>
   <div class="grid"><button class="btn go" id="dOk">Speichern</button><button class="btn" id="dNo">Abbrechen</button><button class="btn wide" id="dDel">Stadtteil löschen</button></div></div></div>
+<div id="ini" class="ov hide"><div class="modal card"><h2 id="iniT"></h2><p id="iniQ"></p><div class="grid"><button class="btn go" id="iniY">Ja</button><button class="btn" id="iniN">Nein</button></div></div></div>
+<div id="paper" class="ov hide"><div class="modal card wide"><button class="x" id="paperX" aria-label="Schließen">×</button><div id="paperC"></div></div></div>
 <div id="adv" class="ov hide"><div class="modal card wide"><button class="x" id="advX" aria-label="Schließen">×</button><h2>Deine Ratgeber</h2><div id="advC"></div></div></div>
 <div id="budget" class="ov hide"><div class="modal card">
   <button class="x" id="budX" aria-label="Schließen">×</button>
   <h2>Finanzen</h2>
-  <label class="nm">Steuersatz: <b id="taxV">9 %</b><input type="range" id="tax" min="0" max="20" value="9"></label>
-  <p style="font-size:13px">Hohe Steuern bringen mehr Geld, aber weniger Zuzug.</p>
+  <label class="nm">Steuer Wohnen: <b id="taxVr">9 %</b><input type="range" id="taxr" min="0" max="20" value="9"></label>
+  <label class="nm">Steuer Gewerbe: <b id="taxVc">9 %</b><input type="range" id="taxc" min="0" max="20" value="9"></label>
+  <label class="nm">Steuer Industrie: <b id="taxVi">9 %</b><input type="range" id="taxi" min="0" max="20" value="9"></label>
+  <p style="font-size:13px">Hohe Steuern bringen mehr Geld, aber weniger Zuzug und unzufriedenere Bürger.</p>
   <div class="rows" id="budR"></div>
+  <h3 class="sub">Kredite</h3><div id="loanC"></div>
+  <h3 class="sub">Verordnungen</h3><div id="ordC"></div>
+  <h3 class="sub">Handel mit Nachbarn</h3><div id="trC"></div>
 </div></div>
 
 <script>
@@ -165,7 +179,7 @@ const THEMES={
  arct:{id:'arct',n:'Arktis',cur:'kr',grass:['#9aa86f','#93a168','#a1ae77','#8e9c63'],water:['#24608f','#286795','#205a87','#2c6d9b'],sand:'#c9c2ae',bg:['#c9dcea','#e9eef0'],snow:1,church:'Holzkirche',seas:[3,3,3,3,0,1,1,1,2,3,3,3],
    towns:['Nordvik','Isfjord','Kaldbakur','Sneholm','Polarhavn','Bjørnøy','Kvitvik','Lysfjell'],gen:{river:1.8,lakes:3,coast:1,blobs:8,stray:.01,hills:14,hmax:7}}};
 let TH=THEMES.nord,CUR='€',SAND='#e3d49c',SEAS=1,NEARW=null,selReg='nord';
-const G=0,WA=1,TR=2,RO=3,RE=4,CO=5,IN=6,PL=7,LI=8,PA=9,PO=10,FI=11,SC=12,RA=13,ST=14,AB=15,HO=16,SD=17,WI=18,AP=19,HS=20,EX=34,HA=35,US=36,BU=37,WW=38,WP=39,WT=40,LF=41,INC=42,REC=43,CS=44,FD=46,GB=47,DK=50,KA=53;
+const G=0,WA=1,TR=2,RO=3,RE=4,CO=5,IN=6,PL=7,LI=8,PA=9,PO=10,FI=11,SC=12,RA=13,ST=14,AB=15,HO=16,SD=17,WI=18,AP=19,HS=20,EX=34,HA=35,US=36,BU=37,WW=38,WP=39,WT=40,LF=41,INC=42,REC=43,CS=44,FD=46,GB=47,DK=50,KA=53,SI=55;
 const SP={21:{k:'prison',n:'Gefängnis',c:3000,up:80,j:60,r:6,v:-.15,min:1500},22:{k:'casino',n:'Casino',c:5000,up:20,j:60,r:5,v:-.06,inc:220,d:{c:.04},min:2500},
  23:{k:'hall',n:'Rathaus',c:6000,up:60,j:50,r:10,v:.08,d:{r:.05},min:1000,one:1},24:{k:'church',n:'Kirche',c:1200,up:10,j:5,r:6,v:.06},
  25:{k:'museum',n:'Museum',c:4000,up:50,j:20,r:8,v:.08,d:{c:.03},inc:60,min:3000},26:{k:'lib',n:'Bibliothek',c:1500,up:30,j:10,r:7,v:.05,min:800},
@@ -175,15 +189,15 @@ const SP={21:{k:'prison',n:'Gefängnis',c:3000,up:80,j:60,r:6,v:-.15,min:1500},2
  33:{k:'zoo',n:'Zoo',c:5000,up:60,j:30,r:9,v:.1,inc:90,min:4000,one:1},48:{k:'beach',n:'Strand',c:300,up:4,j:2,r:5,v:.07,inc:15,min:300,rect:1,free:1,water:1},49:{k:'marina',n:'Yachthafen',c:6000,up:30,j:20,r:7,v:.09,inc:120,d:{c:.02},min:2500,one:1,water:1},
  51:{k:'plaza',n:'Platz',c:150,up:3,j:1,r:4,v:.06,min:400,rect:1,free:1},52:{k:'cem',n:'Friedhof',c:1500,up:15,j:4,r:3,v:-.02,min:1500},54:{k:'mast',n:'Funkmast',c:3000,up:20,j:5,r:4,v:-.02,d:{c:.03},min:2000},45:{k:'lmk',n:'Wahrzeichen',c:10000,up:40,j:15,r:12,v:.1,inc:200,d:{r:.03,c:.03},min:3000,one:1}};
 const SPX=new Set([45,48,49,51,52,54]),isSp=t=>(t>=21&&t<=33)||SPX.has(t),SPF=t=>SP[t]&&SP[t].free,spOn=i=>SPF(T[i])||PW[i]&&RD[i];
-const NAME=['Wiese','Wasser','Wald','Straße','Wohngebiet','Gewerbegebiet','Industriegebiet','Kraftwerk','Stromleitung','Park','Polizeiwache','Feuerwehr','Schule','Gleise','Bahnhof','Autobahn','Krankenhaus','Stadion','Windrad','Flughafen','Hauptstraße'];NAME[34]='Autobahnausfahrt';NAME[35]='Hafen';NAME[36]='U-Bahn-Station';NAME[37]='Bushaltestelle';NAME[38]='Wasserwerk';NAME[39]='Grundwasserpumpe';NAME[40]='Wasserturm';NAME[41]='Mülldeponie';NAME[42]='Müllverbrennung';NAME[43]='Recyclinghof';NAME[44]='Seilbahnstation';NAME[46]='Fähranleger';NAME[47]='Güterbahnhof';NAME[50]='Deich';NAME[53]='Kläranlage';for(const t in SP)NAME[t]=SP[t].n;
+const NAME=['Wiese','Wasser','Wald','Straße','Wohngebiet','Gewerbegebiet','Industriegebiet','Kraftwerk','Stromleitung','Park','Polizeiwache','Feuerwehr','Schule','Gleise','Bahnhof','Autobahn','Krankenhaus','Stadion','Windrad','Flughafen','Hauptstraße'];NAME[34]='Autobahnausfahrt';NAME[35]='Hafen';NAME[36]='U-Bahn-Station';NAME[37]='Bushaltestelle';NAME[38]='Wasserwerk';NAME[39]='Grundwasserpumpe';NAME[40]='Wasserturm';NAME[41]='Mülldeponie';NAME[42]='Müllverbrennung';NAME[43]='Recyclinghof';NAME[44]='Seilbahnstation';NAME[46]='Fähranleger';NAME[47]='Güterbahnhof';NAME[50]='Deich';NAME[53]='Kläranlage';NAME[55]='Spezialbetrieb';for(const t in SP)NAME[t]=SP[t].n;
 const CAP={4:[0,12,40,110],5:[0,8,24,60],6:[0,14,34,70]};
-const UP={3:.25,8:.1,7:60,9:3,10:40,11:40,12:60,13:.3,14:30,15:1,16:70,17:120,18:10,19:250,20:.8,34:5,35:150,36:40,37:8,38:50,39:20,40:15,41:30,42:90,43:60,44:25,46:30,47:40,50:1,53:45};for(const t in SP)UP[t]=SP[t].up;
-const SJ={7:40,10:15,11:15,12:25,14:20,16:40,17:30,18:5,19:300,35:200,36:10,37:2,38:20,39:5,40:3,41:10,42:30,43:40,44:6,46:8,47:30,53:12};for(const t in SP)SJ[t]=SP[t].j;
+const UP={3:.25,8:.1,7:60,9:3,10:40,11:40,12:60,13:.3,14:30,15:1,16:70,17:120,18:10,19:250,20:.8,34:5,35:150,36:40,37:8,38:50,39:20,40:15,41:30,42:90,43:60,44:25,46:30,47:40,50:1,53:45,55:20};for(const t in SP)UP[t]=SP[t].up;
+const SJ={7:40,10:15,11:15,12:25,14:20,16:40,17:30,18:5,19:300,35:200,36:10,37:2,38:20,39:5,40:3,41:10,42:30,43:40,44:6,46:8,47:30,53:12,55:60};for(const t in SP)SJ[t]=SP[t].j;
 const SVC=new Set([PO,FI,SC,HO,SD,ST]),CI={10:0,11:1,12:2,16:3,17:4,14:5},CR={10:8,11:8,12:8,16:9,17:12,14:7};
-const isZone=t=>t>=RE&&t<=IN,isSvc=t=>SVC.has(t),cond=t=>(t>=RO&&t<=LI)||isSvc(t)||t===WI||t===AP||t===HS||isSp(t)||t===US||t===BU||t===HA||t===WW||t===WP||t===WT||t===LF||t===INC||t===REC||t===CS||t===KA||t===GB,consumer=t=>isZone(t)||isSvc(t)||t===AP||isSp(t)||t===US||t===BU||t===HA||t===LF||t===REC||t===CS||t===KA||t===GB;
+const isZone=t=>t>=RE&&t<=IN,isSvc=t=>SVC.has(t),cond=t=>(t>=RO&&t<=LI)||isSvc(t)||t===WI||t===AP||t===HS||isSp(t)||t===US||t===BU||t===HA||t===WW||t===WP||t===WT||t===LF||t===INC||t===REC||t===CS||t===KA||t===GB||t===SI,consumer=t=>isZone(t)||isSvc(t)||t===AP||isSp(t)||t===US||t===BU||t===HA||t===LF||t===REC||t===CS||t===KA||t===GB||t===SI;
 const TOOLS=[{k:'pan',n:'Bewegen',c:0,g:0},{k:'info',n:'Info',c:0,g:0},{k:'doze',n:'Abriss',c:5,m:'rect',g:0},{k:'level',n:'Ebnen',c:15,m:'rect',g:0},{k:'dist',n:'Stadtteil',c:0,m:'rect',g:0},{k:'route',n:'Routen',c:0,m:'one',g:0},{k:'heri',n:'Denkmalschutz',c:0,m:'rect',g:0},
  {k:'road',n:'Straße',c:10,t:RO,m:'line',g:1},{k:'main',n:'Hauptstraße',c:25,t:HS,m:'line',g:1},{k:'tram',n:'Straßenbahn',c:30,m:'line',g:1,min:800},{k:'cable',n:'Seilbahn',c:900,t:CS,m:'one',g:1,min:600},{k:'ferry',n:'Fähre',c:2500,t:FD,m:'one',g:1,min:800},{k:'tunnel',n:'Tunnel',c:120,m:'line',g:1},{k:'freight',n:'Güterbahnhof',c:2500,t:GB,m:'one',g:1,min:800},{k:'hw',n:'Autobahn',c:60,t:AB,m:'line',g:1},{k:'elev',n:'Hochstraße',c:150,m:'line',g:1},{k:'exit',n:'Ausfahrt',c:300,t:EX,m:'one',g:1},{k:'bus',n:'Bushalt',c:150,t:BU,m:'one',g:1},{k:'ul',n:'U-Bahn-Tunnel',c:80,m:'line',g:1,min:1500},{k:'ust',n:'U-Bahn-Station',c:1500,t:US,m:'one',g:1,min:1500},{k:'rail',n:'Bahn',c:25,t:RA,m:'line',g:1},{k:'station',n:'Bahnhof',c:800,t:ST,m:'one',g:1},{k:'air',n:'Flughafen',c:25000,t:AP,m:'big',g:1,min:2000},{k:'harbor',n:'Hafen',c:18000,t:HA,m:'big',g:1,min:3000},
- {k:'res',n:'Wohnen',c:50,t:RE,m:'rect',g:2},{k:'com',n:'Gewerbe',c:50,t:CO,m:'rect',g:2},{k:'ind',n:'Industrie',c:50,t:IN,m:'rect',g:2},
+ {k:'res',n:'Wohnen',c:50,t:RE,m:'rect',g:2},{k:'com',n:'Gewerbe',c:50,t:CO,m:'rect',g:2},{k:'ind',n:'Industrie',c:50,t:IN,m:'rect',g:2},{k:'spec',n:'Spezialbetrieb',c:5000,t:SI,m:'one',g:2,min:500},
  {k:'plant',n:'Kraftwerk',c:3000,t:PL,m:'one',g:3},{k:'wind',n:'Windrad',c:800,t:WI,m:'one',g:3},{k:'line',n:'Leitung',c:5,t:LI,m:'line',g:3},{k:'ww',n:'Wasserwerk',c:4000,t:WW,m:'one',g:3},{k:'wp',n:'Pumpe',c:1200,t:WP,m:'one',g:3},{k:'wt',n:'Wasserturm',c:1500,t:WT,m:'one',g:3},{k:'pipe',n:'Wasserrohr',c:8,m:'line',g:3},{k:'ka',n:'Kläranlage',c:5000,t:KA,m:'one',g:3,min:1200},{k:'dike',n:'Deich',c:40,t:DK,m:'line',g:3},{k:'lf',n:'Deponie',c:1500,t:LF,m:'one',g:3},{k:'inc',n:'Verbrennung',c:6000,t:INC,m:'one',g:3,min:2000},{k:'rec',n:'Recycling',c:4000,t:REC,m:'one',g:3,min:1500},
  {k:'police',n:'Polizei',c:600,t:PO,m:'one',g:4},{k:'fire',n:'Feuerwehr',c:600,t:FI,m:'one',g:4},{k:'school',n:'Schule',c:900,t:SC,m:'one',g:4},{k:'hosp',n:'Klinik',c:1500,t:HO,m:'one',g:4},
  {k:'park',n:'Park',c:100,t:PA,m:'rect',g:5},{k:'tree',n:'Bäume',c:6,m:'rect',g:5},{k:'alley',n:'Allee',c:12,m:'line',g:5},{k:'stad',n:'Stadion',c:4000,t:SD,m:'one',g:5}];
@@ -193,7 +207,7 @@ const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','D
 const RANKS=[[0,'Dorf'],[500,'Kleinstadt'],[2000,'Stadt'],[8000,'Großstadt'],[25000,'Metropole']];
 const KN={road:'Straße',hw:'Autobahn',rail:'Bahnstrecke'},KW={road:1,hw:3,rail:2.5},SIDE=['oben rechts','unten rechts','unten links','oben links'];
 const D4=[[1,0],[0,1],[-1,0],[0,-1]];
-let HC=null,FLATZ=null,dayT=.32,dayOn=true,disOn=true,NIGHT=0,LW=[],LG=[],BURN,FLOOD,BL=new Set(),FL=new Set(),torn=null,shake=0,HIST=[],UNDO=[],GC,gUse=0,gCap=0,DIST=[],EVT=null,PI,TM,TN,AL,HP,HELI=[],CAB=[],FER=[],WISH=[],ROUTES=null,WTR,wUse=0,wCap=0,EL,UL,TRF,CONG,CB,CU,utrains=[],OWN,rotAP=0,flights=[],flT=0,AIR=[],T,LV,VR,BR,XR,PW,RD,VAL,POL,COV,NB,ACT,asks=[];
+let HC=null,FLATZ=null,dayT=.32,dayOn=true,disOn=true,NIGHT=0,LW=[],LG=[],BURN,FLOOD,BL=new Set(),FL=new Set(),torn=null,shake=0,HIST=[],UNDO=[],GC,gUse=0,gCap=0,DIST=[],EVT=null,PI,TM,TN,AL,HP,NOISE,HAP,TAX={r:9,c:9,i:9},LOANS=[],ORD={},TRADE={},MOOD=0,INITF={},PROM=null,INIT=null,DEMO=null,TOUR=0,PAPER=[],NLOG=[],paperNew=0,avgHap=50,HELI=[],CAB=[],FER=[],WISH=[],ROUTES=null,WTR,wUse=0,wCap=0,EL,UL,TRF,CONG,CB,CU,utrains=[],OWN,rotAP=0,flights=[],flT=0,AIR=[],T,LV,VR,BR,XR,PW,RD,VAL,POL,COV,NB,ACT,asks=[];
 let money,month,tax,name,dem,st,last,speed=1,overlay=0,rank=0,hinted={},playing=false,pUse=0,pCap=0,cars=[],trains=[],trams=[];
 const idx=(x,y)=>y*N+x,inb=(x,y)=>x>=0&&y>=0&&x<N&&y<N;
 const fmt=n=>Math.round(n).toLocaleString('de-DE');
@@ -244,7 +258,7 @@ function newWorld(seed){
   for(let y=N/2-7;y<N/2+7;y++)for(let x=N/2-7;x<N/2+7;x++)if(T[idx(x,y)]===TR)T[idx(x,y)]=G;
   genHills(r);
   const names=TH.towns.slice().sort(()=>r()-.5);NB=[0,1,2,3].map(k=>({n:names[k],pop:2000+r()*16000|0,c:{}}));
-  money=20000;month=0;tax=9;dem={r:1,c:.5,i:.8};last={inc:0,trade:0,out:0,p:{}};rank=0;hinted={};asks=[];DIST=[];EVT=null;WISH=[];ROUTES=null;cars=[];trains=[];trams=[];utrains=[];HIST=[];UNDO=[];BOATS=[];
+  money=20000;month=0;tax=9;TAX={r:9,c:9,i:9};LOANS=[];ORD={};TRADE={};MOOD=0;INITF={};PROM=null;INIT=null;DEMO=null;PAPER=[];NLOG=[];dem={r:1,c:.5,i:.8};last={inc:0,trade:0,out:0,p:{}};rank=0;hinted={};asks=[];DIST=[];EVT=null;WISH=[];ROUTES=null;cars=[];trains=[];trams=[];utrains=[];HIST=[];UNDO=[];BOATS=[];
   alloc();recalc();stats()}
 function genHills(r){HC=new Float32Array(NC*NC);const dW=new Uint8Array(N*N).fill(99),q=[];for(let i=0;i<N*N;i++)if(T[i]===WA){dW[i]=0;q.push(i)}
   let qi=0;while(qi<q.length){const i=q[qi++];if(dW[i]>=10)continue;for(const j of nb4(i,()=>true))if(dW[j]>dW[i]+1){dW[j]=dW[i]+1;q.push(j)}}
@@ -258,7 +272,7 @@ function levelTiles(list,U){if(!HC)return true;const set=new Set(list.map(([x,y]
   let sum=0,wet=false;for(const c of C){sum+=HC[c];const cx=c%NC,cy=c/NC|0;for(const[dx,dy]of[[0,0],[-1,0],[0,-1],[-1,-1]])if(inb(cx+dx,cy+dy)&&T[idx(cx+dx,cy+dy)]===WA)wet=true}
   const tgt=wet?0:Math.round(sum/C.size*2)/2;let ch=0;for(const c of C)if(HC[c]!==tgt){if(U){if(!U.hc)U.hc=new Map();if(!U.hc.has(c))U.hc.set(c,HC[c])}HC[c]=tgt;ch++}return ch}
 function flatTile(i){if(!HC)return true;const x=i%N,y=i/N|0,k=y*NC+x,a=HC[k];return a===HC[k+1]&&a===HC[k+NC]&&a===HC[k+NC+1]}
-function alloc(){GC=new Uint8Array(N*N);WTR=new Uint8Array(N*N);BURN=new Float32Array(N*N);FLOOD=new Float32Array(N*N);BL=new Set();FL=new Set();torn=null;TRF=new Float32Array(N*N);CONG=new Float32Array(N*N);CB=new Uint8Array(N*N);CU=new Uint8Array(N*N);PW=new Uint8Array(N*N);RD=new Uint8Array(N*N);VAL=new Float32Array(N*N);POL=new Float32Array(N*N);COV=new Uint8Array(N*N*6)}
+function alloc(){GC=new Uint8Array(N*N);NOISE=new Float32Array(N*N);HAP=new Float32Array(N*N);WTR=new Uint8Array(N*N);BURN=new Float32Array(N*N);FLOOD=new Float32Array(N*N);BL=new Set();FL=new Set();torn=null;TRF=new Float32Array(N*N);CONG=new Float32Array(N*N);CB=new Uint8Array(N*N);CU=new Uint8Array(N*N);PW=new Uint8Array(N*N);RD=new Uint8Array(N*N);VAL=new Float32Array(N*N);POL=new Float32Array(N*N);COV=new Uint8Array(N*N*6)}
 
 /* ---------- Simulation ---------- */
 function power(){PW.fill(0);const q=[];let pl=0,wi=0;let inc=0;for(let i=0;i<N*N;i++){if(T[i]===PL){q.push(i);pl++}if(T[i]===WI){q.push(i);wi++}if(T[i]===INC){q.push(i);inc++}}
@@ -269,9 +283,12 @@ function power(){PW.fill(0);const q=[];let pl=0,wi=0;let inc=0;for(let i=0;i<N*N
 function roads(){RD.fill(0);for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(T[idx(x,y)]===RO||T[idx(x,y)]===HS)
   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(inb(x+dx,y+dy))RD[idx(x+dx,y+dy)]=1}
 function around(x,y,r,f){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy,d=Math.hypot(dx,dy);if(inb(X,Y)&&d<=r+.3)f(idx(X,Y),d)}}
-function values(){POL.fill(0);COV.fill(0);const spv=new Float32Array(N*N),jail=T.includes(21);const park=new Float32Array(N*N),nat=new Float32Array(N*N);
+function values(){POL.fill(0);COV.fill(0);NOISE.fill(0);const spv=new Float32Array(N*N),jail=T.includes(21);const park=new Float32Array(N*N),nat=new Float32Array(N*N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y),t=T[i];
-    if(t===IN)around(x,y,4,(j,d)=>POL[j]+=(.04+LV[i]*.09)*(1-d/5));
+    if(t===IN)around(x,y,4,(j,d)=>POL[j]+=(.04+LV[i]*.09)*(1-d/5)*(ORD.eco?.7:1));
+    if(t===SI&&(TH.id==='arab'||TH.id==='arct'))around(x,y,3,(j,d)=>POL[j]+=.2*(1-d/4));
+    if(t===AB||EL[i])around(x,y,3,(j,d)=>NOISE[j]+=.35*(1-d/4)*(INITF.wall?.5:1));if(t===IN&&LV[i])around(x,y,2,(j,d)=>NOISE[j]+=.15*(1-d/3));if(t===RA||t===ST||t===GB)around(x,y,2,(j,d)=>NOISE[j]+=.2*(1-d/3));
+    if(t===SD||t===22||t===30)around(x,y,4,(j,d)=>NOISE[j]+=.25*(1-d/5)*(ORD.night?.6:1));if(t===AP&&OWN[i]===i)around(x+3,y+2,9,(j,d)=>NOISE[j]+=.6*(1-d/10));if(t===LF||t===INC)around(x,y,2,(j,d)=>NOISE[j]+=.15*(1-d/3));
     if(t===PL)around(x,y,6,(j,d)=>POL[j]+=.5*(1-d/7));
     if(t===AB)around(x,y,1,j=>POL[j]+=.05);
     if(t===LF)around(x,y,4,(j,d)=>POL[j]+=.25*(1-d/5));if(t===INC)around(x,y,6,(j,d)=>POL[j]+=.3*(1-d/7));
@@ -282,9 +299,9 @@ function values(){POL.fill(0);COV.fill(0);const spv=new Float32Array(N*N),jail=T
     if(isSvc(t)&&PW[i]&&RD[i])around(x,y,CR[t],j=>COV[j*6+CI[t]]=1);
     if(isSp(t)&&spOn(i)){const d=SP[t];around(x,y,d.r,(j,dd)=>spv[j]+=d.v*(1-dd/(d.r+2)))}}
   const jam=new Float32Array(N*N);for(let i=0;i<N*N;i++)if(CONG[i]>1)around(i%N,i/N|0,2,j=>jam[j]=Math.max(jam[j],Math.min(1,CONG[i]-1)));
-  for(let i=0;i<N*N;i++){POL[i]=Math.min(1,POL[i]+jam[i]*.25);const c=i*6;
+  for(let i=0;i<N*N;i++){POL[i]=Math.min(1,POL[i]+jam[i]*.25);NOISE[i]=Math.min(1,(NOISE[i]+jam[i]*.2)*(ORD.t30?.8:1)*(ORD.night?.9:1));const c=i*6;
     let v=.42+Math.min(.36,park[i])+nat[i]+COV[c+2]*.12+COV[c]*.08+COV[c+1]*.05+COV[c+3]*.06+COV[c+4]*.04+COV[c+5]*.08;
-    v+=Math.max(-.2,Math.min(.2,spv[i]))+CU[i]*.07+CB[i]*.03-(needG(i)&&!GC[i]&&st&&st.pop>400?.1:0)+(HP[i]?.04:0)-(st&&st.pop>1500&&!T.includes(KA)?.04:0)+(T[i]===RE&&HC?Math.min(.12,th(i%N+.5,(i/N|0)+.5)*.03):0);if(!COV[c]&&st&&st.pop>800)v-=.08;if(COV[c]&&!jail&&st&&st.pop>4000)v-=.04;
+    v+=Math.max(-.2,Math.min(.2,spv[i]))+CU[i]*.07+CB[i]*.03-(needG(i)&&!GC[i]&&st&&st.pop>400?.1:0)+(HP[i]?.04:0)-(st&&st.pop>1500&&!T.includes(KA)?.04:0)-(T[i]===RE?NOISE[i]*.12:0)+(T[i]===RE&&ORD.t30?.02:0)+(INITF.green?.02:0)+(T[i]===RE&&HC?Math.min(.12,th(i%N+.5,(i/N|0)+.5)*.03):0);if(!COV[c]&&st&&st.pop>800)v-=.08;if(COV[c]&&!jail&&st&&st.pop>4000)v-=.04;
     VAL[i]=Math.max(0,Math.min(1,v-POL[i]*(T[i]===CO?.5:1)))}}
 function edges(){const f=[{},{},{},{}];for(let i=0;i<N*N;i++){const s=sideOf(i);if(s<0)continue;for(const k of kinds(i))f[s][k]=1}return f}
 function links(){const f=edges();ACT=[0,1,2,3].map(s=>{const o={};for(const k in KN)o[k]=!!(f[s][k]&&NB[s].c[k]==='yes');return o})}
@@ -295,8 +312,8 @@ function congest(){CB.fill(0);CU.fill(0);TRF.fill(0);const uc=uConnected();
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y),t=T[i];if(t===BU&&PW[i]&&RD[i])around(x,y,5,j=>CB[j]=1);if(t===US&&PW[i]&&uc(i))around(x,y,7,j=>CU[j]=1);if(isTM(i))around(x,y,3,j=>CB[j]=1);if(t===CS&&PW[i]&&CAB.some(c=>c.a===i||c.b===i))around(x,y,4,j=>CU[j]=1);if(t===FD&&FER.some(c=>c.a===i||c.b===i))around(x,y,5,j=>CU[j]=1)}
   const hwNear=new Uint8Array(N*N);for(let i=0;i<N*N;i++)if(T[i]===EX||(EL[i]&&rampOf(i)>=0&&cls(rampOf(i))===3))around(i%N,i/N|0,5,j=>hwNear[j]=1);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y),t=T[i];let tr=0;if(isZone(t))tr=CAP[t][LV[i]]/9;else if(isSp(t)||isSvc(t))tr=(SJ[t]||10)/8;if(!tr)continue;
-    if(t===IN&&gbOK())tr*=.7;tr*=(1-.25*CB[i]-.35*CU[i]-.15*COV[i*6+5]);const rs=[];around(x,y,2,j=>{if(cls(j)===3)rs.push(j)});for(const j of rs)TRF[j]+=tr/rs.length}
-  for(let i=0;i<N*N;i++){const c=cls(i);if(c!==3){CONG[i]=0;continue}let v=TRF[i];nb4(i,j=>cls(j)===3).forEach(j=>v+=TRF[j]*.5);if(hwNear[i])v*=.7;CONG[i]=v/(T[i]===HS?30:13)}}
+    if(t===IN&&gbOK())tr*=.7;if(ORD.bike)tr*=.93;if(ORD.oepnv&&(T.includes(BU)||T.includes(US)||TM.includes(1)))tr*=.85;tr*=(1-.25*CB[i]-.35*CU[i]-.15*COV[i*6+5]);const rs=[];around(x,y,2,j=>{if(cls(j)===3)rs.push(j)});for(const j of rs)TRF[j]+=tr/rs.length}
+  for(let i=0;i<N*N;i++){const c=cls(i);if(c!==3){CONG[i]=0;continue}let v=TRF[i];nb4(i,j=>cls(j)===3).forEach(j=>v+=TRF[j]*.5);if(hwNear[i])v*=.7;CONG[i]=v/(T[i]===HS?30:13)*(ORD.t30?1.08:1)}}
 const nearWater=i=>{const x=i%N,y=i/N|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inb(x+dx,y+dy)&&T[idx(x+dx,y+dy)]===WA&&!BR[idx(x+dx,y+dy)])return true;return false};
 function water(){WTR.fill(0);const node=i=>PI[i]||T[i]===WW||T[i]===WP||T[i]===WT,net=new Uint8Array(N*N),q=[];wCap=0;wUse=0;
   for(let i=0;i<N*N;i++){if(T[i]===WW&&PW[i]&&nearWater(i)){wCap+=500;q.push(i);net[i]=1}if(T[i]===WP&&PW[i]){wCap+=150;q.push(i);net[i]=1}}
@@ -307,8 +324,8 @@ function water(){WTR.fill(0);const node=i=>PI[i]||T[i]===WW||T[i]===WP||T[i]===W
   for(let i=0;i<N*N;i++)if((T[i]===AP||T[i]===HA)&&OWN[i]>=0)WTR[i]=WTR[OWN[i]]}
 const RING=[];for(let dy=-14;dy<=14;dy++)for(let dx=-14;dx<=14;dx++){const d=Math.hypot(dx,dy);if(d<=14.3)RING.push([dx,dy,d])}RING.sort((a,b)=>a[2]-b[2]);
 const needG=i=>{const t=T[i];return(isZone(t)&&LV[i]>0)||isSp(t)||isSvc(t)||((t===AP||t===HA)&&OWN[i]===i)};
-function garbage(){GC.fill(0);gCap=0;gUse=0;for(let i=0;i<N*N;i++)if(needG(i))gUse++;
-  for(let i=0;i<N*N;i++){const t=T[i];if(!(t===LF||t===INC||t===REC)||!PW[i]||!RD[i])continue;let cap={41:300,42:700,43:400}[t];gCap+=cap;const x=i%N,y=i/N|0;
+function garbage(){GC.fill(0);gCap=0;gUse=0;let gExtra=0;for(let i=0;i<N*N;i++)if(needG(i))gUse++;
+  for(let i=0;i<N*N;i++){const t=T[i];if(!(t===LF||t===INC||t===REC)||!PW[i]||!RD[i])continue;let cap=Math.round({41:300,42:700,43:400}[t]*(ORD.recy?1.25:1));if(TRADE.ga&&anyLink()&&!gExtra){cap-=80;gExtra=1}gCap+=cap;const x=i%N,y=i/N|0;
     for(const[dx,dy]of RING){if(cap<=0)break;const X=x+dx,Y=y+dy;if(!inb(X,Y))continue;const j=idx(X,Y);if(!GC[j]&&needG(j)){GC[j]=1;cap--}}}
   for(let i=0;i<N*N;i++)if((T[i]===AP||T[i]===HA)&&OWN[i]>=0)GC[i]=GC[OWN[i]]}
 const gbOK=()=>{for(let i=0;i<N*N;i++)if(T[i]===GB&&PW[i]&&nb4(i,j=>isRail(j)&&T[j]!==GB).length)return true;return false};
@@ -321,19 +338,25 @@ function cables(){for(let i=0;i<N*N;i++){if(TM[i]&&T[i]!==RO&&T[i]!==HS)TM[i]=0;
   const wfrac=(a,b)=>{let w=0,n=0;const ax=a%N+.5,ay=(a/N|0)+.5,bx=b%N+.5,by=(b/N|0)+.5,L=Math.ceil(Math.hypot(bx-ax,by-ay)*2);for(let k=1;k<L;k++){const X=Math.floor(ax+(bx-ax)*k/L),Y=Math.floor(ay+(by-ay)*k/L);n++;if(T[idx(X,Y)]===WA)w++}return n?w/n:0};
   for(const a of D){let best=-1,bd=34;for(const b of D){if(b===a)continue;const d=Math.hypot(a%N-b%N,(a/N|0)-(b/N|0));if(d<bd&&d>=3&&wfrac(a,b)>=.6){bd=d;best=b}}
     if(best<0)continue;const k=Math.min(a,best)+'-'+Math.max(a,best);if(sf.has(k))continue;sf.add(k);FER.push(oldF.get(k)||{a:Math.min(a,best),b:Math.max(a,best),len:bd,ph:Math.random()})}}
-function recalc(){wCount=0;cables();power();water();garbage();roads();congest();values();links()}
+function happy(){let s2=0,n=0;const tr=TRANSIT();for(let i=0;i<N*N;i++){if(T[i]!==RE||!LV[i]){HAP[i]=0;continue}const c=i*6;
+    let h=38+VAL[i]*40+COV[c]*5+COV[c+1]*3+COV[c+2]*6+COV[c+3]*6-POL[i]*30-NOISE[i]*20-(st&&st.pop>250&&!WTR[i]?15:0)-(st&&st.pop>400&&!GC[i]?10:0)-(TAX.r-9)*2.2+MOOD
+      +(ORD.bike?2:0)+(ORD.oepnv&&tr?3:0)+(ORD.smoke?1:0)+(ORD.night?1:0)+(ORD.t30?2:0)-(PW[i]?0:20);h=Math.max(0,Math.min(100,h));HAP[i]=h;s2+=h*LV[i];n+=LV[i]}
+  avgHap=n?s2/n:50;for(const d of DIST){let a=0,b=0;for(let y=d.y0;y<=d.y1;y++)for(let x=d.x0;x<=d.x1;x++){const i=idx(x,y);if(HAP[i]){a+=HAP[i];b++}}d.hap=b?a/b:-1}}
+const TRANSIT=()=>T.includes(BU)||T.includes(US)||TM.includes(1)||T.includes(ST);
+const anyLink=()=>ACT.some(a=>Object.values(a).some(Boolean));
+function recalc(){wCount=0;cables();power();water();garbage();roads();congest();values();links();happy()}
 const any=k=>ACT.some(a=>a[k]);
 function commCap(){let c=0;ACT.forEach((a,s)=>{for(const k in a)if(a[k])c+=KW[k]*150*NB[s].pop/10000});return c}
 function stats(){let pop=0,jc=0,ji=0,js=0;for(let i=0;i<N*N;i++){const t=T[i];
   if(t===RE)pop+=CAP[4][LV[i]];else if(t===CO)jc+=CAP[5][LV[i]];else if(t===IN)ji+=CAP[6][LV[i]];else if(SJ[t]&&PW[i]&&isHead(i))js+=SJ[t]}
   const wk=pop*.5,jobs=jc+ji+js,cap=commCap();
   st={pop,jc,ji,js,cap,outC:Math.round(Math.min(Math.max(0,wk-jobs),cap)),inC:Math.round(Math.min(Math.max(0,jobs-wk),cap*.8))}}
-function demand(){const{pop,jc,ji,js,cap}=st,wk=pop*.5,tx=(tax-7)*.07,cl=v=>Math.max(-1,Math.min(1,v)),hw=any('hw')?.1:0,rl=any('rail')?.12:0;
+function demand(){const{pop,jc,ji,js,cap}=st,wk=pop*.5,txr=(TAX.r-7)*.07,txc=(TAX.c-7)*.07,txi=(TAX.i-7)*.07,nsi=T.filter(t=>t===SI).length,cl=v=>Math.max(-1,Math.min(1,v)),hw=any('hw')?.1:0,rl=any('rail')?.12:0;
   const hb=harbors().some(apOK)?1:0,ap=airports().some(apOK)?1:0,sd={r:0,c:0,i:0};for(let k=0;k<N*N;k++){const q=SP[T[k]];if(q&&q.d&&spOn(k))for(const z in q.d)sd[z]+=q.d[z]}
   const em=EVT&&EVT.left>0?EVT.m:{r:0,c:0,i:0};
-  const r=cl(em.r+(jc+ji+js+cap*.9-wk+60)/(wk*.3+60)-tx+(T.includes(SD)?.08:0)+ap*.05+Math.min(.15,sd.r)),
-    c=cl((pop*.12-jc+15)/(pop*.05+30)-tx+Math.min(.3,cap/1800)+hw+ap*.2+hb*.05+Math.min(.2,sd.c)+em.c),
-    i=cl((pop*.22-ji+25)/(pop*.08+30)-tx+Math.min(.4,cap/1200)+hw+rl+(gbOK()?.1:0)+ap*.12+hb*.22+Math.min(.15,sd.i)+em.i);
+  const r=cl(em.r+(jc+ji+js+cap*.9-wk+60)/(wk*.3+60)-txr+(avgHap-55)/400+(T.includes(SD)?.08:0)+ap*.05+Math.min(.15,sd.r)),
+    c=cl((pop*.12-jc+15)/(pop*.05+30)-txc+Math.min(.12,(last.tourists||0)/20000)+(ORD.smoke?-.02:0)+(INITF.shops?.04:0)+Math.min(.3,cap/1800)+hw+ap*.2+hb*.05+Math.min(.2,sd.c)+em.c),
+    i=cl((pop*.22-ji+25)/(pop*.08+30)-txi+Math.min(.12,nsi*.04)+(ORD.eco?-.04:0)+Math.min(.4,cap/1200)+hw+rl+(gbOK()?.1:0)+ap*.12+hb*.22+Math.min(.15,sd.i)+em.i);
   dem={r:dem.r*.5+r*.5,c:dem.c*.5+c*.5,i:dem.i*.5+i*.5}}
 function grow(){
   for(let i=0;i<N*N;i++){const t=T[i];if(!isZone(t)||HP[i])continue;const d=t===RE?dem.r:t===CO?dem.c:dem.i,ok=PW[i]&&RD[i],v=VAL[i];
@@ -345,11 +368,24 @@ function grow(){
     LV[i]=l}}
 function fires(){if(st.pop<600||Math.random()>.06)return;const c=[];for(let i=0;i<N*N;i++)if(isZone(T[i])&&LV[i]>0&&!COV[i*6+1])c.push(i);
   if(!c.length)return;const i=c[Math.random()*c.length|0];LV[i]=0;news('Brand in einem '+NAME[T[i]]+'! Eine Feuerwehr in der Nähe hätte das verhindert.',1)}
-function budget(){const{pop,jc,ji,outC,inC}=st,inc=(pop+(jc+ji)*.8)*tax/100*2.8,trade=(outC+inC)*tax/100*.6+(any('hw')?jc*.05:0)+(any('rail')?ji*.06:0)+(airports().filter(apOK).length*350)+(harbors().filter(apOK).length*300);let spi=(T.includes(REC)?100:0)+CAB.length*60+FER.length*50+HP.reduce((a,v)=>a+v,0)*8;for(let k=0;k<N*N;k++){const q=SP[T[k]];if(q&&q.inc&&spOn(k))spi+=q.inc}const trade2=trade+spi;
-  const p={'Verkehr':0,'Strom':0,'Wasser':0,'Müll':0,'Dienste':0,'Parks':0};
+function budget(){const{pop,jc,ji,outC,inC}=st,inc=(pop*TAX.r+(jc*TAX.c+ji*TAX.i)*.8)/100*2.8,trade=(outC+inC)*tax/100*.6+(any('hw')?jc*.05:0)+(any('rail')?ji*.06:0)+(airports().filter(apOK).length*350)+(harbors().filter(apOK).length*300);let spi=(T.includes(REC)?100:0)+CAB.length*60+FER.length*50+HP.reduce((a,v)=>a+v,0)*8;for(let k=0;k<N*N;k++){const q=SP[T[k]];if(q&&q.inc&&spOn(k))spi+=q.inc;if(T[k]===SI&&PW[k])spi+=250}if(ORD.night&&(T.includes(22)||T.includes(30)))spi-=60;
+  let tradeN=0;if(anyLink()){if(TRADE.pw)tradeN+=Math.max(0,Math.min(400,pCap-pUse));if(TRADE.wa)tradeN+=Math.max(0,Math.min(400,wCap-wUse))*.7;if(TRADE.ga)tradeN+=300}
+  tourism();const trade2=trade+spi+tradeN+last.tourInc;last.tradeN=tradeN;
+  const p={'Verkehr':0,'Strom':0,'Wasser':0,'Müll':0,'Kredite':0,'Verordnungen':0,'Dienste':0,'Parks':0};
   {let np=0;for(let i=0;i<N*N;i++)if(PI[i])np++;p['Wasser']+=np*.05}
   for(let i=0;i<N*N;i++){const t=T[i],u=UP[t];if(!u||!isHead(i))continue;p[t===RO||t===RA||t===AB||t===AP||t===HS||t===HA||t===EX?'Verkehr':t===LF||t===INC||t===REC?'Müll':t===WW||t===WP||t===WT?'Wasser':t===LI||t===PL||t===WI?'Strom':t===PA?'Parks':'Dienste']+=u+(BR[i]?1:0)}
-  const out=Object.values(p).reduce((a,b)=>a+b,0);money+=inc+trade2-out;last={inc,trade:trade2,out,p}}
+  for(const L of LOANS){p['Kredite']+=L.pay;L.left--}LOANS=LOANS.filter(L=>{if(L.left<=0){news('Kredit über '+fmt(L.amt)+' '+CUR+' ist abbezahlt.');return false}return true});
+  for(const o of ORDS)if(ORD[o.k])p['Verordnungen']+=o.k==='oepnv'?Math.round(pop*.03):o.c;
+  const out=Object.values(p).reduce((a,b)=>a+b,0);money+=inc+trade2-out;last={...last,inc,trade:trade2,out,p}}
+function tourism(){let a=0;const W={45:40,25:15,33:20,49:15,22:10,17:10,32:15,27:5,23:3,24:3};let H=0;for(let i=0;i<N*N;i++){const t=T[i];if(!isHead(i))continue;if(W[t]&&(isSp(t)?spOn(i):PW[i]))a+=W[t];if(t===48)a+=2;if(t===31&&spOn(i))H++;if(HP[i])a+=.5;if(t===PA)a+=.1}
+  a+=CAB.length*8+FER.length*4+(EVT&&EVT.left>0?30:0);TOUR=a;const n=Math.round(a*25*(1+Math.min(1,H*.25))*(ORD.tour?1.2:1)*(EVT&&EVT.left>0&&EVT.celeb?1.5:1));last.tourists=n;last.tourInc=Math.round(n*.4)}
+const ORDS=[{k:'t30',n:'Tempo 30 in Wohnvierteln',c:40,d:'Leiser und sicherer – aber etwas mehr Stau.'},{k:'bike',n:'Fahrradförderung',c:60,d:'Weniger Autos, zufriedenere Bürger.'},{k:'oepnv',n:'Kostenloser Nahverkehr',c:0,d:'Deutlich weniger Autoverkehr (braucht Bus, Bahn oder Tram). Kostet 3 % der Einwohnerzahl pro Monat.'},
+  {k:'recy',n:'Recyclingpflicht',c:80,d:'Die Müllabfuhr schafft 25 % mehr.'},{k:'smoke',n:'Rauchverbot',c:20,d:'Gesündere Bürger, etwas weniger Gewerbe.'},{k:'eco',n:'Umweltauflagen für Industrie',c:30,d:'30 % weniger Dreck, aber Industrie wächst langsamer.'},
+  {k:'tour',n:'Tourismuswerbung',c:150,d:'20 % mehr Touristen.'},{k:'night',n:'Nachtruhe ab 22 Uhr',c:10,d:'Weniger Lärm, Kino und Casino verdienen weniger.'}];
+const LOANT=[[10000,60,5],[50000,120,7],[150000,180,8]];
+function takeLoan(k){if(LOANS.length>=3)return news('Mehr als 3 Kredite gibt die Bank nicht.',1);const[a,n,r]=LOANT[k],q=r/1200,pay=Math.round(a*q/(1-Math.pow(1+q,-n)));LOANS.push({amt:a,left:n,pay,r});money+=a;news('Kredit aufgenommen: +'+fmt(a)+' '+CUR+' ('+fmt(pay)+' '+CUR+' pro Monat).');hud();budUI()}
+function setTaxAll(v){tax=v;TAX={r:v,c:v,i:v};taxUI()}
+function taxUI(){for(const k of['r','c','i']){$('tax'+k).value=TAX[k];$('taxV'+k).textContent=TAX[k]+' %'}tax=Math.round((TAX.r+TAX.c+TAX.i)/3)}
 function hint(k,txt){if(hinted[k]&&month-hinted[k]<18)return;hinted[k]=month;news(txt)}
 function monthTick(){
   recalc();stats();demand();grow();fires();recalc();stats();budget();month++;seasonUpd();
@@ -373,7 +409,7 @@ function monthTick(){
   if(st.pop>=2000&&!T.includes(AP))hint('ap','Deine Stadt ist groß genug für einen Flughafen! Er braucht 12 × 6 freie Felder.');
   if(st.pop>3000&&!T.includes(HO))hint('ho','Bei über 3.000 Einwohnern wird ein Krankenhaus gebraucht.');
   if(st.pop>400){let n=0,u=0;for(let i=0;i<N*N;i++)if(needG(i)){n++;if(!GC[i])u++}if(n&&u/n>.25)hint('garb',gCap?'Die Müllabfuhr schafft nicht alles – baue eine weitere Deponie oder einen Recyclinghof.':'Der Müll türmt sich! Baue eine Mülldeponie (unter „Versorgung“).')}
-  eventTick();wishTick();
+  eventTick();wishTick();initTick();MOOD*=.9;if(DEMO&&--DEMO.left<=0)DEMO=null;if(month%1===0)makePaper();
   if(st.pop>1500&&!T.includes(KA))hint('ka','Das Abwasser fließt ungeklärt in den Fluss! Baue eine Kläranlage (unter „Versorgung“).');if(st.pop>2500&&!T.includes(52))hint('cem','Die Bürger wünschen sich einen Friedhof (unter „Behörden“).');
   checkScen();
   if(month%12===0){news('Frohes neues Jahr '+(2027+month/12)+'!');save(true)}
@@ -402,6 +438,7 @@ function costAt(tool,x,y){const i=idx(x,y),t=T[i];
   if(tool.k==='dist'||tool.k==='route')return 0;
   if(tool.t===FD&&!nearWater(i))return -1;
   if(SP[tool.t]&&SP[tool.t].water&&!nearWater(i))return -1;
+  if(tool.t===SI&&TH.id==='nord'&&!nearWater(i))return -1;
   if(tool.k==='dike')return t===DK?null:(t===G||t===TR)&&nearWater(i)?tool.c:-1;
   if(tool.k==='tunnel')return TN[i]?null:t===G||t===TR?tool.c+(HC?Math.round(th(x+.5,y+.5)*20):0):t===RO?tool.c:-1;
   if(tool.k==='tree')return t===G?tool.c:null;
@@ -512,7 +549,7 @@ function nightPass(){if(NIGHT<.02)return;const n=NIGHT,mix=(a,b)=>Math.round(a+(
   g.globalCompositeOperation='source-over';g.globalAlpha=Math.min(1,n*1.2);for(const p of LW)poly(p,'#ffd77a');
   g.globalCompositeOperation='lighter';for(const[x,y,r,c]of LG){g.globalAlpha=n*(c===4?.9:.75);g.drawImage(GLOW[c],x-r,y-r,r*2,r*2)}g.globalAlpha=1;g.globalCompositeOperation='source-over';if(TH.id==='arct'&&n>.3){g.setTransform(DPR,0,0,DPR,0,0);aurora(n)}}
 function applyTheme(id,quick){TH=THEMES[id]||THEMES.nord;GR.splice(0,4,...TH.grass);WC.splice(0,4,...TH.water);SAND=TH.sand;CUR=TH.cur;SP[24].n=TH.church;NAME[24]=TH.church;
-  const tc=TOOLS.find(t=>t.t===24);if(tc)tc.n=TH.church;{const tl=TOOLS.find(t=>t.t===45);if(tl){tl.n=LMN[TH.id]||'Wahrzeichen';NAME[45]=tl.n}}SEAS=(TH.seas||(TH.id==='arab'?[1,1,1,1,1,1,1,1,1,1,1,1]:[3,3,0,0,0,1,1,1,2,2,2,3]))[(month||0)%12];
+  const tc=TOOLS.find(t=>t.t===24);if(tc)tc.n=TH.church;{const tl=TOOLS.find(t=>t.t===45);if(tl){tl.n=LMN[TH.id]||'Wahrzeichen';NAME[45]=tl.n}const ts=TOOLS.find(t=>t.t===SI);if(ts){ts.n=SPN[TH.id]||'Spezialbetrieb';NAME[SI]=ts.n}}SEAS=(TH.seas||(TH.id==='arab'?[1,1,1,1,1,1,1,1,1,1,1,1]:[3,3,0,0,0,1,1,1,2,2,2,3]))[(month||0)%12];
   if(!quick&&typeof ICON!=='undefined'){TOOLS.forEach(t=>ICON[t.k]=iconFor(t.k));drawBar()}}
 /* ---------- Zeichnen ---------- */
 const cv=$('c');let g=cv.getContext('2d'),Z=1,ox=0,oy=0,VW=0,VH=0,DPR=1,time=0,ZO=0;
@@ -594,6 +631,7 @@ function ground(x,y,t,v,l,i){const d=dia();
   if(t===48){poly(d,(v&1)?'#eedcab':'#e8d49f');shore(x,y,0,1);D4.forEach(([dx,dy])=>{const X=x+dx,Y=y+dy;if(!inb(X,Y))return;const j=idx(X,Y);if(T[j]===WA||T[j]===48)return;const px=-dy,py=dx,q=(a,b)=>P(.5+dx*a+px*b,.5+dy*a+py*b);poly([q(.5,-.5),q(.5,.5),q(.3,.5),q(.3,-.5)],'#cfc6b4');ln(q(.3,-.5),q(.3,.5),'#b5ab96',1)});return}
   if(t===51){poly(d,'#d8d1c1');if(Z>.5){g.strokeStyle='rgba(120,100,80,.18)';g.lineWidth=1;g.beginPath();for(const o of[.25,.5,.75]){g.moveTo(...P(o,0));g.lineTo(...P(o,1));g.moveTo(...P(0,o));g.lineTo(...P(1,o))}g.stroke()}return}
   if(t===KA||t===GB){poly(d,'#c6c1b2');return}
+  if(t===SI){poly(d,{nord:'#c6c1b2',arab:'#d9c08a',arct:'#b9b5ab',usa:'#a88a5a',japan:'#7a6a4a',med:'#9a7a5a',trop:'#7a6a3a'}[TH.id]||'#9a7a5a');return}
   if((t===CO||t===IN)&&l>0||t===PL||isSvc(t)&&t!==ST||isSp(t)){poly(d,'#c6c1b2');if(Z>.55){g.strokeStyle='rgba(0,0,0,.06)';g.lineWidth=1;g.beginPath();const a=P(.5,0),b=P(.5,1),c=P(0,.5),e=P(1,.5);g.moveTo(...a);g.lineTo(...b);g.moveTo(...c);g.lineTo(...e);g.stroke()}return}
   grass(v,TH.oasis&&NEARW&&NEARW[i]<=2?TH.oasis[v&3]:GR[v&3]);shore(x,y,0,t===G||t===TR||t===PA||isZone(t)&&!l);
   if(isZone(t)){const k=.08,q=[P(k,k),P(1-k,k),P(1-k,1-k),P(k,1-k)];poly(q,ZT[t]);
@@ -626,7 +664,7 @@ function rail(m,over){const cv=curveOf(m);if(!over){if(cv)annulus(cv,.17,.83,'#a
       for(const o of[-.065,.065]){const a2=P(.5+px*(t+o),.5+py*(t+o)),b2=P(.5+dx*.5+px*(t+o),.5+dy*.5+py*(t+o));ln(a2,b2,'#45484d',1.8);ln(a2,b2,'#d9dce0',.6)}}})}
 function pole(m){const b=P(.5,.5),t=P(.5,.5,26);ln(b,t,'#6b5a46',2.2);ln([t[0]-5*Z,t[1]+2.5*Z],[t[0]+5*Z,t[1]-2.5*Z],'#6b5a46',1.6);
   D4.forEach(([dx,dy],k)=>{if(!(m>>k&1))return;const e=P(.5+dx,.5+dy,26);g.strokeStyle='#2c2c2c';g.lineWidth=Z*.8;g.beginPath();g.moveTo(t[0],t[1]);g.quadraticCurveTo((t[0]+e[0])/2,(t[1]+e[1])/2+4*Z,(t[0]+e[0])/2,(t[1]+e[1])/2+2*Z);g.stroke()})}
-const BH={47:10,50:6,53:14,48:2,49:12,51:4,52:10,54:94,45:70,46:12,44:24,41:6,42:20,43:14,36:16,37:9,38:16,39:14,40:44,4:[0,24,30,75],5:[0,15,40,110],6:[0,14,22,28],7:24,10:24,11:22,12:24,16:32,17:14,14:13,18:8};
+const BH={55:16,47:10,50:6,53:14,48:2,49:12,51:4,52:10,54:94,45:70,46:12,44:24,41:6,42:20,43:14,36:16,37:9,38:16,39:14,40:44,4:[0,24,30,75],5:[0,15,40,110],6:[0,14,22,28],7:24,10:24,11:22,12:24,16:32,17:14,14:13,18:8};
 function dome(u,v,z,r,col){const c=P(u,v,z),rx=r*TW*Z*1.2;g.fillStyle=sh(col,.8);g.beginPath();g.ellipse(c[0],c[1],rx,rx*.45,0,0,7);g.fill();g.fillStyle=col;g.beginPath();g.ellipse(c[0],c[1],rx,rx*.95,0,Math.PI,2*Math.PI);g.fill();
   g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(c[0]-rx*.35,c[1]-rx*.45,rx*.25,rx*.35,0,0,7);g.fill();ln([c[0],c[1]-rx*.95],[c[0],c[1]-rx*1.3],'#c9a640',1.2)}
 function fachwerk(u0,v0,u1,v1,h){const c='#5a3a24',L=(a,b2)=>ln(a,b2,c,1.1);for(const sd of[FLs(),FRs()]){const[[a,b],[cc,d]]=sideUV(sd,u0,v0,u1,v1),pt=(t,z)=>P(a+(cc-a)*t,b+(d-b)*t,z);
@@ -722,6 +760,7 @@ function building(t,l,v,sh_){
     poly([P(.44,.28,32),P(.56,.28,32),P(.56,.72,32),P(.44,.72,32)],'#d4493a');poly([P(.28,.44,32),P(.72,.44,32),P(.72,.56,32),P(.28,.56,32)],'#d4493a');return}
   if(t===SD){box(.04,.04,.96,.96,0,12,'#c3c6cc','#9ea2a8');poly([P(.18,.18,12),P(.82,.18,12),P(.82,.82,12),P(.18,.82,12)],'#4fae4a');
     ln(P(.5,.18,12),P(.5,.82,12),'#fff',1.2);for(const[u,v2]of[[.06,.06],[.94,.06],[.94,.94],[.06,.94]]){const tp=P(u,v2,34);ln(P(u,v2,12),tp,'#777',1.5);g.fillStyle='#fff6c2';g.fillRect(tp[0]-3*Z,tp[1]-2*Z,6*Z,3*Z)}return}
+  if(t===SI){special(v);return}
   if(t===DK){box(.04,.04,.96,.96,0,6,'#8a7a5a','#7cb455');return}
   if(t===KA){shadow(.05,.05,.95,.95,10);for(const[u,v2,r2]of[[.3,.3,.22],[.72,.32,.18],[.3,.72,.18]]){box(u-r2,v2-r2,u+r2,v2+r2,0,6,'#b9b5ab');const q=P(u,v2,6);g.fillStyle='#6f8f6a';g.beginPath();g.ellipse(q[0],q[1],r2*TW*Z*.95,r2*HH*Z*.95,0,0,7);g.fill();ln([q[0]-r2*TW*Z*.8,q[1]],[q[0]+r2*TW*Z*.8,q[1]],'#555',1)}box(.6,.6,.92,.92,0,14,'#e9e4d8');wins(.6,.6,.92,.92,4,6,1,2,'#5d7fa3');return}
   if(t===GB){for(const[u,v2,c,z]of[[.82,.2,'#c0392b',0],[.82,.2,'#2f7fd6',6],[.82,.45,'#e7a91a',0],[.18,.75,'#3c9c48',0],[.18,.75,'#8a4fb0',6]])box(u-.12,v2-.08,u+.12,v2+.08,z,6,c,sh(c,1.15));
@@ -886,6 +925,8 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
     const i=idx(x,y),t=T[i];ground(x,y,BR[i]?WA:t,VR[i],LV[i],i);{const sl=slopeShade(x,y);if(sl)poly(dia(),sl)}
     if(BR[i])bridgeDeck(i,x,y);else if(TN[i]&&t===RO)tunnelPiece(i,x,y);else piece(i,x,y);
     if(overlay===8)poly(dia(),'rgba(12,18,30,.62)');
+    if(overlay===9){const n2=NOISE[i];if(n2>.04)poly(dia(),`rgba(200,40,170,${Math.min(.75,.15+n2*.8)})`)}
+    if(overlay===10&&T[i]===RE&&LV[i]){const h=HAP[i]/100;poly(dia(),`rgba(${Math.round(230-h*170)},${Math.round(60+h*150)},70,.6)`)}
     if(NIGHT>.05&&Z>.4){const c=cls(i);if(c===3&&(x+y)%2===0){const q=P(.22,.22,BR[i]?14:4);LG.push([q[0],q[1],15*Z,0])}else if((c===1||c===2)&&(x+y)%3===0){const q=P(.5,.5,8);LG.push([q[0],q[1],18*Z,1])}}
     if(FLOOD[i]>0){g.globalAlpha=Math.min(1,FLOOD[i]/3);poly(dia(),'rgba(63,143,208,.7)');const w=(time*.7+x*.3)%1;ln(P(.2+w*.5,.5),P(.35+w*.5,.5),'rgba(255,255,255,.6)',1.2);g.globalAlpha=1}
     if(overlay===5){poly(dia(),'rgba(15,20,40,.6)');uLines(i,x,y)}
@@ -1051,6 +1092,7 @@ function iconFor(k){const c=document.createElement('canvas');c.width=c.height=96
   if(k==='exit'){poly(dia(),GR[0]);road(10);highway(5);const u=c.toDataURL();[g,Z,ox,oy]=old;return u}
   if(k==='pipe'){poly(dia(),'#2a3040');ln(P(0,.5),P(1,.5),'#4fc3ff',5);const u=c.toDataURL();[g,Z,ox,oy]=old;return u}
   if(k==='tram'){poly(dia(),GR[0]);road(5);linear(5,SP_TRAM);const q=P(.5,.5);g.fillStyle='#d4493a';g.fillRect(q[0]-9,q[1]-14,18,11);g.fillStyle='#bfe0f5';g.fillRect(q[0]-7,q[1]-12,14,4);ln([q[0],q[1]-14],[q[0],q[1]-22],'#333',1.2);const u=c.toDataURL();[g,Z,ox,oy]=old;return u}
+  if(k==='spec'){poly(dia(),{nord:'#c6c1b2',arab:'#d9c08a',arct:'#b9b5ab',usa:'#a88a5a',japan:'#7a6a4a',med:'#9a7a5a',trop:'#7a6a3a'}[TH.id]||'#9a7a5a');special(0);const u=c.toDataURL();[g,Z,ox,oy]=old;return u}
   if(k==='tunnel'){poly(dia(),GR[0]);road(5);const s=Z;const u=c.toDataURL();[g,Z,ox,oy]=old;return u}
   if(k==='tree'){poly(dia(),GR[0]);tree(.35,.4,1,0);tree(.7,.6,.9,4);const u=c.toDataURL();[g,Z,ox,oy]=old;return u}
   if(k==='alley'){poly(dia(),GR[0]);road(5);for(const[u2,v2]of[[.1,.1],[.9,.1],[.1,.9],[.9,.9]])tree(u2,v2,.5,0);const u=c.toDataURL();[g,Z,ox,oy]=old;return u}
@@ -1088,15 +1130,15 @@ $('fly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 let pend=null;
 function setSpeed(s){speed=s;[...$('speed').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===s))}
 $('speed').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSpeed(+b.dataset.s)});
-const VIEWS=['Normal','Strom','Bodenwert','Verschmutzung','Verkehr','U-Bahn','Wasser','Müll','Liniennetz'];
-$('bView').onclick=()=>{overlay=(overlay+1)%9;$('bView').textContent='Ansicht: '+VIEWS[overlay]};
+const VIEWS=['Normal','Strom','Bodenwert','Verschmutzung','Verkehr','U-Bahn','Wasser','Müll','Liniennetz','Lärm','Zufriedenheit'];
+$('bView').onclick=()=>{overlay=(overlay+1)%11;$('bView').textContent='Ansicht: '+VIEWS[overlay]};
 let lastPopBar=-1;function seasonUpd(){const ns=(TH.seas||(TH.id==='arab'?[1,1,1,1,1,1,1,1,1,1,1,1]:[3,3,0,0,0,1,1,1,2,2,2,3]))[month%12];if(ns!==SEAS){const was=SEAS;SEAS=ns;if(typeof drawBar==='function'&&playing&&was>=0&&TH.id!=='trop'&&TH.id!=='arab')news(['Der Frühling ist da!','Sommer in '+name+'!','Es wird Herbst.','Der Winter ist da!'][ns])}}
 function clockUI(){const h=Math.floor(dayT*24),m=Math.floor((dayT*24-h)*4)*15;$('date').textContent=MON[month%12]+' '+(2027+Math.floor(month/12))+' · '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+(WX.k>.3&&WXN[WX.type]?' · '+WXN[WX.type]:'')}
 function hud(){goalUI();if(st&&Math.floor(st.pop/500)!==lastPopBar){lastPopBar=Math.floor(st.pop/500);drawBar()}$('money').textContent=fmt(money)+' '+CUR;$('money').classList.toggle('neg',money<0);$('pop').textContent=fmt(st.pop);
   clockUI();$('cName').textContent=name;$('cRank').textContent=RANKS[rank][1]+' · '+fmt(st.jc+st.ji+st.js)+' Arbeitsplätze';
   for(const[k,e]of[['r','dR'],['c','dC'],['i','dI']]){const v=dem[k],el=$(e);el.style.height=Math.abs(v)*50+'%';el.style.bottom=v>=0?'50%':(50-Math.abs(v)*50)+'%';el.style.opacity=v>=0?1:.45}
   if(!$('budget').classList.contains('hide'))budUI();if(!$('nbs').classList.contains('hide'))nbUI();if(infoAt)showInfo(...infoAt)}
-let QUIET=0;function news(t,bad){if(QUIET)return;const d=document.createElement('div');d.className='card'+(bad?' bad':'');d.textContent=t;$('news').appendChild(d);
+let QUIET=0;function news(t,bad){if(QUIET)return;NLOG.push([t,bad?1:0,month]);if(NLOG.length>40)NLOG.shift();const d=document.createElement('div');d.className='card'+(bad?' bad':'');d.textContent=t;$('news').appendChild(d);
   while($('news').children.length>3)$('news').firstChild.remove();setTimeout(()=>d.remove(),7000)}
 let infoAt=null;
 function showInfo(x,y){infoAt=[x,y];const i=idx(x,y),t=T[i],l=LV[i],rows=[];
@@ -1119,19 +1161,29 @@ function showInfo(x,y){infoAt=[x,y];const i=idx(x,y),t=T[i],l=LV[i],rows=[];
   rows.push(['Feld',`<b>${x+1} / ${y+1}</b>`]);
   $('iT').textContent=(BR[i]?'Brücke: ':'')+NAME[t];$('iR').innerHTML=rows.map(r=>`<span>${r[0]}</span>${r[1]}`).join('');$('info').style.display='block'}
 $('infoX').onclick=()=>{infoAt=null;$('info').style.display='none'};
-function budUI(){const p=last.p,r=[['Steuereinnahmen',`<b class="ok">+${fmt(last.inc)} ${CUR}</b>`],['Pendler & Handel',`<b class="ok">+${fmt(last.trade)} ${CUR}</b>`]];
+function budUI(){taxUI();const p=last.p,r=[['Steuereinnahmen',`<b class="ok">+${fmt(last.inc)} ${CUR}</b>`],['Pendler, Handel & Tourismus',`<b class="ok">+${fmt(last.trade)} ${CUR}</b>`],['&nbsp;&nbsp;davon Tourismus',`<small>${fmt(last.tourInc||0)} ${CUR} · ${fmt(last.tourists||0)} Gäste</small>`],['&nbsp;&nbsp;davon Nachbarhandel',`<small>${fmt(last.tradeN||0)} ${CUR}</small>`]];
   for(const k in p)r.push([k,`<b>−${fmt(p[k])} ${CUR}</b>`]);const net=last.inc+last.trade-last.out;
   r.push(['<b>Saldo pro Monat</b>',`<b class="${net<0?'bad':'ok'}" style="border-top:2px solid var(--line);padding-top:4px">${net<0?'−':'+'}${fmt(Math.abs(net))} ${CUR}</b>`]);
   r.push(['Müllabfuhr',`<b class="${gUse>gCap?'bad':''}">${gUse} / ${gCap}</b>`]);
   r.push(['Wassernetz',`<b class="${wUse>wCap?'bad':''}">${wUse} / ${wCap}</b>`]);
   r.push(['Stromnetz',`<b class="${pUse>pCap?'bad':''}">${pUse} / ${pCap}</b>`]);
   r.push(['Autobahnanschluss',`<b class="${any('hw')?'ok':''}">${any('hw')?'ja':'nein'}</b>`],['Bahnanschluss',`<b class="${any('rail')?'ok':''}">${any('rail')?'ja':'nein'}</b>`]);
-  $('budR').innerHTML=r.map(x=>`<span>${x[0]}</span>${x[1]}`).join('')}
+  $('budR').innerHTML=r.map(x=>`<span>${x[0]}</span>${x[1]}`).join('');
+  $('loanC').innerHTML=(LOANS.length?LOANS.map(L=>`<div class="chk"><span>${fmt(L.amt)} ${CUR} · ${L.r} %</span><small>noch ${L.left} Monate à ${fmt(L.pay)} ${CUR}</small></div>`).join(''):'<p class="mute">Keine Kredite.</p>')+`<div class="grid3">${LOANT.map((l,k)=>`<button class="btn" data-loan="${k}">${fmt(l[0])} ${CUR}<small>${l[1]/12} J. · ${l[2]} %</small></button>`).join('')}</div>`;
+  $('ordC').innerHTML=ORDS.map(o=>`<label class="chk"><input type="checkbox" data-ord="${o.k}" ${ORD[o.k]?'checked':''}><span><b>${o.n}</b> <small>${o.k==='oepnv'?fmt(Math.round(st.pop*.03)):o.c} ${CUR}/Monat</small><br><small>${o.d}</small></span></label>`).join('');
+  const lk=anyLink();$('trC').innerHTML=(lk?'':'<p class="mute">Erst eine Verbindung zu einer Nachbarstadt herstellen (Straße, Bahn …).</p>')+[['pw','Überschüssigen Strom verkaufen',`frei: ${Math.max(0,pCap-pUse)}`],['wa','Überschüssiges Wasser verkaufen',`frei: ${Math.max(0,wCap-wUse)}`],['ga','Müll der Nachbarn annehmen','+300 '+CUR+', belegt 80 Müllplätze']].map(([k,n,d])=>`<label class="chk"><input type="checkbox" data-tr="${k}" ${TRADE[k]?'checked':''} ${lk?'':'disabled'}><span><b>${n}</b><br><small>${d}</small></span></label>`).join('')}
 function statUI(){const H=HIST.length?HIST:[{m:0,p:0,g:money,j:0,s:0}],last=H[H.length-1],prev=H[Math.max(0,H.length-13)];
   const ch=(k,lab,col,f)=>{const vs=H.map(h=>h[k]),mn=Math.min(0,...vs),mx=Math.max(1,...vs),w=300,hh=80,pts=vs.map((v,i)=>`${(vs.length<2?0:i/(vs.length-1)*w).toFixed(1)},${(hh-4-(v-mn)/(mx-mn)*(hh-8)).toFixed(1)}`).join(' ');
     const d=last[k]-prev[k],z0=hh-4-(0-mn)/(mx-mn)*(hh-8);
     return`<div class="chart"><div class="hd"><span>${lab}</span><span><b>${f(last[k])}</b> <small>${d>=0?'+':'−'}${f(Math.abs(d))} in 12 Monaten</small></span></div><svg viewBox="0 0 ${w} ${hh}" preserveAspectRatio="none">${mn<0?`<line x1="0" x2="${w}" y1="${z0}" y2="${z0}" stroke="#d4493a" stroke-dasharray="3 3" stroke-width="1"/>`:''}<polyline fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke" points="${pts}"/></svg></div>`};
-  $('statC').innerHTML=`<p style="margin:0">Seit ${MON[(H[0].m-1+1200)%12]} ${2027+Math.floor((H[0].m-1)/12)} · ein Punkt pro Monat</p>`+ch('p','Einwohner','#3c9c48',fmt)+ch('g','Stadtkasse','#2f7fd6',v=>fmt(v)+' '+CUR)+ch('j','Arbeitsplätze','#d39b12',fmt)+ch('s','Straßen im Stau','#d4493a',v=>Math.round(v)+' %')}
+  $('statC').innerHTML=`<p style="margin:0">Seit ${MON[(H[0].m-1+1200)%12]} ${2027+Math.floor((H[0].m-1)/12)} · ein Punkt pro Monat</p>`+ch('p','Einwohner','#3c9c48',fmt)+ch('g','Stadtkasse','#2f7fd6',v=>fmt(v)+' '+CUR)+ch('j','Arbeitsplätze','#d39b12',fmt)+ch('s','Straßen im Stau','#d4493a',v=>Math.round(v)+' %')+distStats()}
+function distStats(){const rows=[];const calc=(x0,y0,x1,y1)=>{let p2=0,j=0,v=0,nv=0,h=0,nh=0,sc=0,ns=0,no=0;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=idx(x,y),t=T[i];if(t===RE)p2+=CAP[4][LV[i]];if(t===CO)j+=CAP[5][LV[i]];if(t===IN)j+=CAP[6][LV[i]];
+    if(isZone(t)){v+=VAL[i];nv++;ns++;if(COV[i*6])sc++;no+=NOISE[i]}if(HAP[i]){h+=HAP[i];nh++}}return[p2,j,nv?Math.round(v/nv*100):0,nh?Math.round(h/nh):'–',ns?Math.round(sc/ns*100):'–',ns?Math.round(no/ns*100):'–']};
+  rows.push(['<b>Ganze Stadt</b>',...calc(0,0,N-1,N-1)]);for(const d of DIST)rows.push([d.n.replace(/[<>&]/g,''),...calc(d.x0,d.y0,d.x1,d.y1)]);
+  return`<h3 class="sub">Stadtteile</h3>${DIST.length?'':'<p class="mute">Lege mit dem Werkzeug „Stadtteil“ Viertel an, um sie hier zu vergleichen.</p>'}<div class="tblw"><table class="dtab"><tr><th></th><th>Einw.</th><th>Jobs</th><th>Wert</th><th>Zufr.</th><th>Sicher</th><th>Lärm</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((c,k)=>`<td>${typeof c==='number'?fmt(c)+(k>=2?' %':''):c}</td>`).join('')}</tr>`).join('')}</table></div>
+   <p class="mute">Zufriedenheit der Stadt: <b>${Math.round(avgHap)} %</b> · Touristen pro Monat: <b>${fmt(last.tourists||0)}</b></p>`}
+$('bPaper').onclick=()=>{paperUI();paperNew=0;$('bPaper').classList.remove('dot');$('paper').classList.remove('hide')};$('paperX').onclick=()=>$('paper').classList.add('hide');$('paper').addEventListener('click',e=>{if(e.target.id==='paper')$('paper').classList.add('hide')});
+$('iniY').onclick=()=>{if(INIT){INIT.yes();news('Du hast der '+INIT.t+' zugestimmt.')}INIT=null;$('ini').classList.add('hide');hud()};$('iniN').onclick=()=>{if(INIT)INIT.no();INIT=null;$('ini').classList.add('hide');hud()};
 $('bAdv').onclick=()=>{advUI();$('adv').classList.remove('hide')};$('advX').onclick=()=>$('adv').classList.add('hide');$('adv').addEventListener('click',e=>{if(e.target.id==='adv')$('adv').classList.add('hide')});
 const DCOL=['#d4493a','#2f7fd6','#3c9c48','#d39b12','#8a4fb0','#1f9e9e'];
 $('dOk').onclick=()=>{const n=$('dIn').value.trim()||'Viertel';if(distEdit.k>=0)DIST[distEdit.k].n=n;else DIST.push({...distEdit.rect,n,c:DCOL[DIST.length%DCOL.length]});$('dist').classList.add('hide');news('Stadtteil „'+n+'“ gespeichert.')};
@@ -1144,18 +1196,20 @@ $('optDay').onchange=e=>{dayOn=e.target.checked};$('optWx').onchange=e=>{wxOn=e.
 $('disRow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!playing)return;$('menu').classList.add('hide');disaster(b.dataset.d)});
 $('bBudget').onclick=()=>{budUI();$('budget').classList.remove('hide')};$('budX').onclick=()=>$('budget').classList.add('hide');
 for(const o of['budget','nbs'])$(o).addEventListener('click',e=>{if(e.target.id===o)$(o).classList.add('hide')});
-$('tax').oninput=e=>{tax=+e.target.value;$('taxV').textContent=tax+' %'};
+for(const k of['r','c','i'])$('tax'+k).oninput=e=>{TAX[k]=+e.target.value;taxUI()};
+$('budget').addEventListener('click',e=>{const b=e.target.closest('[data-loan]');if(b)takeLoan(+b.dataset.loan)});
+$('budget').addEventListener('change',e=>{const o=e.target.dataset.ord,t2=e.target.dataset.tr;if(o){ORD[o]=e.target.checked;news((e.target.checked?'Verordnung beschlossen: ':'Verordnung aufgehoben: ')+ORDS.find(q=>q.k===o).n);recalc()}if(t2){TRADE[t2]=e.target.checked;recalc()}});
 
 /* ---------- Speichern / Menü ---------- */
 const KEY='neustadt-v1';
-function save(auto){try{localStorage.setItem(KEY,JSON.stringify({name,T:[...T],LV:[...LV],VR:[...VR],BR:[...BR],XR:[...XR],OWN:[...OWN],EL:[...EL],UL:[...UL],PI:[...PI],TM:[...TM],TN:[...TN],AL:[...AL],HP:[...HP],N,NB,HIST,dayT,dayOn,disOn,wxOn,SCN,DIST,EVT,WISH,REG:TH.id,HC:HC?[...HC]:null,money,month,tax,rank,cam:[ox,oy,Z]}));if(!auto)$('msg').textContent='Gespeichert (in diesem Browser).';$('bLoad').disabled=false}catch(e){if(!auto)$('msg').textContent='Speichern geht hier leider nicht.'}}
+function save(auto){try{localStorage.setItem(KEY,JSON.stringify({name,T:[...T],LV:[...LV],VR:[...VR],BR:[...BR],XR:[...XR],OWN:[...OWN],EL:[...EL],UL:[...UL],PI:[...PI],TM:[...TM],TN:[...TN],AL:[...AL],HP:[...HP],N,NB,HIST,dayT,dayOn,disOn,wxOn,SCN,DIST,EVT,WISH,TAX,LOANS,ORD,TRADE,MOOD,INITF,PROM,DEMO,PAPER:PAPER.slice(-3),REG:TH.id,HC:HC?[...HC]:null,money,month,tax,rank,cam:[ox,oy,Z]}));if(!auto)$('msg').textContent='Gespeichert (in diesem Browser).';$('bLoad').disabled=false}catch(e){if(!auto)$('msg').textContent='Speichern geht hier leider nicht.'}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)),M=Math.round(Math.sqrt(d.T.length));applyTheme(d.REG||'nord');selReg=TH.id;
   if(M!==N){newWorld(Math.random()*1e9|0);HC=new Float32Array(NC*NC);const off=(N-M)>>1;for(let y=0;y<M;y++)for(let x=0;x<M;x++){const o=y*M+x,i=idx(x+off,y+off);T[i]=d.T[o];LV[i]=d.LV[o];VR[i]=d.VR[o];BR[i]=d.BR?d.BR[o]:0;XR[i]=d.XR?d.XR[o]:0}d.cam=null}
   else{T=Uint8Array.from(d.T);LV=Uint8Array.from(d.LV);VR=Uint8Array.from(d.VR);BR=d.BR?Uint8Array.from(d.BR):new Uint8Array(N*N);XR=d.XR?Uint8Array.from(d.XR):new Uint8Array(N*N);
     HC=d.HC?Float32Array.from(d.HC):new Float32Array(NC*NC);OWN=d.OWN?Int32Array.from(d.OWN):new Int32Array(N*N).fill(-1);EL=d.EL?Uint8Array.from(d.EL):new Uint8Array(N*N);UL=d.UL?Uint8Array.from(d.UL):new Uint8Array(N*N);PI=d.PI?Uint8Array.from(d.PI):new Uint8Array(N*N);TM=d.TM?Uint8Array.from(d.TM):new Uint8Array(N*N);TN=d.TN?Uint8Array.from(d.TN):new Uint8Array(N*N);AL=d.AL?Uint8Array.from(d.AL):new Uint8Array(N*N);HP=d.HP?Uint8Array.from(d.HP):new Uint8Array(N*N);NB=d.NB||NB}
-  if(!NB)NB=TOWNS.slice(0,4).map(n=>({n,pop:6000,c:{}}));money=d.money;month=d.month;tax=d.tax;rank=d.rank||0;SCN=d.SCN||null;DIST=d.DIST||[];EVT=d.EVT||null;WISH=d.WISH||[];NEARW=new Uint8Array(N*N).fill(99);{const q=[];for(let i=0;i<N*N;i++)if(T[i]===WA){NEARW[i]=0;q.push(i)}let qi=0;while(qi<q.length){const i=q[qi++];if(NEARW[i]>=12)continue;for(const j of nb4(i,()=>true))if(NEARW[j]>NEARW[i]+1){NEARW[j]=NEARW[i]+1;q.push(j)}}}SEAS=-1;HIST=d.HIST||[];dayT=d.dayT??.32;dayOn=d.dayOn??true;disOn=d.disOn??true;wxOn=d.wxOn??true;$('optWx').checked=wxOn;BOATS=[];$('optDay').checked=dayOn;$('optDis').checked=disOn;UNDO=[];name=d.name||'OppidumNovum';
+  if(!NB)NB=TOWNS.slice(0,4).map(n=>({n,pop:6000,c:{}}));money=d.money;month=d.month;tax=d.tax;rank=d.rank||0;SCN=d.SCN||null;DIST=d.DIST||[];EVT=d.EVT||null;WISH=d.WISH||[];TAX=d.TAX||{r:d.tax,c:d.tax,i:d.tax};LOANS=d.LOANS||[];ORD=d.ORD||{};TRADE=d.TRADE||{};MOOD=d.MOOD||0;INITF=d.INITF||{};PROM=d.PROM||null;DEMO=d.DEMO||null;PAPER=d.PAPER||[];NEARW=new Uint8Array(N*N).fill(99);{const q=[];for(let i=0;i<N*N;i++)if(T[i]===WA){NEARW[i]=0;q.push(i)}let qi=0;while(qi<q.length){const i=q[qi++];if(NEARW[i]>=12)continue;for(const j of nb4(i,()=>true))if(NEARW[j]>NEARW[i]+1){NEARW[j]=NEARW[i]+1;q.push(j)}}}SEAS=-1;HIST=d.HIST||[];dayT=d.dayT??.32;dayOn=d.dayOn??true;disOn=d.disOn??true;wxOn=d.wxOn??true;$('optWx').checked=wxOn;BOATS=[];$('optDay').checked=dayOn;$('optDis').checked=disOn;UNDO=[];name=d.name||'OppidumNovum';
   dem={r:.5,c:.3,i:.3};hinted={};asks=[];cars=[];trains=[];trams=[];utrains=[];CAB=[];alloc();recalc();stats();demand();budget();money-=last.inc+last.trade-last.out;
-  if(d.cam)[ox,oy,Z]=d.cam;else center();seasonUpd();$('tax').value=tax;$('taxV').textContent=tax+' %';$('nameIn').value=name;return true}catch(e){return false}}
+  if(d.cam)[ox,oy,Z]=d.cam;else center();seasonUpd();taxUI();$('nameIn').value=name;return true}catch(e){return false}}
 function hasSave(){try{return!!localStorage.getItem(KEY)}catch(e){return false}}
 $('bLoad').disabled=!hasSave();
 function rotateView(dir){const w=pickC(VW/2,VH/2);ROT=(ROT+dir+4)%4;const[X,Y]=rotF(w[0],w[1]);ox=VW/2-(X-Y)*TW*Z;oy=VH/2-(X+Y)*HH*Z+th(w[0],w[1])*HV*Z;miniDraw()}
@@ -1163,6 +1217,47 @@ function center(){Z=VW<700?.7:.9;ox=VW/2;oy=VH/2-N*HH*Z}
 function regUI(){const old=TH.id;$('regs').innerHTML=Object.values(THEMES).map(t=>{applyTheme(t.id,1);const c=document.createElement('canvas');c.width=c.height=96;const o=[g,Z,ox,oy];g=c.getContext('2d');Z=1.15;ox=48;oy=94-HH*2*Z-4;TX=0;TY=0;
     poly(dia(),t.oasis?t.oasis[0]:GR[0]);building(RE,1,5);tree(.12,.85,.6,0);const u=c.toDataURL();[g,Z,ox,oy]=o;return`<button data-r="${t.id}" class="${t.id===selReg?'on':''}"><img alt="" src="${u}">${t.n}</button>`}).join('');applyTheme(old,1)}
 $('regs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;selReg=b.dataset.r;[...$('regs').children].forEach(x=>x.classList.toggle('on',x===b));if(playing)$('msg').textContent='Die Landschaft gilt für die nächste neue Stadt.'});
+/* ---------- Bürgerinitiativen ---------- */
+const CELEB=['Popstar Lumi Vega','Schauspieler Theo Brandt','Astronautin Mira Sol','Fußballstar Nico Ferro','Sternekoch Paolo Rinaldi','Sängerin Ava Moreau'];
+function demo(txt){const ps=[];for(let i=0;i<N*N;i++)if(T[i]===23||T[i]===51||T[i]===PA)ps.push(i);DEMO={left:4,pos:ps.length?ps[Math.random()*ps.length|0]:idx(N>>1,N>>1),txt};MOOD-=5;news('Demo in '+name+': '+txt,1)}
+function plantTrees(n){let k=0;for(let a=0;a<600&&k<n;a++){const i=Math.random()*N*N|0;if(T[i]!==G)continue;let near=false;around(i%N,i/N|0,3,j=>{if(T[j]===RE)near=true});if(near){T[i]=TR;k++}}return k}
+function initTick(){if(PROM){const ok=PROM.k==='wind'?T.filter(t=>t===WI).length>=PROM.n:PROM.k==='pool'?T.includes(29):PROM.k==='bus'?T.filter(t=>t===BU).length>=PROM.n:false;
+    if(ok){MOOD+=8;news('Versprechen gehalten: '+PROM.txt+' Die Bürger sind begeistert!');PROM=null}else if(month>=PROM.until){news('Versprechen gebrochen: '+PROM.txt,1);demo('Wir sind enttäuscht!');PROM=null}}
+  if(INIT||!playing||QUIET||st.pop<800||Math.random()>.05)return;const o=[];
+  o.push({t:'Initiative „Grüne Stadt“',q:'Die Initiative bittet um 3.000 '+CUR+' für neue Stadtbäume in den Wohnvierteln. Zustimmen?',yes:()=>{money-=3000;MOOD+=6;INITF.green=1;news(plantTrees(14)+' neue Bäume wurden gepflanzt.')},no:()=>demo('Mehr Grün für unsere Stadt!')});
+  if(T.includes(PL))o.push({t:'Initiative „Raus aus der Kohle“',q:'Bürger wollen, dass du innerhalb von 2 Jahren 3 weitere Windräder baust. Versprichst du das?',yes:()=>{PROM={k:'wind',n:T.filter(t=>t===WI).length+3,until:month+24,txt:'3 neue Windräder.'}},no:()=>demo('Saubere Luft statt Kohle!')});
+  if(any('hw')&&!INITF.wall)o.push({t:'Lärmschutz an der Autobahn',q:'Anwohner fordern Lärmschutzwände für 4.000 '+CUR+'. Bauen?',yes:()=>{money-=4000;INITF.wall=1;MOOD+=4;recalc()},no:()=>{MOOD-=3}});
+  if(!INITF.shops)o.push({t:'Längere Ladenöffnungszeiten',q:'Die Händler möchten abends länger öffnen. Erlauben?',yes:()=>{INITF.shops=1;MOOD-=1},no:()=>{MOOD+=1}});
+  if(!T.includes(29)&&st.pop>1500)o.push({t:'Initiative „Freibad jetzt!“',q:'Versprichst du ein Freibad innerhalb eines Jahres?',yes:()=>{PROM={k:'pool',until:month+12,txt:'Ein Freibad.'}},no:()=>demo('Wir wollen ein Freibad!')});
+  if(T.filter(t=>t===BU).length<3)o.push({t:'Bessere Busanbindung',q:'Pendler wünschen sich mindestens 3 Bushaltestellen innerhalb eines Jahres. Versprochen?',yes:()=>{PROM={k:'bus',n:3,until:month+12,txt:'3 Bushaltestellen.'}},no:()=>demo('Bus statt Stau!')});
+  INIT=o[Math.random()*o.length|0];$('iniT').textContent=INIT.t;$('iniQ').textContent=INIT.q;$('ini').classList.remove('hide')}
+function demoDraw(){if(!DEMO)return;const x=DEMO.pos%N+.5,y=(DEMO.pos/N|0)+.5,b=iso(x,y);b[1]-=th(x,y)*HV*Z;
+  for(let k=0;k<12;k++){const a=k*2.4,r=(8+(k*7)%14)*Z,px=b[0]+Math.cos(a)*r*1.6,py=b[1]+Math.sin(a)*r*.6,j=Math.abs(Math.sin(time*6+k))*2*Z;g.fillStyle=['#d4493a','#2f7fd6','#3c9c48','#f2c230'][k%4];g.fillRect(px-1.5*Z,py-7*Z-j,3*Z,5*Z);g.fillStyle='#f0c8a0';g.beginPath();g.arc(px,py-8.5*Z-j,1.6*Z,0,7);g.fill();
+    if(k%3===0){ln([px,py-8*Z-j],[px,py-17*Z-j],'#6b4a2a',1);g.fillStyle='#fffdf7';g.fillRect(px-5*Z,py-22*Z-j,10*Z,6*Z);g.fillStyle='#d4493a';g.fillRect(px-3.5*Z,py-20*Z-j,7*Z,1.2*Z)}}}
+/* ---------- Zeitung ---------- */
+const FILL={nord:['Leserbrief: „Endlich wieder Fischbrötchen am Hafen!“','Wetterfrosch sagt: Morgen windig, übermorgen auch.'],arab:['Basar meldet Rekordumsatz bei Gewürzen.','Leserbrief: „Mehr Schatten an den Bushaltestellen!“'],japan:['Kirschbaum im Stadtpark blüht zwei Tage früher.','Leserbrief: „Die Bahn war 30 Sekunden zu spät!“'],usa:['Diner an der Hauptstraße verkauft 10.000. Burger.','Leserbrief: „Wir brauchen mehr Parkplätze!“'],med:['Olivenernte fällt dieses Jahr üppig aus.','Leserbrief: „Mittagsruhe muss heilig bleiben!“'],trop:['Kokosnuss fällt auf Rathausdach – niemand verletzt.','Leserbrief: „Mehr Hängematten im Park!“'],arct:['Polarlichter über der Stadt begeistern Nachtschwärmer.','Leserbrief: „Bitte öfter Schnee räumen!“']};
+function makePaper(){const m=NLOG.filter(n=>n[2]>=month-1),pick=re=>m.find(n=>re.test(n[0])),H=HIST,prev=H[Math.max(0,H.length-2)]||{p:st.pop};
+  const h=pick(/ist jetzt eine/)||pick(/Feuer|Hochwasser|Tornado|Erdbeben/)||pick(/Promi|feiert|Messe|Marathon|Konzert|Flugschau|Rodeo|fest/i)||pick(/Demo|Versprechen|Wunsch erfüllt/);
+  const pd=st.pop-prev.p,head=h?h[0].split(/[!.]/)[0]+'!':pd>50?`${name} wächst: ${fmt(st.pop)} Einwohner`:pd<-50?`Bürger verlassen ${name}`:`Ruhiger Monat in ${name}`;
+  const arts=m.filter(n=>n!==h&&!/^(Willkommen|Führ|Ohne|Es wird|Der Frühling|Sommer in|Der Winter)/.test(n[0])).slice(-4).map(n=>n[0]);
+  PAPER.push({m:month,head,arts,pop:st.pop,pd,money:Math.round(money),hap:Math.round(avgHap),tour:last.tourists||0,fill:(FILL[TH.id]||FILL.nord)[month%2]});if(PAPER.length>6)PAPER.shift();paperNew=1;$('bPaper').classList.add('dot')}
+function paperUI(){const P2=PAPER[PAPER.length-1];if(!P2){$('paperC').innerHTML='<p>Die erste Ausgabe erscheint nächsten Monat.</p>';return}const d=`${MON[(P2.m-1+1200)%12]} ${2027+Math.floor((P2.m-1)/12)}`;
+  $('paperC').innerHTML=`<div class="paper"><div class="mast">${name.replace(/[<>&]/g,'')} Kurier</div><div class="pdate">Ausgabe ${d} · Preis: 1 ${CUR}</div><h3>${P2.head.replace(/[<>&]/g,'')}</h3>
+   <div class="pcols">${P2.arts.map(a=>`<p>${a.replace(/[<>&]/g,'')}</p>`).join('')||'<p>Keine besonderen Vorkommnisse.</p>'}<p><i>${P2.fill}</i></p></div>
+   <div class="pbox"><span>Einwohner <b>${fmt(P2.pop)}</b> (${P2.pd>=0?'+':'−'}${fmt(Math.abs(P2.pd))})</span><span>Stadtkasse <b>${fmt(P2.money)} ${CUR}</b></span><span>Zufriedenheit <b>${P2.hap} %</b></span><span>Touristen <b>${fmt(P2.tour)}</b></span></div></div>`}
+/* ---------- Spezialbetriebe ---------- */
+const SPN={nord:'Fischerei',arab:'Ölfeld',japan:'Teeplantage',usa:'Maisfarm',med:'Weingut',trop:'Bananenplantage',arct:'Erzmine'};
+function special(v){const id=TH.id;
+  if(id==='nord'){box(.05,.05,.95,.3,0,2,'#a88660');box(.4,.45,.95,.95,0,12,'#9fb6c4','#c9d6de');roof(.38,.43,.97,.97,12,6,'#5a6a74');for(const[u,v2]of[[.15,.55],[.25,.75],[.15,.85]])box(u-.06,v2-.05,u+.06,v2+.05,0,4,'#2f7fd6');const q=P(.3,.15,2+Math.sin(time*2)*.6);g.fillStyle='#d4493a';g.beginPath();g.ellipse(q[0],q[1],8*Z,3*Z,0,0,7);g.fill();ln(q,[q[0],q[1]-14*Z],'#555',1);return}
+  if(id==='arab'){for(const[u,v2,ph]of[[.3,.3,0],[.7,.65,1.7]]){box(u-.06,v2-.06,u+.06,v2+.06,0,10,'#6a6a6a');const a=Math.sin(time*2+ph)*.5,c=P(u,v2,13),L=14*Z;ln([c[0]-Math.cos(a)*L,c[1]-Math.sin(a)*L*.5],[c[0]+Math.cos(a)*L,c[1]+Math.sin(a)*L*.5],'#2b2f35',3*Z);const hd=[c[0]+Math.cos(a)*L,c[1]+Math.sin(a)*L*.5];g.fillStyle='#d4493a';g.fillRect(hd[0]-2*Z,hd[1]-2*Z,4*Z,6*Z);ln(hd,[hd[0],P(u,v2,0)[1]-2*Z],'#444',.8)}
+    box(.62,.12,.9,.4,0,12,'#e9e4d8');const t=P(.76,.26,12);g.fillStyle='#d6d0c4';g.beginPath();g.ellipse(t[0],t[1],.14*TW*Z,.14*HH*Z,0,0,7);g.fill();return}
+  if(id==='arct'){for(const u of[.2,.4])ln(P(u,.25,0),P(.3,.25,34),'#4a4e55',2*Z);ln(P(.3,.15,0),P(.3,.25,34),'#4a4e55',2*Z);const w=P(.3,.25,34);g.strokeStyle='#4a4e55';g.lineWidth=1.5*Z;g.beginPath();g.arc(w[0],w[1],4*Z,time*3,time*3+5);g.stroke();
+    for(const[u,v2,r2]of[[.65,.35,9],[.75,.7,12]]){const q=P(u,v2,0);g.fillStyle='#6f6a66';g.beginPath();g.ellipse(q[0],q[1],r2*Z,r2*.55*Z,0,Math.PI,2*Math.PI);g.fill()}box(.1,.55,.45,.9,0,12,'#c9874f','#a86a42');roof(.08,.53,.47,.92,12,6,'#4f5a62');return}
+  const rowC=id==='japan'?'#3f7a3a':id==='usa'?'#c9b23a':id==='med'?'#4f6a2f':'#3c8a3a';
+  for(let k=0;k<4;k++){const u=.12+k*.17;box(u,.1,u+.08,.62,0,id==='usa'?6:4,rowC,sh(rowC,1.2))}
+  if(id==='trop'){tree(.25,.8,.7,0);tree(.55,.85,.6,4)}
+  if(id==='usa'){box(.7,.62,.94,.94,0,14,'#b5402d','#e9dcc0');roof(.68,.6,.96,.96,14,8,'#5a5f66');box(.72,.12,.86,.26,0,30,'#c9c4b4');dome(.79,.19,30,.08,'#c9c4b4');return}
+  box(.62,.66,.92,.94,0,12,id==='japan'?'#e9e4d8':'#e8d7b8');roof(.6,.64,.94,.96,12,7,id==='japan'?'#3f454c':'#b5643a')}
 /* ---------- Tunnel ---------- */
 function tunnelPiece(i,x,y){D4.forEach(([dx,dy])=>{const X=x+dx,Y=y+dy;if(!inb(X,Y))return;const j=idx(X,Y);if(!(cls(j)>0||T[j]===HS)||TN[j])return;const px=-dy,py=dx,q=(a,b,z=0)=>P(.5+dx*a+px*b,.5+dy*a+py*b,z);
   poly([q(.12,-.23),q(.12,.23),q(.5,.23),q(.5,-.23)],'#565a61');poly([q(-.3,-.34,5),q(-.3,.34,5),q(.12,.34,11),q(.12,-.34,11)],sh(GR[0],.9));
@@ -1245,9 +1340,10 @@ function eventTick(){if(EVT&&EVT.left>0){EVT.left--;if(!EVT.left)news(EVT.n+' is
   if(nC3>=5)o.push({n:'Messe',m:{r:0,c:.15,i:.05},gold:2000,txt:'Firmen aus aller Welt kommen zur Messe.'});
   if(T.includes(SD))o.push({n:'Großes Stadionkonzert',m:{r:.05,c:.08,i:0},gold:3000,txt:'Ein ausverkauftes Konzert im Stadion!'});
   if(T.includes(AP))o.push({n:'Flugschau',m:{r:.03,c:.08,i:0},gold:2500,txt:'Kunstflieger begeistern die Besucher am Flughafen.'});
+  if(TOUR>=40){const cn=CELEB[Math.random()*CELEB.length|0];o.push({n:'Promi-Besuch',m:{r:.04,c:.1,i:0},gold:4000,celeb:1,txt:cn+' besucht '+name+'! Fans und Touristen strömen in die Stadt.'})}
   const e=o[Math.random()*o.length|0];const ps=[];for(let i=0;i<N*N;i++)if(T[i]===PA||T[i]===23||T[i]===SD)ps.push(i);if(!ps.length)for(let i=0;i<N*N;i++)if(T[i]===CO&&LV[i])ps.push(i);
-  EVT={n:e.n,m:e.m,left:6,pos:ps.length?ps[Math.random()*ps.length|0]:idx(N/2,N/2)};money+=e.gold;news(e.n+'! '+e.txt+' (+'+fmt(e.gold)+' '+CUR+')')}
-function eventDraw(){if(!EVT||EVT.left<=0)return;const x=EVT.pos%N+.5,y=(EVT.pos/N|0)+.5,b=iso(x,y),bz=th(x,y)*HV*Z;
+  EVT={n:e.n,m:e.m,celeb:e.celeb||0,left:6,pos:ps.length?ps[Math.random()*ps.length|0]:idx(N/2,N/2)};money+=e.gold;news(e.n+'! '+e.txt+' (+'+fmt(e.gold)+' '+CUR+')')}
+function eventDraw(){demoDraw();if(!EVT||EVT.left<=0)return;if(EVT.celeb){const x=EVT.pos%N+.5,y=(EVT.pos/N|0)+.5,b=iso(x,y);b[1]-=th(x,y)*HV*Z;g.fillStyle='#c0392b';g.beginPath();g.moveTo(b[0]-30*Z,b[1]);g.lineTo(b[0],b[1]-15*Z);g.lineTo(b[0]+6*Z,b[1]-12*Z);g.lineTo(b[0]-24*Z,b[1]+3*Z);g.fill();for(let k=0;k<5;k++)if((time*3+k)%1<.08){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(b[0]+(k-2)*14*Z,b[1]-(30+k*4)*Z,6*Z,0,7);g.fill()}}const x=EVT.pos%N+.5,y=(EVT.pos/N|0)+.5,b=iso(x,y),bz=th(x,y)*HV*Z;
   for(let k=0;k<9;k++){const ph=(time*.25+k*.37)%1,bx=b[0]+Math.sin(k*2.1+time*.8)*14*Z+(k-4)*5*Z,by=b[1]-bz-(20+ph*120+k*6)*Z;g.globalAlpha=1-ph*.8;
     ln([bx,by+6*Z],[bx+Math.sin(time*2+k)*2*Z,by+16*Z],'rgba(60,60,60,.6)',.6);g.fillStyle=['#d4493a','#2f7fd6','#f2c230','#3c9c48','#8a4fb0'][k%5];g.beginPath();g.ellipse(bx,by,4.5*Z,5.5*Z,0,0,7);g.fill()}
   g.globalAlpha=1;if(NIGHT>.3){for(let k=0;k<4;k++){const ph=(time*.5+k*.27)%1,cx=b[0]+(k-1.5)*40*Z,cy=b[1]-bz-(90+k*15)*Z,r=ph*36*Z;if(ph<.15)continue;
@@ -1260,8 +1356,10 @@ function distDialog(rect,k){distEdit={rect,k};const ex=k>=0?DIST[k]:null;$('dT')
 function distDraw(){if(!DIST.length||Z<.3)return;const show=TOOLS[tool].k==='dist';
   for(const d of DIST){const cx=(d.x0+d.x1+1)/2,cy=(d.y0+d.y1+1)/2,p=iso(cx,cy);p[1]-=th(cx,cy)*HV*Z;
     if(show){const q=[iso(d.x0,d.y0),iso(d.x1+1,d.y0),iso(d.x1+1,d.y1+1),iso(d.x0,d.y1+1)];g.strokeStyle=d.c;g.lineWidth=2.5;g.setLineDash([8,5]);g.beginPath();g.moveTo(...q[0]);for(const r of q.slice(1))g.lineTo(...r);g.closePath();g.stroke();g.setLineDash([])}
-    g.font='700 14px Fredoka';const w=g.measureText(d.n).width+20;g.fillStyle='rgba(255,253,247,.85)';g.beginPath();g.roundRect(p[0]-w/2,p[1]-13,w,26,13);g.fill();g.strokeStyle=d.c;g.lineWidth=2;g.stroke();
-    g.fillStyle='#1d2622';g.textAlign='center';g.textBaseline='middle';g.fillText(d.n,p[0],p[1]+.5)}}
+    g.font='700 14px Fredoka';const fw=d.hap>=0?22:0,w=g.measureText(d.n).width+20+fw;g.fillStyle='rgba(255,253,247,.85)';g.beginPath();g.roundRect(p[0]-w/2,p[1]-13,w,26,13);g.fill();g.strokeStyle=d.c;g.lineWidth=2;g.stroke();
+    g.fillStyle='#1d2622';g.textAlign='center';g.textBaseline='middle';g.fillText(d.n,p[0]+fw/2,p[1]+.5);
+    if(fw){const fx=p[0]-w/2+15,h=d.hap,c=h>=65?'#3c9c48':h>=45?'#e7a91a':'#d4493a';g.fillStyle=c;g.beginPath();g.arc(fx,p[1],8,0,7);g.fill();g.fillStyle='#fff';g.fillRect(fx-3.5,p[1]-3,2,2);g.fillRect(fx+1.5,p[1]-3,2,2);g.strokeStyle='#fff';g.lineWidth=1.6;g.beginPath();
+      if(h>=65)g.arc(fx,p[1]+.5,3.5,.2,Math.PI-.2);else if(h>=45){g.moveTo(fx-3.5,p[1]+3);g.lineTo(fx+3.5,p[1]+3)}else g.arc(fx,p[1]+6,3.5,Math.PI+.3,-.3);g.stroke()}}}
 /* ---------- Ratgeber ---------- */
 const ADV=[{k:'v',n:'Vera Weg',r:'Verkehr',c:'#2f7fd6'},{k:'f',n:'Franz Taler',r:'Finanzen',c:'#d39b12'},{k:'u',n:'Uli Grün',r:'Umwelt',c:'#3c9c48'},{k:'s',n:'Sabine Wache',r:'Sicherheit',c:'#d4493a'},{k:'o',n:'Otto Netz',r:'Versorgung',c:'#8a4fb0'}];
 function advice(){const out={},g6=v=>Math.max(1,Math.min(6,Math.round(v)));
@@ -1299,7 +1397,7 @@ function quickCity(R2){const c=N/2,ok=i=>T[i]===G||T[i]===TR,set=(x,y,t)=>{if(!i
 function startScen(sc){name=$('nameIn').value.trim()||'OppidumNovum';month=0;applyTheme(sc.reg);newWorld(Math.random()*1e9|0);
   if(sc.pre){QUIET=1;const dOn=disOn;disOn=false;quickCity(sc.pre);money=1e9;recalc();stats();for(let k=0;k<72;k++)monthTick();disOn=dOn;QUIET=0}
   if(sc.quake){for(let i=0;i<N*N;i++)if(isZone(T[i])&&LV[i]&&Math.random()<.45)LV[i]=Math.max(0,LV[i]-2);for(let n=0;n<6;n++)disaster('fireQ');shake=3}
-  money=sc.money;if(sc.tax)tax=sc.tax;$('tax').value=tax;$('taxV').textContent=tax+' %';HIST=[];UNDO=[];recalc();stats();
+  money=sc.money;setTaxAll(sc.tax||9);HIST=[];UNDO=[];recalc();stats();
   SCN={id:sc.id,start:month,pop0:st.pop,done:0};center();start();news(sc.n+': '+sc.d)}
 function checkScen(){if(!SCN||SCN.done)return;const sc=SCEN.find(x=>x.id===SCN.id);if(!sc)return;const el=month-SCN.start;
   if(el>=12&&sc.goals.every(goalOK)){SCN.done=1;scResult(1,sc)}else if(sc.fail!==undefined&&money<sc.fail){SCN.done=2;scResult(0,sc,'Die Kasse ist unter '+fmt(sc.fail)+' '+CUR+' gefallen.')}
