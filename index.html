@@ -1248,7 +1248,9 @@ function achCheck(){if(SANDBOX||!st)return;for(const[k,n]of ACHS.map(a=>[a[0],a[
 function achUI(){const n=ACHS.filter(a=>ACH[a[0]]).length;$('achC').innerHTML=`<p class="mute">${n} von ${ACHS.length} freigeschaltet – gilt für alle deine Städte. Im Sandkasten gibt es keine Erfolge.</p>`+ACHS.map(a=>`<div class="ach ${ACH[a[0]]?'got':''}"><span class="medal">${ACH[a[0]]?'🏆':'🔒'}</span><div><b>${a[1]}</b><br><small>${a[2]}</small></div></div>`).join('')}
 /* ---------- Fotomodus ---------- */
 function photo(on){PHOTO=on?{pan:0,lapse:0}:null;document.body.classList.toggle('photo',!!on);$('photoBar').classList.toggle('hide',!on);if(on){$('phPan').classList.remove('on');$('phLapse').classList.remove('on')}}
-function snap(){render();cv.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(name||'stadt').replace(/[^\wäöüÄÖÜß-]+/g,'_')+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
+let DLNS;function snap(){render();const fn=(name||'stadt').replace(/[^\wäöüÄÖÜß-]+/g,'_')+'.png';cv.toBlob(async b=>{if(!b)return;
+  try{if(window.claude&&window.claude.use){if(DLNS===undefined)DLNS=await window.claude.use('downloads');if(DLNS){await DLNS.save({filename:fn,data:b});return}}}catch(e){if(DLNS)return news('Bild wurde nicht gespeichert.',1)}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}
 /* ---------- Wolken, Fußgänger, Feuerwerk, Deko ---------- */
 function cloudPass(dt){if(!CLOUDS.length)for(let k=0;k<7;k++)CLOUDS.push({u:Math.random()*(N+20)-10,v:Math.random()*(N+20)-10,r:4+Math.random()*5,s:Math.random()*99});
   if(NIGHT>.6||WX.type==='rain'&&WX.k>.4||WX.type==='storm'&&WX.k>.3)return;const a=.075*(1-NIGHT);
