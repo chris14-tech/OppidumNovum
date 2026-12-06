@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid var(--com);outline-offset:2px}
 #city b{font:700 22px/1.05 Fredoka,sans-serif}
 #city span{font-size:12px;color:var(--mute)}
 #stats{display:flex;gap:16px;padding:6px 14px;align-items:center}
-.st small{display:block;font-size:12px;color:var(--mute)}.st b{font:600 18px Fredoka,sans-serif;white-space:nowrap}
+.st small{display:block;font-size:12px;color:var(--mute)}.sup{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}.sup b{font-size:15px!important}.sup span.bad{color:#d4493a}.sup span.warn{color:#c98a00}.st b{font:600 18px Fredoka,sans-serif;white-space:nowrap}
 #money.neg{color:var(--brick)}
 #rci{display:flex;gap:4px;align-items:flex-end;height:40px;padding:0 2px}
 #rci div{width:14px;height:40px;position:relative;background:#eee8da;border-radius:3px}
@@ -38,7 +38,8 @@ button:focus-visible{outline:3px solid var(--com);outline-offset:2px}
 #rci em{position:absolute;bottom:-1px;left:0;right:0;text-align:center;font:600 10px Rubik;color:#fff;font-style:normal}
 #speed{display:flex;gap:4px;padding:5px;align-items:center}
 #speed .btn{min-width:44px;padding:6px 8px}
-#side{margin-left:auto;display:flex;gap:6px}
+#side{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}#side .btn{white-space:nowrap;flex:none}
+@media(max-width:700px){#side{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:0;width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#side::-webkit-scrollbar{display:none}}
 #tools{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
 #tools .gb span:after{content:' ▴';font-size:9px}
 #fly{position:fixed;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 96px);left:50%;transform:translateX(-50%);display:none;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;width:max-content;max-width:calc(100vw - 16px)}
@@ -119,6 +120,7 @@ h3.sub{font:700 16px Fredoka,sans-serif;margin:14px 0 4px}.mute{color:var(--mute
     <div class="st"><small>Geld</small><b id="money">20.000 €</b></div>
     <div class="st"><small>Einwohner</small><b id="pop">0</b></div>
     <div class="st dt"><small>Datum</small><b id="date">Jan 2027</b></div>
+    <button class="st sup" id="sup" type="button" title="Versorgung: Strom, Wasser, Müll – tippen für Details"><small>Versorgung</small><b><span id="supP">⚡ –</span> <span id="supW">💧 –</span> <span id="supG">🗑 –</span></b></button>
     <div id="rci" title="Bedarf: Wohnen, Gewerbe, Industrie"><div><i id="dR" style="background:var(--res)"></i><em>W</em></div><div><i id="dC" style="background:var(--com)"></i><em>G</em></div><div><i id="dI" style="background:var(--ind)"></i><em>I</em></div></div>
   </div>
   <div id="speed" class="card"><button class="btn" data-s="0" aria-label="Pause">❚❚</button><button class="btn" data-s="1" aria-label="Normal">▶</button><button class="btn" data-s="2" aria-label="Schnell">▶▶</button><button class="btn" data-s="3" aria-label="Sehr schnell">▶▶▶</button></div>
@@ -140,7 +142,7 @@ h3.sub{font:700 16px Fredoka,sans-serif;margin:14px 0 4px}.mute{color:var(--mute
   <div id="disRow" style="display:none"><small>Katastrophe auslösen:</small><div class="grid4"><button class="btn" data-d="fire">Brand</button><button class="btn" data-d="flood">Hochwasser</button><button class="btn" data-d="torn">Tornado</button><button class="btn" data-d="quake">Erdbeben</button></div></div>
   <div class="regl" style="margin-top:14px">Szenarien – Aufgaben mit Zeitlimit</div><div id="scens" class="scens"></div>
   <div id="msg"></div>
-  <ol><li><b>Kraftwerk</b> bauen – ohne Strom wächst nichts.</li><li><b>Straßen</b> ziehen (Maus gedrückt halten und ziehen).</li><li><b>Wohnen, Gewerbe, Industrie</b> als Flächen neben die Straßen ziehen.</li><li>Strom fließt über Straßen, Leitungen und Gebäude.</li><li>Die Balken <b>W G I</b> zeigen, was die Stadt gerade braucht.</li><li><b>Parks, Schulen, Polizei</b> machen Wohngebiete schöner, Industrie verschmutzt.</li><li><b>Straße, Autobahn oder Bahn bis an den Kartenrand</b> bauen – dann fragen die Nachbarstädte, ob ihr euch verbindet. Pendler und Handel lassen deine Stadt wachsen.</li><li><b>Warnsymbole über Gebäuden</b>: <b style="color:#c9a400">⚡ gelb</b> = kein Strom · <b style="color:#d4493a">! rot</b> = keine Straße · <b style="color:#2f8fd8">💧 blau</b> = kein Wasser · <b style="color:#6b4a2a">🗑 braun</b> = keine Müllabfuhr (Deponie unter „Versorgung“ bauen).</li><li><b>Region</b>: Bis zu 4 Städte in eigenen Spielstand-Plätzen. Deine anderen Städte werden zu Nachbarn (+15 % Handel bei Verbindung).</li><li><b>Karten-Nummer</b>: Gleiche Nummer = gleiche Landschaft. <b>Sandkasten</b>: unbegrenzt Geld, keine Katastrophen.</li><li><b>Foto</b>: Oberfläche ausblenden, Kamerafahrt, Zeitraffer, Bild speichern. <b>Erfolge</b> im Menü.</li><li><b>Finanzen</b>: Getrennte Steuern für Wohnen, Gewerbe, Industrie, dazu Kredite, Verordnungen und Handel mit Nachbarn (Strom, Wasser, Müll).</li><li><b>Bürger</b>: Zufriedenheit je Stadtteil (Gesicht am Namen, Ansicht „Zufriedenheit“), Bürgerinitiativen mit Ja/Nein, Demos, Zeitung jeden Monat, Promi-Besuche ab genug Sehenswürdigkeiten. Ansicht „Lärm“.</li><li><b>Spezialbetrieb</b>: je Landschaft eigene Wirtschaft (Fischerei, Ölfeld, Teeplantage, Maisfarm, Weingut, Bananen, Erzmine).</li><li><b>Neu</b>: Tunnel (Straße durch Hügel/Wald), Güterbahnhof an Gleisen (Güterzüge, weniger LKW), Strand & Promenade und Yachthafen am Wasser, Plätze mit Brunnen, Bäume und Alleen, Deiche gegen Hochwasser, Kläranlage, Friedhof, Funkmast. Denkmalschutz friert Häuser ein und bringt Touristen. Ansicht „Liniennetz“ zeigt alle Linien.</li><li><b>Fähre</b>: Zwei Anleger am Ufer bauen (meist über Wasser verbunden, bis 34 Felder) – eine Fähre pendelt.</li><li><b>Routen</b>: Werkzeug „Routen“ und ein Gebäude antippen – zeigt, wohin die Leute fahren.</li><li><b>Bürgerwünsche</b>: Sprechblasen über Häusern. Erfülle den Wunsch in der Nähe und kassiere eine Belohnung.</li><li><b>Wahrzeichen</b>: Jede Landschaft hat ihr eigenes (Leuchtturm, Burg, Moschee …). Das Rathaus wächst mit der Stadt.</li><li><b>Straßenbahn</b>: Gleise auf vorhandene Straßen oder Hauptstraßen legen – Trams entlasten den Verkehr.</li><li><b>Seilbahn</b>: Zwei Stationen in bis zu 25 Feldern Abstand bauen, sie werden automatisch verbunden. Bringt Touristen-Einnahmen.</li><li><b>Müll</b>: Ab 400 Einwohnern braucht die Stadt eine Deponie, Verbrennung oder Recycling (Ansicht „Müll“).</li><li><b>Stadtteile</b>: Mit dem Werkzeug „Stadtteil“ eine Fläche ziehen und benennen. Antippen eines Stadtteils benennt ihn um.</li><li><b>Wasser</b>: Ab 250 Einwohnern brauchen Gebäude Wasser, um zu wachsen. Ein Wasserwerk am Ufer oder Pumpen, dazu Wasserrohre höchstens 2 Felder von den Gebäuden entfernt (Ansicht „Wasser“).</li><li><b>Hochstraße</b>: Autobahn auf Stelzen über Straßen, Gleise und Wasser. Wo sie endet und an eine Straße oder Autobahn stößt, entsteht eine Rampe. Normale Straßen erreichen die Autobahn nur über eine <b>Ausfahrt</b>.</li><li><b>Bus und U-Bahn</b> verringern Stau. Die Ansicht „Verkehr“ zeigt Staus, „U-Bahn“ die Tunnel.</li><li>Über Wasser baust du automatisch eine <b>Brücke</b>. Gleise über eine Straße werden zum Bahnübergang.</li><li>Wähle eine <b>Landschaft</b>: Nordeuropa, Arabien, Japan, USA, Mittelmeer, Tropen oder Arktis – mit eigener Natur, eigenem Klima und eigenem Baustil.</li><li>Das Gelände hat <b>Hügel</b>. Gebäude und Zonen werden beim Bauen automatisch eingeebnet, mit „Ebnen“ geht es auch von Hand.</li><li>Der <b>Hafen</b> muss mit einer langen Seite am Wasser liegen.</li><li>Große Gebäude wie der <b>Flughafen</b> zeigen vorher ihre Fläche. Taste <b>R</b> dreht sie, auf dem Handy erst tippen (Vorschau), dann nochmal tippen zum Bauen.</li><li><b>Drehen</b>: Mit ⟲ ⟳ (oder Q und E) drehst du die Ansicht, um hinter Hochhäuser zu schauen.</li><li>Verschieben: rechte Maustaste, Leertaste+Ziehen oder zwei Finger. Zoomen: Mausrad oder Finger spreizen.</li></ol>
+  <ol><li><b>Kraftwerk</b> bauen – ohne Strom wächst nichts.</li><li><b>Straßen</b> ziehen (Maus gedrückt halten und ziehen).</li><li><b>Wohnen, Gewerbe, Industrie</b> als Flächen neben die Straßen ziehen.</li><li>Strom fließt über Straßen, Leitungen und Gebäude.</li><li>Die Balken <b>W G I</b> zeigen, was die Stadt gerade braucht.</li><li><b>Parks, Schulen, Polizei</b> machen Wohngebiete schöner, Industrie verschmutzt.</li><li><b>Straße, Autobahn oder Bahn bis an den Kartenrand</b> bauen – dann fragen die Nachbarstädte, ob ihr euch verbindet. Pendler und Handel lassen deine Stadt wachsen.</li><li><b>Große Gebäude</b>: Wie bei SimCity 2000 belegen öffentliche Gebäude mehrere Felder – z. B. Polizei, Feuerwehr, Schule, Rathaus 2 × 2, Klinik, Museum, Kraftwerk 3 × 3, Zoo, Stadion, Universität 4 × 4. Beim Bauen siehst du die Fläche vorher.</li><li><b>Warnsymbole über Gebäuden</b>: <b style="color:#c9a400">⚡ gelb</b> = kein Strom · <b style="color:#d4493a">! rot</b> = keine Straße · <b style="color:#2f8fd8">💧 blau</b> = kein Wasser · <b style="color:#6b4a2a">🗑 braun</b> = keine Müllabfuhr (Deponie unter „Versorgung“ bauen).</li><li><b>Region</b>: Bis zu 4 Städte in eigenen Spielstand-Plätzen. Deine anderen Städte werden zu Nachbarn (+15 % Handel bei Verbindung).</li><li><b>Karten-Nummer</b>: Gleiche Nummer = gleiche Landschaft. <b>Sandkasten</b>: unbegrenzt Geld, keine Katastrophen.</li><li><b>Foto</b>: Oberfläche ausblenden, Kamerafahrt, Zeitraffer, Bild speichern. <b>Erfolge</b> im Menü.</li><li><b>Finanzen</b>: Getrennte Steuern für Wohnen, Gewerbe, Industrie, dazu Kredite, Verordnungen und Handel mit Nachbarn (Strom, Wasser, Müll).</li><li><b>Bürger</b>: Zufriedenheit je Stadtteil (Gesicht am Namen, Ansicht „Zufriedenheit“), Bürgerinitiativen mit Ja/Nein, Demos, Zeitung jeden Monat, Promi-Besuche ab genug Sehenswürdigkeiten. Ansicht „Lärm“.</li><li><b>Spezialbetrieb</b>: je Landschaft eigene Wirtschaft (Fischerei, Ölfeld, Teeplantage, Maisfarm, Weingut, Bananen, Erzmine).</li><li><b>Neu</b>: Tunnel (Straße durch Hügel/Wald), Güterbahnhof an Gleisen (Güterzüge, weniger LKW), Strand & Promenade und Yachthafen am Wasser, Plätze mit Brunnen, Bäume und Alleen, Deiche gegen Hochwasser, Kläranlage, Friedhof, Funkmast. Denkmalschutz friert Häuser ein und bringt Touristen. Ansicht „Liniennetz“ zeigt alle Linien.</li><li><b>Fähre</b>: Zwei Anleger am Ufer bauen (meist über Wasser verbunden, bis 34 Felder) – eine Fähre pendelt.</li><li><b>Routen</b>: Werkzeug „Routen“ und ein Gebäude antippen – zeigt, wohin die Leute fahren.</li><li><b>Bürgerwünsche</b>: Sprechblasen über Häusern. Erfülle den Wunsch in der Nähe und kassiere eine Belohnung.</li><li><b>Wahrzeichen</b>: Jede Landschaft hat ihr eigenes (Leuchtturm, Burg, Moschee …). Das Rathaus wächst mit der Stadt.</li><li><b>Straßenbahn</b>: Gleise auf vorhandene Straßen oder Hauptstraßen legen – Trams entlasten den Verkehr.</li><li><b>Seilbahn</b>: Zwei Stationen in bis zu 25 Feldern Abstand bauen, sie werden automatisch verbunden. Bringt Touristen-Einnahmen.</li><li><b>Müll</b>: Ab 400 Einwohnern braucht die Stadt eine Deponie, Verbrennung oder Recycling (Ansicht „Müll“).</li><li><b>Stadtteile</b>: Mit dem Werkzeug „Stadtteil“ eine Fläche ziehen und benennen. Antippen eines Stadtteils benennt ihn um.</li><li><b>Wasser</b>: Ab 250 Einwohnern brauchen Gebäude Wasser, um zu wachsen. Ein Wasserwerk am Ufer oder Pumpen, dazu Wasserrohre höchstens 2 Felder von den Gebäuden entfernt (Ansicht „Wasser“).</li><li><b>Hochstraße</b>: Autobahn auf Stelzen über Straßen, Gleise und Wasser. Wo sie endet und an eine Straße oder Autobahn stößt, entsteht eine Rampe. Normale Straßen erreichen die Autobahn nur über eine <b>Ausfahrt</b>.</li><li><b>Bus und U-Bahn</b> verringern Stau. Die Ansicht „Verkehr“ zeigt Staus, „U-Bahn“ die Tunnel.</li><li>Über Wasser baust du automatisch eine <b>Brücke</b>. Gleise über eine Straße werden zum Bahnübergang.</li><li>Wähle eine <b>Landschaft</b>: Nordeuropa, Arabien, Japan, USA, Mittelmeer, Tropen oder Arktis – mit eigener Natur, eigenem Klima und eigenem Baustil.</li><li>Das Gelände hat <b>Hügel</b>. Gebäude und Zonen werden beim Bauen automatisch eingeebnet, mit „Ebnen“ geht es auch von Hand.</li><li>Der <b>Hafen</b> muss mit einer langen Seite am Wasser liegen.</li><li>Große Gebäude wie der <b>Flughafen</b> zeigen vorher ihre Fläche. Taste <b>R</b> dreht sie, auf dem Handy erst tippen (Vorschau), dann nochmal tippen zum Bauen.</li><li><b>Drehen</b>: Mit ⟲ ⟳ (oder Q und E) drehst du die Ansicht, um hinter Hochhäuser zu schauen.</li><li>Verschieben: rechte Maustaste, Leertaste+Ziehen oder zwei Finger. Zoomen: Mausrad oder Finger spreizen.</li></ol>
 </div></div>
 
 <div id="scRes" class="ov hide"><div class="modal card"><h2 id="scT"></h2><p id="scP"></p><div class="grid"><button class="btn go" id="scGo">Weiterspielen</button><button class="btn" id="scMenu">Zum Menü</button></div></div></div>
@@ -189,7 +191,9 @@ const THEMES={
  arct:{id:'arct',n:'Arktis',cur:'kr',grass:['#9aa86f','#93a168','#a1ae77','#8e9c63'],water:['#24608f','#286795','#205a87','#2c6d9b'],sand:'#c9c2ae',bg:['#c9dcea','#e9eef0'],snow:1,church:'Holzkirche',seas:[3,3,3,3,0,1,1,1,2,3,3,3],
    towns:['Nordvik','Isfjord','Kaldbakur','Sneholm','Polarhavn','Bjørnøy','Kvitvik','Lysfjell'],gen:{river:1.8,lakes:3,coast:1,blobs:8,stray:.01,hills:14,hmax:7}}};
 let TH=THEMES.nord,CUR='€',SAND='#e3d49c',SEAS=1,NEARW=null,selReg='nord';
-const G=0,WA=1,TR=2,RO=3,RE=4,CO=5,IN=6,PL=7,LI=8,PA=9,PO=10,FI=11,SC=12,RA=13,ST=14,AB=15,HO=16,SD=17,WI=18,AP=19,HS=20,EX=34,HA=35,US=36,BU=37,WW=38,WP=39,WT=40,LF=41,INC=42,REC=43,CS=44,FD=46,GB=47,DK=50,KA=53,SI=55;
+const G=0,WA=1,TR=2,RO=3,RE=4,CO=5,IN=6,PL=7,LI=8,PA=9,PO=10,FI=11,SC=12,RA=13,ST=14,AB=15,HO=16,SD=17,WI=18,AP=19,HS=20,EX=34,HA=35,US=36,BU=37,WW=38,WP=39,WT=40,LF=41,INC=42,REC=43,CS=44,FD=46,GB=47,DK=50,KA=53,SI=55,PART=56;
+const SZ={10:2,11:2,12:2,16:3,17:4,7:3,38:2,41:3,42:2,43:2,53:2,55:3,21:3,22:3,23:2,24:2,25:3,26:2,27:4,28:3,29:3,30:2,31:2,33:4,45:3,49:3,52:3},SZT=t=>SZ[t]||1;
+let HSC=1,TZS=1,FPCHK=false;
 const SP={21:{k:'prison',n:'Gefängnis',c:3000,up:80,j:60,r:6,v:-.15,min:1500},22:{k:'casino',n:'Casino',c:5000,up:20,j:60,r:5,v:-.06,inc:220,d:{c:.04},min:2500},
  23:{k:'hall',n:'Rathaus',c:6000,up:60,j:50,r:10,v:.08,d:{r:.05},min:1000,one:1},24:{k:'church',n:'Kirche',c:1200,up:10,j:5,r:6,v:.06},
  25:{k:'museum',n:'Museum',c:4000,up:50,j:20,r:8,v:.08,d:{c:.03},inc:60,min:3000},26:{k:'lib',n:'Bibliothek',c:1500,up:30,j:10,r:7,v:.05,min:800},
@@ -199,12 +203,12 @@ const SP={21:{k:'prison',n:'Gefängnis',c:3000,up:80,j:60,r:6,v:-.15,min:1500},2
  33:{k:'zoo',n:'Zoo',c:5000,up:60,j:30,r:9,v:.1,inc:90,min:4000,one:1},48:{k:'beach',n:'Strand',c:300,up:4,j:2,r:5,v:.07,inc:15,min:300,rect:1,free:1,water:1},49:{k:'marina',n:'Yachthafen',c:6000,up:30,j:20,r:7,v:.09,inc:120,d:{c:.02},min:2500,one:1,water:1},
  51:{k:'plaza',n:'Platz',c:150,up:3,j:1,r:4,v:.06,min:400,rect:1,free:1},52:{k:'cem',n:'Friedhof',c:1500,up:15,j:4,r:3,v:-.02,min:1500},54:{k:'mast',n:'Funkmast',c:3000,up:20,j:5,r:4,v:-.02,d:{c:.03},min:2000},45:{k:'lmk',n:'Wahrzeichen',c:10000,up:40,j:15,r:12,v:.1,inc:200,d:{r:.03,c:.03},min:3000,one:1}};
 const SPX=new Set([45,48,49,51,52,54]),isSp=t=>(t>=21&&t<=33)||SPX.has(t),SPF=t=>SP[t]&&SP[t].free,spOn=i=>SPF(T[i])||PW[i]&&RD[i];
-const NAME=['Wiese','Wasser','Wald','Straße','Wohngebiet','Gewerbegebiet','Industriegebiet','Kraftwerk','Stromleitung','Park','Polizeiwache','Feuerwehr','Schule','Gleise','Bahnhof','Autobahn','Krankenhaus','Stadion','Windrad','Flughafen','Hauptstraße'];NAME[34]='Autobahnausfahrt';NAME[35]='Hafen';NAME[36]='U-Bahn-Station';NAME[37]='Bushaltestelle';NAME[38]='Wasserwerk';NAME[39]='Grundwasserpumpe';NAME[40]='Wasserturm';NAME[41]='Mülldeponie';NAME[42]='Müllverbrennung';NAME[43]='Recyclinghof';NAME[44]='Seilbahnstation';NAME[46]='Fähranleger';NAME[47]='Güterbahnhof';NAME[50]='Deich';NAME[53]='Kläranlage';NAME[55]='Spezialbetrieb';for(const t in SP)NAME[t]=SP[t].n;
+const NAME=['Wiese','Wasser','Wald','Straße','Wohngebiet','Gewerbegebiet','Industriegebiet','Kraftwerk','Stromleitung','Park','Polizeiwache','Feuerwehr','Schule','Gleise','Bahnhof','Autobahn','Krankenhaus','Stadion','Windrad','Flughafen','Hauptstraße'];NAME[34]='Autobahnausfahrt';NAME[35]='Hafen';NAME[36]='U-Bahn-Station';NAME[37]='Bushaltestelle';NAME[38]='Wasserwerk';NAME[39]='Grundwasserpumpe';NAME[40]='Wasserturm';NAME[41]='Mülldeponie';NAME[42]='Müllverbrennung';NAME[43]='Recyclinghof';NAME[44]='Seilbahnstation';NAME[46]='Fähranleger';NAME[47]='Güterbahnhof';NAME[50]='Deich';NAME[53]='Kläranlage';NAME[55]='Spezialbetrieb';NAME[56]='Gebäudeteil';for(const t in SP)NAME[t]=SP[t].n;
 const CAP={4:[0,12,40,110],5:[0,8,24,60],6:[0,14,34,70]};
 const UP={3:.25,8:.1,7:60,9:3,10:40,11:40,12:60,13:.3,14:30,15:1,16:70,17:120,18:10,19:250,20:.8,34:5,35:150,36:40,37:8,38:50,39:20,40:15,41:30,42:90,43:60,44:25,46:30,47:40,50:1,53:45,55:20};for(const t in SP)UP[t]=SP[t].up;
 const SJ={7:40,10:15,11:15,12:25,14:20,16:40,17:30,18:5,19:300,35:200,36:10,37:2,38:20,39:5,40:3,41:10,42:30,43:40,44:6,46:8,47:30,53:12,55:60};for(const t in SP)SJ[t]=SP[t].j;
 const SVC=new Set([PO,FI,SC,HO,SD,ST]),CI={10:0,11:1,12:2,16:3,17:4,14:5},CR={10:8,11:8,12:8,16:9,17:12,14:7};
-const isZone=t=>t>=RE&&t<=IN,isSvc=t=>SVC.has(t),cond=t=>(t>=RO&&t<=LI)||isSvc(t)||t===WI||t===AP||t===HS||isSp(t)||t===US||t===BU||t===HA||t===WW||t===WP||t===WT||t===LF||t===INC||t===REC||t===CS||t===KA||t===GB||t===SI,consumer=t=>isZone(t)||isSvc(t)||t===AP||isSp(t)||t===US||t===BU||t===HA||t===LF||t===REC||t===CS||t===KA||t===GB||t===SI;
+const isZone=t=>t>=RE&&t<=IN,isSvc=t=>SVC.has(t),cond=t=>(t>=RO&&t<=LI)||isSvc(t)||t===WI||t===AP||t===HS||isSp(t)||t===US||t===BU||t===HA||t===WW||t===WP||t===WT||t===LF||t===INC||t===REC||t===CS||t===KA||t===GB||t===SI||t===PART,consumer=t=>isZone(t)||isSvc(t)||t===AP||isSp(t)||t===US||t===BU||t===HA||t===LF||t===REC||t===CS||t===KA||t===GB||t===SI;
 const TOOLS=[{k:'pan',n:'Bewegen',c:0,g:0},{k:'info',n:'Info',c:0,g:0},{k:'doze',n:'Abriss',c:5,m:'rect',g:0},{k:'level',n:'Ebnen',c:15,m:'rect',g:0},{k:'dist',n:'Stadtteil',c:0,m:'rect',g:0},{k:'route',n:'Routen',c:0,m:'one',g:0},{k:'heri',n:'Denkmalschutz',c:0,m:'rect',g:0},
  {k:'road',n:'Straße',c:10,t:RO,m:'line',g:1},{k:'main',n:'Hauptstraße',c:25,t:HS,m:'line',g:1},{k:'tram',n:'Straßenbahn',c:30,m:'line',g:1,min:800},{k:'cable',n:'Seilbahn',c:900,t:CS,m:'one',g:1,min:600},{k:'ferry',n:'Fähre',c:2500,t:FD,m:'one',g:1,min:800},{k:'tunnel',n:'Tunnel',c:120,m:'line',g:1},{k:'freight',n:'Güterbahnhof',c:2500,t:GB,m:'one',g:1,min:800},{k:'hw',n:'Autobahn',c:60,t:AB,m:'line',g:1},{k:'elev',n:'Hochstraße',c:150,m:'line',g:1},{k:'exit',n:'Ausfahrt',c:300,t:EX,m:'one',g:1},{k:'bus',n:'Bushalt',c:150,t:BU,m:'one',g:1},{k:'ul',n:'U-Bahn-Tunnel',c:80,m:'line',g:1,min:1500},{k:'ust',n:'U-Bahn-Station',c:1500,t:US,m:'one',g:1,min:1500},{k:'rail',n:'Bahn',c:25,t:RA,m:'line',g:1},{k:'station',n:'Bahnhof',c:800,t:ST,m:'one',g:1},{k:'air',n:'Flughafen',c:25000,t:AP,m:'big',g:1,min:2000},{k:'harbor',n:'Hafen',c:18000,t:HA,m:'big',g:1,min:3000},
  {k:'res',n:'Wohnen',c:50,t:RE,m:'rect',g:2},{k:'com',n:'Gewerbe',c:50,t:CO,m:'rect',g:2},{k:'ind',n:'Industrie',c:50,t:IN,m:'rect',g:2},{k:'spec',n:'Spezialbetrieb',c:5000,t:SI,m:'one',g:2,min:500},
@@ -217,7 +221,7 @@ const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','D
 const RANKS=[[0,'Dorf'],[500,'Kleinstadt'],[2000,'Stadt'],[8000,'Großstadt'],[25000,'Metropole']];
 const KN={road:'Straße',hw:'Autobahn',rail:'Bahnstrecke'},KW={road:1,hw:3,rail:2.5},SIDE=['oben rechts','unten rechts','unten links','oben links'];
 const D4=[[1,0],[0,1],[-1,0],[0,-1]];
-let HC=null,FLATZ=null,dayT=.32,dayOn=true,disOn=true,NIGHT=0,LW=[],LG=[],BURN,FLOOD,BL=new Set(),FL=new Set(),torn=null,shake=0,HIST=[],UNDO=[],GC,gUse=0,gCap=0,DIST=[],EVT=null,PI,TM,TN,AL,HP,NOISE,HAP,TAX={r:9,c:9,i:9},LOANS=[],ORD={},TRADE={},MOOD=0,INITF={},PROM=null,INIT=null,DEMO=null,TOUR=0,PAPER=[],NLOG=[],paperNew=0,SLOT=0,SEED=20270101,SANDBOX=false,CNT={wish:0,evt:0,dis:0},PEDS=[],CLOUDS=[],FW=0,ROCK=[],PHOTO=null,avgHap=50,HELI=[],CAB=[],FER=[],WISH=[],ROUTES=null,WTR,wUse=0,wCap=0,EL,UL,TRF,CONG,CB,CU,utrains=[],OWN,rotAP=0,flights=[],flT=0,AIR=[],T,LV,VR,BR,XR,PW,RD,VAL,POL,COV,NB,ACT,asks=[];
+let HC=null,FLATZ=null,dayT=.32,dayOn=true,disOn=true,NIGHT=0,LW=[],LG=[],BURN,FLOOD,BL=new Set(),FL=new Set(),torn=null,shake=0,HIST=[],UNDO=[],GC,gUse=0,gCap=0,gServ=0,DIST=[],EVT=null,PI,TM,TN,AL,HP,NOISE,HAP,TAX={r:9,c:9,i:9},LOANS=[],ORD={},TRADE={},MOOD=0,INITF={},PROM=null,INIT=null,DEMO=null,TOUR=0,PAPER=[],NLOG=[],paperNew=0,SLOT=0,SEED=20270101,SANDBOX=false,CNT={wish:0,evt:0,dis:0},PEDS=[],CLOUDS=[],FW=0,ROCK=[],PHOTO=null,avgHap=50,HELI=[],CAB=[],FER=[],WISH=[],ROUTES=null,WTR,wUse=0,wCap=0,EL,UL,TRF,CONG,CB,CU,utrains=[],OWN,rotAP=0,flights=[],flT=0,AIR=[],T,LV,VR,BR,XR,PW,RD,VAL,POL,COV,NB,ACT,asks=[];
 let money,month,tax,name,dem,st,last,speed=1,overlay=0,rank=0,hinted={},playing=false,pUse=0,pCap=0,cars=[],trains=[],trams=[];
 const idx=(x,y)=>y*N+x,inb=(x,y)=>x>=0&&y>=0&&x<N&&y<N;
 const fmt=n=>Math.round(n).toLocaleString('de-DE');
@@ -246,6 +250,9 @@ function waterRow(t,r,list){if(t!==HA)return 99;const[l,sh2]=BIGD[t],ax=list[0][
 function airports(){const o=[];for(let i=0;i<N*N;i++)if(T[i]===AP&&OWN[i]===i)o.push(i);return o}
 function apOK(a){if(!PW[a])return false;const[w,h]=apDims(LV[a],T[a]),ax=a%N,ay=a/N|0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(RD[idx(ax+x,ay+y)])return true;return false}
 const isHead=i=>T[i]!==AP||OWN[i]===i;
+const sizeOf=i=>T[i]===PART?SZT(T[OWN[i]]):OWN[i]===i?SZT(T[i]):1;
+function fpOf(a){const n=SZT(T[a]),x0=a%N,y0=a/N|0,o=[];for(let y=y0;y<y0+n;y++)for(let x=x0;x<x0+n;x++)if(inb(x,y))o.push(idx(x,y));return o}
+const rt=(x,y)=>ROT===0?[x,y]:ROT===1?[N-1-y,x]:ROT===2?[N-1-x,N-1-y]:[y,N-1-x];
 const nb4=(i,f)=>{const x=i%N,y=i/N|0,o=[];for(const[dx,dy]of D4){const X=x+dx,Y=y+dy;if(inb(X,Y)&&f(idx(X,Y)))o.push(idx(X,Y))}return o};
 
 /* ---------- Welt erzeugen ---------- */
@@ -291,7 +298,8 @@ function power(){PW.fill(0);const q=[];let pl=0,wi=0;let inc=0;for(let i=0;i<N*N
     for(const j of nb4(i,j=>!seen[j]&&cond(T[j]))){seen[j]=1;q.push(j)}}
   for(let i=0;i<N*N;i++)if(consumer(T[i])&&isHead(i)&&!seen[i])pUse++}
 function roads(){RD.fill(0);for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(T[idx(x,y)]===RO||T[idx(x,y)]===HS)
-  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(inb(x+dx,y+dy))RD[idx(x+dx,y+dy)]=1}
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(inb(x+dx,y+dy))RD[idx(x+dx,y+dy)]=1;
+  for(let i=0;i<N*N;i++)if(T[i]===PART&&RD[i]&&OWN[i]>=0)RD[OWN[i]]=1}
 function around(x,y,r,f){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy,d=Math.hypot(dx,dy);if(inb(X,Y)&&d<=r+.3)f(idx(X,Y),d)}}
 function values(){POL.fill(0);COV.fill(0);NOISE.fill(0);const spv=new Float32Array(N*N),jail=T.includes(21);const park=new Float32Array(N*N),nat=new Float32Array(N*N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=idx(x,y),t=T[i];
@@ -325,22 +333,25 @@ function congest(){CB.fill(0);CU.fill(0);TRF.fill(0);const uc=uConnected();
     if(t===IN&&gbOK())tr*=.7;if(ORD.bike)tr*=.93;if(ORD.oepnv&&(T.includes(BU)||T.includes(US)||TM.includes(1)))tr*=.85;tr*=(1-.25*CB[i]-.35*CU[i]-.15*COV[i*6+5]);const rs=[];around(x,y,2,j=>{if(cls(j)===3)rs.push(j)});for(const j of rs)TRF[j]+=tr/rs.length}
   for(let i=0;i<N*N;i++){const c=cls(i);if(c!==3){CONG[i]=0;continue}let v=TRF[i];nb4(i,j=>cls(j)===3).forEach(j=>v+=TRF[j]*.5);if(hwNear[i])v*=.7;CONG[i]=v/(T[i]===HS?30:13)*(ORD.t30?1.08:1)}}
 const nearWater=i=>{const x=i%N,y=i/N|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inb(x+dx,y+dy)&&T[idx(x+dx,y+dy)]===WA&&!BR[idx(x+dx,y+dy)])return true;return false};
-function water(){WTR.fill(0);const node=i=>PI[i]||T[i]===WW||T[i]===WP||T[i]===WT,net=new Uint8Array(N*N),q=[];wCap=0;wUse=0;const WF=SCN&&SCN.id==='dry'&&!SCN.done?.5:1;
-  for(let i=0;i<N*N;i++){if(T[i]===WW&&PW[i]&&nearWater(i)){wCap+=500*WF;q.push(i);net[i]=1}if(T[i]===WP&&PW[i]){wCap+=150*WF;q.push(i);net[i]=1}}
+function water(){WTR.fill(0);const isWs=t=>t===WW||t===WP||t===WT,node=i=>PI[i]||isWs(T[i])||(T[i]===PART&&isWs(T[OWN[i]])),net=new Uint8Array(N*N),q=[];wCap=0;wUse=0;const WF=SCN&&SCN.id==='dry'&&!SCN.done?.5:1;
+  for(let i=0;i<N*N;i++){if(T[i]===WW&&PW[i]&&(OWN[i]===i?fpOf(i).some(nearWater):nearWater(i))){wCap+=500*WF;q.push(i);net[i]=1}if(T[i]===WP&&PW[i]){wCap+=150*WF;q.push(i);net[i]=1}}
   let qi=0;while(qi<q.length){const a=q[qi++];for(const j of nb4(a,j=>!net[j]&&node(j))){net[j]=1;q.push(j);if(T[j]===WT&&PW[j])wCap+=150}}
-  for(let i=0;i<N*N;i++){const t=T[i];if(!(isZone(t)||isSp(t)||isSvc(t)||t===AP||t===HA)||!isHead(i))continue;const x=i%N,y=i/N|0;let ok=false;
-    for(let dy=-2;dy<=2&&!ok;dy++)for(let dx=-2;dx<=2;dx++)if(inb(x+dx,y+dy)&&net[idx(x+dx,y+dy)]){ok=true;break}
+  for(let i=0;i<N*N;i++){const t=T[i];if(!(isZone(t)||isSp(t)||isSvc(t)||t===AP||t===HA)||!isHead(i))continue;let ok=false;
+    for(const f of(OWN[i]===i&&SZT(t)>1?fpOf(i):[i])){const x=f%N,y=f/N|0;for(let dy=-2;dy<=2&&!ok;dy++)for(let dx=-2;dx<=2;dx++)if(inb(x+dx,y+dy)&&net[idx(x+dx,y+dy)]){ok=true;break}if(ok)break}
     if(ok){wUse++;if(wUse<=wCap)WTR[i]=1}}
   for(let i=0;i<N*N;i++)if((T[i]===AP||T[i]===HA)&&OWN[i]>=0)WTR[i]=WTR[OWN[i]]}
 const RING=[];for(let dy=-14;dy<=14;dy++)for(let dx=-14;dx<=14;dx++){const d=Math.hypot(dx,dy);if(d<=14.3)RING.push([dx,dy,d])}RING.sort((a,b)=>a[2]-b[2]);
 const needG=i=>{const t=T[i];return(isZone(t)&&LV[i]>0)||isSp(t)||isSvc(t)||((t===AP||t===HA)&&OWN[i]===i)};
-function garbage(){GC.fill(0);gCap=0;gUse=0;let gExtra=0;for(let i=0;i<N*N;i++)if(needG(i))gUse++;
-  for(let i=0;i<N*N;i++){const t=T[i];if(!(t===LF||t===INC||t===REC)||!PW[i]||!RD[i])continue;let cap=Math.round({41:300,42:700,43:400}[t]*(ORD.recy?1.25:1));if(TRADE.ga&&anyLink()&&!gExtra){cap-=80;gExtra=1}gCap+=cap;const x=i%N,y=i/N|0;
-    for(const[dx,dy]of RING){if(cap<=0)break;const X=x+dx,Y=y+dy;if(!inb(X,Y))continue;const j=idx(X,Y);if(!GC[j]&&needG(j)){GC[j]=1;cap--}}}
+function garbage(){GC.fill(0);gCap=0;gUse=0;gServ=0;const F=[];
+  for(let i=0;i<N*N;i++){const t=T[i];if(!(t===LF||t===INC||t===REC)||!PW[i]||!RD[i])continue;gCap+=Math.round({41:300,42:700,43:400}[t]*(ORD.recy?1.25:1));F.push(i)}
+  if(TRADE.ga&&anyLink())gCap=Math.max(0,gCap-80);
+  const need=[];for(let i=0;i<N*N;i++)if(needG(i)){gUse++;if(RD[i])need.push(i)}
+  if(F.length&&gCap>0){if(need.length>gCap){const dist=i=>{let m=1e9;for(const f of F){const d=Math.abs(f%N-i%N)+Math.abs((f/N|0)-(i/N|0));if(d<m)m=d}return m};need.sort((a,b)=>dist(a)-dist(b))}
+    const k=Math.min(gCap,need.length);for(let q=0;q<k;q++)GC[need[q]]=1;gServ=k}
   for(let i=0;i<N*N;i++)if((T[i]===AP||T[i]===HA)&&OWN[i]>=0)GC[i]=GC[OWN[i]]}
 const gbOK=()=>{for(let i=0;i<N*N;i++)if(T[i]===GB&&PW[i]&&nb4(i,j=>isRail(j)&&T[j]!==GB).length)return true;return false};
 const isTM=i=>TM[i]&&(T[i]===RO||T[i]===HS);
-function cables(){for(let i=0;i<N*N;i++){if(TM[i]&&T[i]!==RO&&T[i]!==HS)TM[i]=0;if((TN[i]||AL[i])&&T[i]!==RO){TN[i]=0;AL[i]=0}if(HP[i]&&T[i]!==RE&&T[i]!==CO)HP[i]=0}
+function cables(){for(let i=0;i<N*N;i++){if(TM[i]&&T[i]!==RO&&T[i]!==HS)TM[i]=0;if((TN[i]||AL[i])&&T[i]!==RO){TN[i]=0;AL[i]=0}if(HP[i]&&T[i]!==RE&&T[i]!==CO)HP[i]=0;if(T[i]===PART){const a=OWN[i];if(a<0||OWN[a]!==a||SZT(T[a])<2){T[i]=G;OWN[i]=-1}}}
   const S=[];for(let i=0;i<N*N;i++)if(T[i]===CS)S.push(i);const old=new Map(CAB.map(c=>[c.a+'-'+c.b,c]));CAB=[];const seen=new Set();
   for(const a of S){let best=-1,bd=26;for(const b of S){if(b===a)continue;const d=Math.hypot(a%N-b%N,(a/N|0)-(b/N|0));if(d<bd&&d>=3){bd=d;best=b}}
     if(best<0)continue;const k=Math.min(a,best)+'-'+Math.max(a,best);if(seen.has(k))continue;seen.add(k);const o=old.get(k);CAB.push(o||{a:Math.min(a,best),b:Math.max(a,best),len:bd,ph:Math.random()})}
@@ -354,7 +365,7 @@ function happy(){let s2=0,n=0;const tr=TRANSIT();for(let i=0;i<N*N;i++){if(T[i]!
   avgHap=n?s2/n:50;for(const d of DIST){let a=0,b=0;for(let y=d.y0;y<=d.y1;y++)for(let x=d.x0;x<=d.x1;x++){const i=idx(x,y);if(HAP[i]){a+=HAP[i];b++}}d.hap=b?a/b:-1}}
 const TRANSIT=()=>T.includes(BU)||T.includes(US)||TM.includes(1)||T.includes(ST);
 const anyLink=()=>ACT.some(a=>Object.values(a).some(Boolean));
-function recalc(){wCount=0;cables();power();water();garbage();roads();congest();values();links();happy()}
+function recalc(){wCount=0;cables();power();water();roads();garbage();congest();values();links();happy()}
 const any=k=>ACT.some(a=>a[k]);
 function commCap(){let c=0;ACT.forEach((a,s)=>{for(const k in a)if(a[k])c+=KW[k]*150*NB[s].pop/10000});return c}
 function stats(){let pop=0,jc=0,ji=0,js=0;for(let i=0;i<N*N;i++){const t=T[i];
@@ -418,7 +429,7 @@ function monthTick(){
   {let n=0,j=0;for(let i=0;i<N*N;i++)if(cls(i)===3){n++;if(CONG[i]>1.1)j++}if(n&&j/n>.12)hint('jam','Stau in '+name+'! Hauptstraßen, Busse, U-Bahn oder eine Autobahn mit Ausfahrt helfen.')}
   if(st.pop>=2000&&!T.includes(AP))hint('ap','Deine Stadt ist groß genug für einen Flughafen! Er braucht 12 × 6 freie Felder.');
   if(st.pop>3000&&!T.includes(HO))hint('ho','Bei über 3.000 Einwohnern wird ein Krankenhaus gebraucht.');
-  if(st.pop>400){let n=0,u=0;for(let i=0;i<N*N;i++)if(needG(i)){n++;if(!GC[i])u++}if(n&&u/n>.25)hint('garb',gCap?'Die Müllabfuhr schafft nicht alles – baue eine weitere Deponie oder einen Recyclinghof.':'Der Müll türmt sich! Baue eine Mülldeponie (unter „Versorgung“).')}
+  if(st.pop>400){if(!gCap)hint('garb','Der Müll türmt sich! Baue eine Mülldeponie (unter „Versorgung“) – mit Strom und Straßenanschluss.');else if(gUse>gCap)hint('garb2','Die Müllabfuhr ist voll ausgelastet ('+fmt(gUse)+' von '+fmt(gCap)+' Plätzen). Baue eine weitere Deponie, einen Recyclinghof oder eine Verbrennung.')}
   if(SANDBOX)money=Math.max(money,1e9);achCheck();
   eventTick();wishTick();initTick();MOOD*=.9;if(DEMO&&--DEMO.left<=0)DEMO=null;if(month%1===0)makePaper();
   if(st.pop>1500&&!T.includes(KA))hint('ka','Das Abwasser fließt ungeklärt in den Fluss! Baue eine Kläranlage (unter „Versorgung“).');if(st.pop>2500&&!T.includes(52))hint('cem','Die Bürger wünschen sich einen Friedhof (unter „Behörden“).');
@@ -448,8 +459,8 @@ $('bNb').onclick=()=>{nbUI();$('nbs').classList.remove('hide')};$('nbX').onclick
 function costAt(tool,x,y){const i=idx(x,y),t=T[i];
   if(tool.k==='dist'||tool.k==='route')return 0;
   if(tool.t===FD&&!nearWater(i))return -1;
-  if(SP[tool.t]&&SP[tool.t].water&&!nearWater(i))return -1;
-  if(tool.t===SI&&TH.id==='nord'&&!nearWater(i))return -1;
+  if(!FPCHK&&SP[tool.t]&&SP[tool.t].water&&!nearWater(i))return -1;
+  if(!FPCHK&&tool.t===SI&&TH.id==='nord'&&!nearWater(i))return -1;
   if(tool.k==='dike')return t===DK?null:(t===G||t===TR)&&nearWater(i)?tool.c:-1;
   if(tool.k==='tunnel')return TN[i]?null:t===G||t===TR?tool.c+(HC?Math.round(th(x+.5,y+.5)*20):0):t===RO?tool.c:-1;
   if(tool.k==='tree')return t===G?tool.c:null;
@@ -480,12 +491,14 @@ function costAt(tool,x,y){const i=idx(x,y),t=T[i];
   return tool.c+(t===TR?5:0)}
 function tilesFor(tool,a,b){const out=[];if(!a)return out;
   if(tool.m==='big')return fpAt(b[0],b[1],rotAP,tool.t);
-  if(tool.m==='one')return[[b[0],b[1]]];
+  if(tool.m==='one'){const n=SZT(tool.t);if(n<2)return[[b[0],b[1]]];const x0=b[0]-((n-1)>>1),y0=b[1]-((n-1)>>1);for(let y=y0;y<y0+n;y++)for(let x=x0;x<x0+n;x++)out.push([x,y]);return out}
   if(tool.m==='line'){let[x,y]=a;const[ex,ey]=b,hz=Math.abs(ex-x)>=Math.abs(ey-y);
     const go=ax=>{if(ax){while(x!==ex){out.push([x,y]);x+=Math.sign(ex-x)}}else{while(y!==ey){out.push([x,y]);y+=Math.sign(ey-y)}}};
     go(hz);go(!hz);out.push([ex,ey]);return out}
   for(let y=Math.min(a[1],b[1]);y<=Math.max(a[1],b[1]);y++)for(let x=Math.min(a[0],b[0]);x<=Math.max(a[0],b[0]);x++)out.push([x,y]);return out}
-function plan(tool,list){if(tool.m==='big'){let cost=tool.c,bad=0;for(const[x,y]of list){if(!inb(x,y)){bad++;continue}const c=costAt(tool,x,y);if(c<0)bad++;else cost+=c}const wr=waterRow(tool.t,rotAP,list);if(wr<6)bad+=100;return{cost,n:bad?0:1,bad,br:0,wr}}
+function fpWater(tool,list){const w=(SP[tool.t]&&SP[tool.t].water)||(tool.t===SI&&TH.id==='nord');return!w||list.some(([x,y])=>inb(x,y)&&nearWater(idx(x,y)))}
+function plan(tool,list){if(tool.m==='one'&&SZT(tool.t)>1){let bad=0;FPCHK=true;for(const[x,y]of list){if(!inb(x,y)){bad++;continue}const c=costAt(tool,x,y);if(c===null||c<0)bad++}FPCHK=false;if(!fpWater(tool,list))bad+=100;return{cost:tool.c,n:bad?0:1,bad,br:0}}
+if(tool.m==='big'){let cost=tool.c,bad=0;for(const[x,y]of list){if(!inb(x,y)){bad++;continue}const c=costAt(tool,x,y);if(c<0)bad++;else cost+=c}const wr=waterRow(tool.t,rotAP,list);if(wr<6)bad+=100;return{cost,n:bad?0:1,bad,br:0,wr}}
   let cost=0,n=0,bad=0,br=0;for(const[x,y]of list){if(!inb(x,y))continue;const c=costAt(tool,x,y);if(c===null)continue;if(c<0){bad++;continue}cost+=c;n++;if(T[idx(x,y)]===WA)br++}return{cost,n,bad,br}}
 function build(tool,list){let spent=0,n=0,short=false,spentBig=0;const U={money,tiles:new Map()},rec=i=>{if(!U.tiles.has(i))U.tiles.set(i,[T[i],LV[i],BR[i],XR[i],OWN[i],EL[i],UL[i],PI[i],TM[i],TN[i],AL[i],HP[i]])},pushU=()=>{if(U.tiles.size){UNDO.push(U);if(UNDO.length>30)UNDO.shift()}};
   if(isSp(tool.t)){const d=SP[tool.t];if(d.min&&!SANDBOX&&st.pop<d.min)return news(d.n+' gibt es ab '+fmt(d.min)+' Einwohnern.',1);if(d.one&&T.includes(tool.t))return news(d.n+' gibt es nur einmal pro Stadt.',1)}
@@ -494,6 +507,9 @@ function build(tool,list){let spent=0,n=0,short=false,spentBig=0;const U={money,
     spentBig=levelTiles(list,U)*10;
     const a=idx(...list[0]);for(const[x,y]of list){const i=idx(x,y);rec(i);T[i]=tool.t;OWN[i]=a;LV[i]=0;XR[i]=0}LV[a]=rotAP;money-=p.cost+spentBig;pushU();recalc();stats();hud();
     news(name+(tool.t===AP?' bekommt einen Flughafen!':' bekommt einen Hafen!')+' Er braucht Strom und eine Straße.');return}
+  if(tool.m==='one'&&SZT(tool.t)>1){const n=SZT(tool.t),p=plan(tool,list);if(p.bad)return news(p.bad>=100&&p.bad<100+n*n?tool.n+' muss direkt am Wasser liegen.':'Für '+tool.n+' braucht es '+n+' × '+n+' freie Felder (Wiese oder Wald).',1);
+    if(money<p.cost)return news('Nicht genug Geld ('+fmt(p.cost)+' '+CUR+').',1);const lv=(levelTiles(list,U)|0)*10,a=idx(...list[0]);
+    for(const[x,y]of list){const i=idx(x,y);rec(i);T[i]=i===a?tool.t:PART;OWN[i]=a;LV[i]=0;XR[i]=0;BR[i]=0}money-=p.cost+lv;pushU();recalc();stats();hud();checkAsks();sfx('build');return}
   if(tool.k==='route'){routeFrom(list[0][0],list[0][1]);return}
   if(tool.k==='dist'){const xs=list.map(q=>q[0]),ys=list.map(q=>q[1]),r={x0:Math.max(0,Math.min(...xs)),y0:Math.max(0,Math.min(...ys)),x1:Math.min(N-1,Math.max(...xs)),y1:Math.min(N-1,Math.max(...ys))};
     const k=list.length===1?distAt(r.x0,r.y0):-1;distDialog(r,k);return}
@@ -512,6 +528,7 @@ function build(tool,list){let spent=0,n=0,short=false,spentBig=0;const U={money,
     if(tool.k==='doze'&&overlay===6){PI[i]=0;continue}
     if(tool.k==='doze'&&overlay===5){UL[i]=0;continue}
     if(tool.k==='doze'&&EL[i]){EL[i]=0;continue}
+    if(tool.k==='doze'&&(was===PART||(OWN[i]===i&&SZT(was)>1))){const a=was===PART?OWN[i]:i;for(const j of fpOf(a)){rec(j);T[j]=G;OWN[j]=-1;LV[j]=0}continue}
     if(tool.k==='doze'){if(was===AP||was===HA){const a=OWN[i];for(let j=0;j<N*N;j++)if(OWN[j]===a){rec(j);T[j]=G;OWN[j]=-1;LV[j]=0}}else{T[i]=BR[i]?WA:G;BR[i]=0;XR[i]=0}}
     else{if(was===WA)BR[i]=1;
       if(tool.t===RA&&was===RO)XR[i]=1;else if(tool.t===RO&&was===RA){T[i]=RO;XR[i]=1}else{T[i]=tool.t;XR[i]=0}}}
@@ -576,7 +593,7 @@ const sideUV=(sd,u0,v0,u1,v1)=>sd==='u1'?[[u1,v0],[u1,v1]]:sd==='v1'?[[u0,v1],[u
 function faceQ(sd,u0,v0,u1,v1,z0,z1,t0=0,t1=1){const[[a,b],[c,d]]=sideUV(sd,u0,v0,u1,v1),pt=(t,z)=>P(a+(c-a)*t,b+(d-b)*t,z);return[pt(t0,z0),pt(t1,z0),pt(t1,z1),pt(t0,z1)]}
 let TX=0,TY=0,ZF=null;const HV=8,NC=N+1;
 function th(x,y){if(!HC||x<=0||y<=0||x>=N||y>=N)return 0;const xi=x|0,yi=y|0,fx=x-xi,fy=y-yi,k=yi*NC+xi,a=HC[k],b=HC[k+1],c=HC[k+NC],d=HC[k+NC+1];return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy}
-const P=(u,v,h=0)=>{const s=iso(TX+u,TY+v),tz=FLATZ!==null?FLATZ:th(TX+u,TY+v);return[s[0],s[1]-(h+ZO+(ZF?ZF(u,v):0)+tz*HV)*Z]};
+const P=(u,v,h=0)=>{const s=iso(TX+u,TY+v),tz=FLATZ!==null?FLATZ:th(TX+u,TY+v);return[s[0],s[1]-(h*HSC+ZO+(ZF?ZF(u,v):0)+tz*HV*TZS)*Z]};
 function slopeShade(x,y){if(!HC)return null;const k=y*NC+x,a=HC[k],b=HC[k+1],c=HC[k+NC],d=HC[k+NC+1],dx=(b+d-a-c)/2,dy=(c+d-a-b)/2,v=dx*.26-dy*.12;
   if(Math.abs(v)<.012)return null;return v>0?`rgba(255,250,215,${Math.min(.4,v)})`:`rgba(0,35,0,${Math.min(.45,-v*1.2)})`}
 function poly(pts,f,o){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)g.lineTo(pts[k][0],pts[k][1]);g.closePath();g.fillStyle=f;g.fill();if(o){g.strokeStyle=o;g.lineWidth=.7;g.stroke()}}
@@ -934,7 +951,7 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
   g.setTransform(DPR,0,0,DPR,shx*DPR,shy*DPR);cliff();
   for(let d=2*L;d<2*H-1;d++)for(let X=Math.max(L,d-H+1);X<=Math.min(d-L,H-1);X++){const[x,y]=tu(X,d-X);TX=x;TY=y;if(!vis(x,y))continue;
     if(!inb(x,y)){const h=rh(x,y);grass(h,sh(GR[h&3],.94));if((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&!(SEAS===3&&TH.snow)&&rh(x>>2,y>>2)%3===0&&!ringStub(x,y)){const fc=TH.id==='med'?['#8a9a4a','#6f7f3a']:rh(x>>2,y>>2)&8?['#d9c45a','#c4ae48']:['#9ab34a','#86a03e'];poly(dia(),fc[0]);for(const o of[.2,.4,.6,.8])ln(P(o,0),P(o,1),fc[1],1)}const st_=ringStub(x,y);if(st_){const m=st_.s%2?5:10;for(const k of st_.ks){if(k==='road')road(m);else if(k==='hw')highway(m);else rail(m)}}continue}
-    const i=idx(x,y),t=T[i];ground(x,y,BR[i]?WA:t,VR[i],LV[i],i);{const sl=slopeShade(x,y);if(sl)poly(dia(),sl)}
+    const i=idx(x,y),t=T[i];ground(x,y,BR[i]?WA:t===PART?T[OWN[i]]:t,VR[i],LV[i],i);{const sl=slopeShade(x,y);if(sl)poly(dia(),sl)}
     if(BR[i])bridgeDeck(i,x,y);else if(TN[i]&&t===RO)tunnelPiece(i,x,y);else piece(i,x,y);
     if(overlay===8)poly(dia(),'rgba(12,18,30,.62)');
     if(overlay===9){const n2=NOISE[i];if(n2>.04)poly(dia(),`rgba(200,40,170,${Math.min(.75,.15+n2*.8)})`)}
@@ -952,7 +969,8 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
     if(!inb(x,y)){const h=rh(x,y);if(TH.id==='nord'&&h%53===0&&!ringStub(x,y)){windmill(h);continue}if(h%4===0&&!ringStub(x,y)&&!((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&rh(x>>2,y>>2)%3===0)){tree(.35,.4,1,h&16);if(h&32)tree(.72,.6,.85,h&8)}continue}
     const i=idx(x,y),t=T[i];const vb=VB.get(i);if(vb){for(const f of vb[0])f();TX=x;TY=y}
     if(overlay)g.globalAlpha=.35;FLATZ=th(x+.5,y+.5);
-    if(t===LI)pole(mask(x,y,j=>T[j]===LI||T[j]===PL));
+    if(sizeOf(i)>1)bigDraw(i,x,y);
+    else if(t===LI)pole(mask(x,y,j=>T[j]===LI||T[j]===PL));
     else if(t===AP||t===HA)apObj(i);
     else if(t===RO&&AL[i]&&!TN[i]){for(const[u,v2,k]of[[.1,.1,0],[.9,.1,4],[.1,.9,4],[.9,.9,0]])tree(u,v2,.42,k)}
     else if(t===HS){const m=mask(x,y,drive);if((m===5||m===10)&&(x+y)%2===0)tree(.5,.5,.5,VR[i]&1)}
@@ -962,7 +980,7 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
     g.globalAlpha=1;if(isZone(t)&&LV[i]&&!overlay&&Z>.45)deco(i,t);if(HP[i]&&Z>.5&&!overlay){const q=P(.15,.85,4);g.fillStyle='#2f5fd8';g.beginPath();g.moveTo(q[0]-4*Z,q[1]-4*Z);g.lineTo(q[0]+4*Z,q[1]-4*Z);g.lineTo(q[0]+4*Z,q[1]+1*Z);g.lineTo(q[0],q[1]+5*Z);g.lineTo(q[0]-4*Z,q[1]+1*Z);g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(q[0]-2*Z,q[1]-2*Z,4*Z,1.6*Z)}
     if(BURN[i]>0)flames(i,isZone(t)?BH[t][Math.max(1,LV[i])]:t===TR?12:(BH[t]||16));
     FLATZ=null;if(EL[i]){if(overlay)g.globalAlpha=.5;elevated(i,x,y);g.globalAlpha=1;if(vb){for(const f of vb[1])f();TX=x;TY=y}}
-    FLATZ=null;if(!overlay&&!PHOTO){if(isZone(t)){const h=BH[t][LV[i]];if(!RD[i])warn(1,h);else if(!PW[i])warn(0,h);else if(LV[i]&&!WTR[i]&&st&&st.pop>250)warn(2,h);else if(LV[i]&&!GC[i]&&st&&st.pop>400)warn(3,h)}else if((isSvc(t)||isSp(t)&&!SPF(t)||t===US||t===BU)&&!PW[i])warn(0,24);else if((isSp(t)&&!SPF(t)||t===US||t===BU)&&!RD[i])warn(1,24)}}
+    FLATZ=null;if(!overlay&&!PHOTO&&sizeOf(i)<2){if(isZone(t)){const h=BH[t][LV[i]];if(!RD[i])warn(1,h);else if(!PW[i])warn(0,h);else if(LV[i]&&!WTR[i]&&st&&st.pop>250)warn(2,h);else if(LV[i]&&!GC[i]&&st&&st.pop>400)warn(3,h)}else if((isSvc(t)||isSp(t)&&!SPF(t)||t===US||t===BU)&&!PW[i])warn(0,24);else if((isSp(t)&&!SPF(t)||t===US||t===BU)&&!RD[i])warn(1,24)}}
   for(const f of AIR)f();cableDraw();heliDraw();eventDraw();routeDraw();netDraw();wishDraw();tornado();cloudPass(1/60);nightPass();weatherPass();fwPass(1/60);
   if(hover&&!drag&&!PHOTO){TX=hover[0];TY=hover[1];g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2;g.beginPath();const q=dia();g.moveTo(...q[0]);for(const p of q.slice(1))g.lineTo(...p);g.closePath();g.stroke()}
   for(let s=0;s<4;s++)label(s);distDraw();g.setTransform(DPR,0,0,DPR,0,0)}
@@ -1147,14 +1165,19 @@ const VIEWS=['Normal','Strom','Bodenwert','Verschmutzung','Verkehr','U-Bahn','Wa
 $('bView').onclick=()=>{overlay=(overlay+1)%11;$('bView').textContent='Ansicht: '+VIEWS[overlay]};
 let lastPopBar=-1;function seasonUpd(){const ns=(TH.seas||(TH.id==='arab'?[1,1,1,1,1,1,1,1,1,1,1,1]:[3,3,0,0,0,1,1,1,2,2,2,3]))[month%12];if(ns!==SEAS){const was=SEAS;SEAS=ns;if(typeof drawBar==='function'&&playing&&was>=0&&TH.id!=='trop'&&TH.id!=='arab')news(['Der Frühling ist da!','Sommer in '+name+'!','Es wird Herbst.','Der Winter ist da!'][ns])}}
 function clockUI(){const h=Math.floor(dayT*24),m=Math.floor((dayT*24-h)*4)*15;$('date').textContent=MON[month%12]+' '+(2027+Math.floor(month/12))+' · '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+(WX.k>.3&&WXN[WX.type]?' · '+WXN[WX.type]:'')}
-function hud(){goalUI();if(st&&Math.floor(st.pop/500)!==lastPopBar){lastPopBar=Math.floor(st.pop/500);drawBar()}$('money').textContent=SANDBOX?'∞':fmt(money)+' '+CUR;$('money').classList.toggle('neg',money<0);$('pop').textContent=fmt(st.pop);
+function supUI(){const pct=(a,b)=>b?Math.round(a/b*100):0,set=(id,ic,v,cls,tip)=>{const e=$(id);e.textContent=ic+' '+v;e.className=cls;e.title=tip};
+  let pa=0,pn=0;for(let i=0;i<N*N;i++){const t=T[i];if(consumer(t)&&isHead(i)&&!(isZone(t)&&!LV[i])){pn++;if(PW[i])pa++}}const pp=pn?pct(pa,pn):100,pb=pn>0;
+  set('supP','⚡',pb?(pCap?pp+' %':'fehlt'):'–',!pb?'':pp<80||pUse>pCap?'bad':pp<97?'warn':'',`Strom: ${pp} % der Gebäude versorgt · Auslastung ${fmt(pUse)} von ${fmt(pCap)}`);
+  const wp=waterPct(),wn=st.pop>250;set('supW','💧',wn?(wCap?Math.round(wp)+' %':'fehlt'):'–',!wn?'':wp<80?'bad':wp<97?'warn':'',`Wasser: ${Math.round(wp)} % der Häuser versorgt (${fmt(wUse)} von ${fmt(wCap)})`);
+  const gn=st.pop>400,gp=gUse?pct(gServ,gUse):100;set('supG','🗑',gn?(gCap?gp+' %':'fehlt'):'–',!gn?'':gp<80?'bad':gp<97?'warn':'',`Müll: ${gp} % der Gebäude versorgt · Auslastung ${fmt(gUse)} von ${fmt(gCap)}`)}
+function hud(){goalUI();if(st&&Math.floor(st.pop/500)!==lastPopBar){lastPopBar=Math.floor(st.pop/500);drawBar()}$('money').textContent=SANDBOX?'∞':fmt(money)+' '+CUR;$('money').classList.toggle('neg',money<0);$('pop').textContent=fmt(st.pop);supUI();
   clockUI();$('cName').textContent=name;$('cRank').textContent=RANKS[rank][1]+' · '+fmt(st.jc+st.ji+st.js)+' Arbeitsplätze';
   for(const[k,e]of[['r','dR'],['c','dC'],['i','dI']]){const v=dem[k],el=$(e);el.style.height=Math.abs(v)*50+'%';el.style.bottom=v>=0?'50%':(50-Math.abs(v)*50)+'%';el.style.opacity=v>=0?1:.45}
   if(!$('budget').classList.contains('hide'))budUI();if(!$('nbs').classList.contains('hide'))nbUI();if(infoAt)showInfo(...infoAt)}
 let QUIET=0;function news(t,bad){if(QUIET)return;NLOG.push([t,bad?1:0,month]);if(NLOG.length>40)NLOG.shift();const d=document.createElement('div');d.className='card'+(bad?' bad':'');d.textContent=t;$('news').appendChild(d);
   while($('news').children.length>3)$('news').firstChild.remove();setTimeout(()=>d.remove(),7000)}
 let infoAt=null;
-function showInfo(x,y){infoAt=[x,y];const i=idx(x,y),t=T[i],l=LV[i],rows=[];
+function showInfo(x,y){if(T[idx(x,y)]===PART&&OWN[idx(x,y)]>=0){const a=OWN[idx(x,y)];x=a%N;y=a/N|0}infoAt=[x,y];const i=idx(x,y),t=T[i],l=LV[i],rows=[];
   if(t===AP||t===HA){const a=OWN[i],ok=apOK(a);rows.push(['In Betrieb',`<b class="${ok?'ok':'bad'}">${ok?'ja':'nein'}</b>`],['Strom',`<b class="${PW[a]?'ok':'bad'}">${PW[a]?'ja':'nein'}</b>`],['Arbeitsplätze',`<b>${SJ[t]}</b>`],['Wirkung',`<b>${t===AP?'viel Handel, aber Lärm':'stärkt die Industrie, etwas Lärm'}</b>`])}
   if(isSp(t)){const d=SP[t];rows.push(['Wirkung auf Umgebung',`<b class="${d.v<0?'bad':'ok'}">${d.v<0?'senkt':'hebt'} den Bodenwert</b>`]);if(d.inc)rows.push(['Einnahmen',`<b class="ok">+${d.inc} ${CUR} / Monat</b>`])}
   const yes=(b,a='ja',n='nein')=>`<b class="${b?'ok':'bad'}">${b?a:n}</b>`;
@@ -1200,6 +1223,7 @@ $('bAch').onclick=()=>{achUI();$('achM').classList.remove('hide')};$('achX').onc
 $('optSnd').onchange=e=>{AU.on=e.target.checked;if(AU.on){audioInit();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume()}};
 $('bPaper').onclick=()=>{paperUI();paperNew=0;$('bPaper').classList.remove('dot');$('paper').classList.remove('hide')};$('paperX').onclick=()=>$('paper').classList.add('hide');$('paper').addEventListener('click',e=>{if(e.target.id==='paper')$('paper').classList.add('hide')});
 $('iniY').onclick=()=>{if(INIT){INIT.yes();news('Du hast der '+INIT.t+' zugestimmt.')}INIT=null;$('ini').classList.add('hide');hud()};$('iniN').onclick=()=>{if(INIT)INIT.no();INIT=null;$('ini').classList.add('hide');hud()};
+$('sup').onclick=()=>{overlay=overlay===7?0:7;$('bView').textContent='Ansicht: '+VIEWS[overlay];news(overlay===7?$('supG').title+' · '+$('supP').title+' · '+$('supW').title:'Normale Ansicht.')};
 $('bAdv').onclick=()=>{advUI();$('adv').classList.remove('hide')};$('advX').onclick=()=>$('adv').classList.add('hide');$('adv').addEventListener('click',e=>{if(e.target.id==='adv')$('adv').classList.add('hide')});
 const DCOL=['#d4493a','#2f7fd6','#3c9c48','#d39b12','#8a4fb0','#1f9e9e'];
 $('dOk').onclick=()=>{const n=$('dIn').value.trim()||'Viertel';if(distEdit.k>=0)DIST[distEdit.k].n=n;else DIST.push({...distEdit.rect,n,c:DCOL[DIST.length%DCOL.length]});$('dist').classList.add('hide');news('Stadtteil „'+n+'“ gespeichert.')};
@@ -1322,6 +1346,37 @@ function special(v){const id=TH.id;
   if(id==='trop'){tree(.25,.8,.7,0);tree(.55,.85,.6,4)}
   if(id==='usa'){box(.7,.62,.94,.94,0,14,'#b5402d','#e9dcc0');roof(.68,.6,.96,.96,14,8,'#5a5f66');box(.72,.12,.86,.26,0,30,'#c9c4b4');dome(.79,.19,30,.08,'#c9c4b4');return}
   box(.62,.66,.92,.94,0,12,id==='japan'?'#e9e4d8':'#e8d7b8');roof(.6,.64,.94,.96,12,7,id==='japan'?'#3f454c':'#b5643a')}
+/* ---------- Große Gebäude (mehrere Felder) ---------- */
+function bigDraw(i,x,y){const a=T[i]===PART?OWN[i]:i,t=T[a],n=SZT(t),x0=a%N,y0=a/N|0;
+  const cs=[[x0,y0],[x0+n-1,y0],[x0,y0+n-1],[x0+n-1,y0+n-1]].map(([p,q])=>rt(p,q)),X0=Math.min(...cs.map(c=>c[0])),Y0=Math.min(...cs.map(c=>c[1]));
+  const[Xr,Yr]=rt(x,y),A=Xr-X0,B=Yr-Y0;if(A!==n-1&&B!==n-1)return;const c=A-B,ks=c>0?[c]:c===0?[-1,0]:[c-1],W=TW*Z,xa=(X0-Y0+Math.min(...ks))*W+ox,xb=(X0-Y0+Math.max(...ks)+1)*W+ox;
+  g.save();g.beginPath();g.rect(xa,-1e5,xb-xa,2e5);g.clip();
+  if(t===33){try{TX=x0;TY=y0;FLATZ=th(x0+n/2,y0+n/2);bigZoo(n,VR[a])}finally{g.restore()}TX=x;TY=y;FLATZ=th(x+.5,y+.5);return}
+  const s0=iso(x0,y0),oZ=Z,oox=ox,ooy=oy,fz=th(x0+n/2,y0+n/2);ox=ox+(1-n)*(s0[0]-ox);oy=oy+(1-n)*(s0[1]-oy);Z=oZ*n;HSC=(1+.45*(n-1))/n;TZS=1/n;TX=x0;TY=y0;FLATZ=fz;
+  try{if(isSp(t)){spBuilding(t,VR[a]);if(NIGHT>.05&&(t===22||t===30||t===31)){const q=P(.5,.5,22);LG.push([q[0],q[1],26*Z,t===22?4:0])}}
+    else{if(t===SD&&NIGHT>.05)for(const[u,v2]of[[.06,.06],[.94,.06],[.94,.94],[.06,.94]]){const q=P(u,v2,34);LG.push([q[0],q[1],22*Z,1])}building(t,LV[a],VR[a],!overlay)}}
+  finally{Z=oZ;ox=oox;oy=ooy;HSC=1;TZS=1;g.restore()}
+  if(c===0&&A===n-1&&!overlay&&!PHOTO){TX=x0+(n-1)/2;TY=y0+(n-1)/2;FLATZ=fz;const h=(BH[t]||24)*(1+.45*(n-1));
+    if((isSvc(t)||isSp(t)&&!SPF(t))&&!PW[a])warn(0,h);else if((isSp(t)&&!SPF(t))&&!RD[a])warn(1,h);else if(st&&st.pop>400&&needG(a)&&!GC[a])warn(3,h)}
+  TX=x;TY=y;FLATZ=th(x+.5,y+.5)}
+function bigZoo(n,v){const h=n/2,it=[],add=(u,w,f)=>it.push([u,w,f]),B=box;
+  poly([P(h-.18,0),P(h+.18,0),P(h+.18,n),P(h-.18,n)],'#d9c79a');poly([P(0,h-.18),P(n,h-.18),P(n,h+.18),P(0,h+.18)],'#d9c79a');
+  const Q=[[.12,.12,h-.3,h-.3,'#d8c070'],[h+.3,.12,n-.12,h-.3,'#8fc860'],[.12,h+.3,h-.3,n-.12,'#7fb0c8'],[h+.3,h+.3,n-.12,n-.12,'#b9b0a0']];
+  for(const[u0,v0,u1,v1,c]of Q)poly([P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)],c);
+  {const c=P(.12+(h-.42)/2,h+.3+(h-.42)/2);g.fillStyle='#4fa7d8';g.beginPath();g.ellipse(c[0],c[1],.42*h*TW*Z*.7,.42*h*HH*Z*.7,0,0,7);g.fill()}
+  for(const[u0,v0,u1,v1]of Q){for(const[a,b,c2,d]of[[u0,v0,u1,v0+.03],[u0,v0,u0+.03,v1],[u1-.03,v0,u1,v1],[u0,v1-.03,u1,v1]])add((a+c2)/2,(b+d)/2,()=>B(a,b,c2,d,0,3,'#8a6a4a'))}
+  const an=(u,w,k)=>add(u,w,()=>{const e=P(u+Math.sin(time*.4+u*3)*.08,w+Math.cos(time*.3+w*2)*.06,0);
+    if(k==='ele'){g.fillStyle='#8d8d92';g.beginPath();g.ellipse(e[0],e[1]-5*Z,6*Z,4*Z,0,0,7);g.fill();g.fillRect(e[0]+4*Z,e[1]-6*Z,2*Z,6*Z);g.fillRect(e[0]-4*Z,e[1]-3*Z,2*Z,4*Z);g.fillRect(e[0]+1*Z,e[1]-3*Z,2*Z,4*Z)}
+    else if(k==='gir'){g.fillStyle='#e0b040';g.beginPath();g.ellipse(e[0],e[1]-6*Z,4.5*Z,2.6*Z,0,0,7);g.fill();g.fillRect(e[0]-3*Z,e[1]-5*Z,1.3*Z,5*Z);g.fillRect(e[0]+2*Z,e[1]-5*Z,1.3*Z,5*Z);g.fillRect(e[0]+2.5*Z,e[1]-17*Z,1.8*Z,11*Z);g.fillRect(e[0]+2*Z,e[1]-18.5*Z,3.6*Z,2*Z);g.fillStyle='#9a6a2a';for(const[dx,dy]of[[-1.5,-6.5],[1,-5.5],[3.2,-11],[3.2,-14]])g.fillRect(e[0]+dx*Z,e[1]+dy*Z,1.2*Z,1.2*Z)}
+    else if(k==='zeb'){g.fillStyle='#f4f4f2';g.beginPath();g.ellipse(e[0],e[1]-4*Z,4*Z,2.4*Z,0,0,7);g.fill();g.fillStyle='#222';for(let q=-2;q<=2;q++)g.fillRect(e[0]+q*1.5*Z,e[1]-6*Z,.7*Z,3.5*Z);g.fillRect(e[0]-3*Z,e[1]-2.5*Z,1*Z,2.5*Z);g.fillRect(e[0]+2*Z,e[1]-2.5*Z,1*Z,2.5*Z);g.fillRect(e[0]+3.5*Z,e[1]-7*Z,1.6*Z,3*Z)}
+    else if(k==='lion'){g.fillStyle='#d9973a';g.beginPath();g.ellipse(e[0],e[1]-3.5*Z,4.5*Z,2.4*Z,0,0,7);g.fill();g.fillStyle='#8a4a1a';g.beginPath();g.arc(e[0]+4*Z,e[1]-5*Z,2.6*Z,0,7);g.fill();g.fillStyle='#d9973a';g.beginPath();g.arc(e[0]+4.4*Z,e[1]-5*Z,1.5*Z,0,7);g.fill()}
+    else if(k==='pen'){for(let q=0;q<3;q++){const x2=e[0]+q*4*Z-4*Z;g.fillStyle='#1d1d22';g.beginPath();g.ellipse(x2,e[1]-3*Z,1.6*Z,2.6*Z,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(x2+.4*Z,e[1]-2.6*Z,.9*Z,1.8*Z,0,0,7);g.fill()}}
+    else if(k==='bear'){g.fillStyle='#6b4a30';g.beginPath();g.ellipse(e[0],e[1]-4*Z,5*Z,3.2*Z,0,0,7);g.fill();g.beginPath();g.arc(e[0]+4.5*Z,e[1]-6*Z,2.2*Z,0,7);g.fill()}});
+  an(h*.45,h*.55,'gir');an(h*.75,h*.3,'zeb');an(h+.9,h*.5,'ele');an(h+h*.6,h*.35,'lion');an(h*.5,h+h*.75,'pen');an(h+h*.55,h+h*.6,'bear');
+  for(const[u,w,sz]of[[.3,h*.85,.8],[h+.5,.35,.9],[n-.35,h*.8,.8],[.35,n-.3,.7],[h+.4,n-.35,.85],[n-.4,n-.4,.9],[h-.35,h-.6,.7]])add(u,w,()=>tree(u,w,sz,(u*7|0)&4));
+  add(h+h*.5,h+h*.3,()=>{B(h+h*.3,h+h*.15,h+h*.75,h+h*.45,0,8,'#9a948a');roof(h+h*.28,h+h*.13,h+h*.77,h+h*.47,8,4,'#6f6a62')});
+  add(n-.2,h,()=>{B(n-.28,h-.32,n-.08,h-.22,0,16,'#8a5a3c');B(n-.28,h+.22,n-.08,h+.32,0,16,'#8a5a3c');B(n-.28,h-.32,n-.08,h+.32,16,4,'#3c9c48');const q=P(n-.18,h,18);g.fillStyle='#fff';g.font=`700 ${5*Z}px Rubik`;g.textAlign='center';g.textBaseline='middle';g.fillText('ZOO',q[0],q[1])});
+  const dep=([u,w])=>{const r=rotF(TX+u,TY+w);return r[0]+r[1]};it.sort((a,b)=>dep(a)-dep(b));for(const q of it)q[2]()}
 /* ---------- Tunnel ---------- */
 function tunnelPiece(i,x,y){D4.forEach(([dx,dy])=>{const X=x+dx,Y=y+dy;if(!inb(X,Y))return;const j=idx(X,Y);if(!(cls(j)>0||T[j]===HS)||TN[j])return;const px=-dy,py=dx,q=(a,b,z=0)=>P(.5+dx*a+px*b,.5+dy*a+py*b,z);
   poly([q(.12,-.23),q(.12,.23),q(.5,.23),q(.5,-.23)],'#565a61');poly([q(-.3,-.34,5),q(-.3,.34,5),q(.12,.34,11),q(.12,-.34,11)],sh(GR[0],.9));
@@ -1567,6 +1622,6 @@ requestAnimationFrame(loop);
 </script>
 <script>/* App-Installation (nur auf GitHub Pages) */(()=>{if(!location.hostname.endsWith('github.io'))return;const h=document.head,L=(r,u)=>{const l=document.createElement('link');l.rel=r;l.href=u;h.append(l)};L('manifest','manifest.webmanifest');L('apple-touch-icon','icon-192.png');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.createElement('button');b.textContent='📲 Als App installieren';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;padding:10px 14px;border-radius:12px;border:0;font:600 15px sans-serif;background:#ffd23f;color:#14120c;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer';b.onclick=async()=>{b.remove();ev.prompt();try{await ev.userChoice}catch(_){}ev=null};document.body.append(b);setTimeout(()=>b.remove(),20000)})})();</script>
-<script>/* Versionsanzeige */(()=>{const V='1.21',N=['Müll-Warnung jetzt als Mülleimer-Symbol', 'Legende aller Warnsymbole in der Hilfe', 'Versionsanzeige im Menü'],K='oppidum-ver';let o=null;try{o=localStorage.getItem(K);localStorage.setItem(K,V)}catch(_){}
+<script>/* Versionsanzeige */(()=>{const V='1.30',N=['Öffentliche Gebäude in realistischer Größe (2×2 bis 4×4)','Müllabfuhr fährt über die Straßen durch die ganze Stadt','Neue Anzeige „Versorgung“ oben: Strom, Wasser, Müll in %'],K='oppidum-ver';let o=null;try{o=localStorage.getItem(K);localStorage.setItem(K,V)}catch(_){}
 document.querySelectorAll('.appver').forEach(e=>e.textContent='Version '+V);if(o&&o!==V){const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,520px);background:#1d2622;color:#fff;padding:12px 16px;border-radius:14px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';t.innerHTML='<b style="color:#ffd23f">Neue Version '+V+' installiert!</b><br>'+N.map(x=>'• '+x).join('<br>')+'<br><small style="opacity:.7">Tippen zum Schließen</small>';t.onclick=()=>t.remove();document.body.append(t);setTimeout(()=>t.remove(),12000)}})();</script>
 </body></html>
