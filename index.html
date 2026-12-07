@@ -933,7 +933,7 @@ function ovCol(i,t){if(overlay===4){if(cls(i)!==3)return null;const c=CONG[i];re
 /* Umland rund um die Karte */
 const RG=8,rh=(x,y)=>((Math.imul(x+99,73856093)^Math.imul(y+99,19349663))>>>0)%256;
 function ringStub(x,y){let s=-1,e=0;if(y<0&&x>=0&&x<N){s=0;e=idx(x,0)}else if(x>=N&&y>=0&&y<N){s=1;e=idx(N-1,y)}else if(y>=N&&x>=0&&x<N){s=2;e=idx(x,N-1)}else if(x<0&&y>=0&&y<N){s=3;e=idx(0,y)}
-  if(s<0)return null;const ks=kinds(e).filter(k=>ACT[s][k]&&!(k==='rail'&&T[e]===RO&&!XR[e]));return ks.length?{s,ks}:null}
+  if(s<0)return null;const ks=kinds(e).filter(k=>ACT[s][k]&&!(k==='rail'&&T[e]===RO&&!XR[e]));return ks.length?{s,ks,e}:null}
 function label(s){const n=NB[s],p=s===0?iso(N/2,-4.5):s===1?iso(N+4.5,N/2):s===2?iso(N/2,N+4.5):iso(-4.5,N/2),c=Object.values(ACT[s]).some(Boolean);
   const t1=n.n,t2=fmt(n.pop)+' Einw.'+(c?' · verbunden':'');g.font='700 15px Fredoka,sans-serif';const w1=g.measureText(t1).width;g.font='600 12px Rubik,sans-serif';const w=Math.max(w1,g.measureText(t2).width)+24;
   g.fillStyle='rgba(255,253,247,.94)';g.beginPath();g.roundRect(p[0]-w/2,p[1]-22,w,44,10);g.fill();g.strokeStyle=c?'#3c9c48':'#ddd6c4';g.lineWidth=2;g.stroke();
@@ -951,7 +951,7 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
   const VB=vehicles(),L=-RG,H=N+RG,vis=(x,y)=>{const s=iso(x,y);return!(s[0]<-TW*Z*2||s[0]>VW+TW*Z*2||s[1]<-20*Z||s[1]>VH+150*Z)};
   g.setTransform(DPR,0,0,DPR,shx*DPR,shy*DPR);cliff();
   for(let d=2*L;d<2*H-1;d++)for(let X=Math.max(L,d-H+1);X<=Math.min(d-L,H-1);X++){const[x,y]=tu(X,d-X);TX=x;TY=y;if(!vis(x,y))continue;
-    if(!inb(x,y)){const h=rh(x,y);grass(h,sh(GR[h&3],.94));if((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&!(SEAS===3&&TH.snow)&&rh(x>>2,y>>2)%3===0&&!ringStub(x,y)){const fc=TH.id==='med'?['#8a9a4a','#6f7f3a']:rh(x>>2,y>>2)&8?['#d9c45a','#c4ae48']:['#9ab34a','#86a03e'];poly(dia(),fc[0]);for(const o of[.2,.4,.6,.8])ln(P(o,0),P(o,1),fc[1],1)}const st_=ringStub(x,y);if(st_){const m=st_.s%2?5:10;for(const k of st_.ks){if(k==='road')road(m);else if(k==='hw')highway(m);else rail(m)}}continue}
+    if(!inb(x,y)){const h=rh(x,y);grass(h,sh(GR[h&3],.94));if((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&!(SEAS===3&&TH.snow)&&rh(x>>2,y>>2)%3===0&&!ringStub(x,y)){const fc=TH.id==='med'?['#8a9a4a','#6f7f3a']:rh(x>>2,y>>2)&8?['#d9c45a','#c4ae48']:['#9ab34a','#86a03e'];poly(dia(),fc[0]);for(const o of[.2,.4,.6,.8])ln(P(o,0),P(o,1),fc[1],1)}const st_=ringStub(x,y);if(st_){const m=st_.s%2?5:10;for(const k of st_.ks){if(k==='road'){if(T[st_.e]===HS)avenue(m);else road(m)}else if(k==='hw')highway(m);else rail(m)}}continue}
     const i=idx(x,y),t=T[i];ground(x,y,BR[i]?WA:t===PART?T[OWN[i]]:t,VR[i],LV[i],i);{const sl=slopeShade(x,y);if(sl)poly(dia(),sl)}
     if(BR[i])bridgeDeck(i,x,y);else if(TN[i]&&t===RO)tunnelPiece(i,x,y);else piece(i,x,y);
     if(overlay===8)poly(dia(),'rgba(12,18,30,.62)');
@@ -1076,7 +1076,7 @@ function traffic(dt){if(!T||!playing)return;const sf=[0,1,1.5,2.2][speed];
   let jam=0,rn=0;for(let i=0;i<N*N;i+=7)if(cls(i)===3){rn++;jam+=CONG[i]}
   const tc=Math.min(140,Math.floor(st.pop/28)+Math.floor((st.inC+st.outC)/15)+Math.floor(rn?jam/rn*25:0)),hasRail=T.some((_,i)=>isRail(i)),stn=T.filter(t=>t===ST).length;
   const ngb=T.filter(t=>t===GB).length,tt=hasRail?Math.min(6,stn+ACT.filter(a=>a.rail).length+ngb*2):0,ntm=TM.reduce((a,v)=>a+v,0),tmc=ntm>=4?Math.min(6,1+ntm/25|0):0,hasU=UL.includes(1),ust=T.filter(t=>t===US).length,ut=hasU&&ust>=2?Math.min(5,ust):0;
-  carT+=dt;if(carT>.12){carT=0;if(cars.length<tc)spawnCar();else if(cars.length>tc)cars.shift();if(trains.length<tt){spawn(isRail,1,trains,ST);const L=trains[trains.length-1];if(L&&L.fr===undefined)L.fr=ngb>0&&Math.random()<.45}else if(trains.length>tt)trains.shift();
+  carT+=dt;if(carT>.12){carT=0;if(cars.length<tc)spawnCar();else if(cars.length>tc)cars.shift();if(trains.length<tt){spawn(isRail,1,trains,ST);const L=trains[trains.length-1];if(L&&L.fr===undefined)L.fr=ngb>0?Math.random()<.45:T.includes(IN)&&ACT.some(a=>a.rail)&&Math.random()<.2}else if(trains.length>tt)trains.shift();
     if(trams.length<tmc)spawn(isTM,0,trams,-1);else if(trams.length>tmc)trams.shift();
     const uf=i=>UL[i]||T[i]===US;if(utrains.length<ut)spawn(uf,2,utrains,US);else if(utrains.length>ut)utrains.shift()}
   cars=cars.filter(c=>{const k=cls(c.a),base=c.la||k===1||k===2?2.6:T[c.a]===HS?1.8:1.3,jm=c.la?0:Math.max(0,CONG[c.a]-.8);return stepCar(c,dt,sf*base/(1+jm*1.6)*(c.bus?.85:1)*(WX.k>.5&&WX.type!=='rain'?.75:1))});
@@ -1092,12 +1092,14 @@ function vehicles(){const VB=new Map(),put=(i,l,f)=>{let e=VB.get(i);if(!e)VB.se
         const fu=u+p.dx*.11,fv=v+p.dy*.11;box(fu-.045,fv-.045,fu+.045,fv+.045,2,4,c.c)}
       else{box(u-hu,v-hv,u+hu,v+hv,0,3,c.c);box(u-hu*.55,v-hv*.75,u+hu*.45,v+hv*.75,3,2.2,'#2b3440',sh(c.c,.9))}
       if(NIGHT>.05){const f=P(u+p.dx*hu*1.6,v+p.dy*hv*1.6,2),r=P(u-p.dx*hu,v-p.dy*hv,2);LG.push([f[0],f[1],9*Z,1],[r[0],r[1],4*Z,2])}ZO=0})}
-  for(const tr of trains)for(let k=0;k<3;k++){const p0=along(tr,k*.64),p={...p0,u:p0.u-p0.dy*.17,v:p0.v+p0.dx*.17},hu=p.dx?.27:.1,hv=p.dx?.1:.27,z=p.z;
+  for(const tr of trains)for(let k=0;k<(tr.fr?5:3);k++){const p0=along(tr,k*.64),p={...p0,u:p0.u-p0.dy*.17,v:p0.v+p0.dx*.17},hu=p.dx?.27:.1,hv=p.dx?.1:.27,z=p.z;
     put(p.tile,0,()=>{TX=TY=0;ZO=z;if(!z)shadow(p.u-hu,p.v-hv,p.u+hu,p.v+hv,8);box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,0,2,'#2e3034');
-      if(TH.id==='japan'){box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,2,6,'#f4f6f8','#e9edf0');band(p.u-hu,p.v-hv,p.u+hu,p.v+hv,4,5,'#2f5fd8');if(!k){const nu=p.u+p.dx*(hu+.08),nv=p.v+p.dy*(hv+.08);poly([P(p.u+p.dx*hu-p.dy*.1,p.v+p.dy*hv+p.dx*.1,2),P(p.u+p.dx*hu+p.dy*.1,p.v+p.dy*hv-p.dx*.1,2),P(nu,nv,3)],'#f4f6f8','#9aa3ad')}ZO=0;return}
-      if(!k){box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,2,5,'#c9302c','#e9e3d6');const cu=p.u-p.dx*.15,cv=p.v-p.dy*.15;box(cu-(p.dx?.08:.09),cv-(p.dx?.09:.08),cu+(p.dx?.08:.09),cv+(p.dx?.09:.08),7,3,'#a52822','#4a4e55')}
-      else if(tr.fr){const cc=['#c0392b','#2f7fd6','#e7a91a','#3c9c48','#8a4fb0'][(k*3+tr.a)%5];box(p.u-hu*.95,p.v-hv*.95,p.u+hu*.95,p.v+hv*.95,2,6,cc,sh(cc,1.15))}
-      else{const w=tr.wg[k-1];box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,2,6,w[0],w[1])}ZO=0})}
+      if(TH.id==='japan'&&!tr.fr){box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,2,6,'#f4f6f8','#e9edf0');band(p.u-hu,p.v-hv,p.u+hu,p.v+hv,4,5,'#2f5fd8');if(!k){const nu=p.u+p.dx*(hu+.08),nv=p.v+p.dy*(hv+.08);poly([P(p.u+p.dx*hu-p.dy*.1,p.v+p.dy*hv+p.dx*.1,2),P(p.u+p.dx*hu+p.dy*.1,p.v+p.dy*hv-p.dx*.1,2),P(nu,nv,3)],'#f4f6f8','#9aa3ad')}ZO=0;return}
+      if(!k&&tr.fr){box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,2,6,'#2f3d33','#3c4c40');band(p.u-hu,p.v-hv,p.u+hu,p.v+hv,3,4,'#e7a91a');const cu=p.u+p.dx*.12,cv=p.v+p.dy*.12;box(cu-.07,cv-.07,cu+.07,cv+.07,8,3,'#2f3d33','#1d2622')}
+      else if(!k){box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,2,5,'#c9302c','#e9e3d6');const cu=p.u-p.dx*.15,cv=p.v-p.dy*.15;box(cu-(p.dx?.08:.09),cv-(p.dx?.09:.08),cu+(p.dx?.08:.09),cv+(p.dx?.09:.08),7,3,'#a52822','#4a4e55')}
+      else if(tr.fr){const kind=(k+tr.a)%4,cc=['#c0392b','#2f7fd6','#e7a91a','#3c9c48','#8a4fb0'][(k*3+tr.a)%5];box(p.u-hu*.95,p.v-hv*.95,p.u+hu*.95,p.v+hv*.95,1.5,1,'#3a3d42');
+        if(kind===0||kind===2)box(p.u-hu*.9,p.v-hv*.9,p.u+hu*.9,p.v+hv*.9,2.5,5.5,cc,sh(cc,1.15));else if(kind===1){box(p.u-hu*.85,p.v-hv*.7,p.u+hu*.85,p.v+hv*.7,2.5,4.5,'#b9bec4','#d6dadf');box(p.u-hu*.2,p.v-hv*.2,p.u+hu*.2,p.v+hv*.2,7,1,'#8a9099')}else{box(p.u-hu*.9,p.v-hv*.9,p.u+hu*.9,p.v+hv*.9,2.5,3.5,'#6b4a30','#1d1d1f')}}
+      else{const w=tr.wg[k-1];box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,2,6,w[0],w[1]);band(p.u-hu,p.v-hv,p.u+hu,p.v+hv,3.6,5.4,'#bfe0f5')}ZO=0})}
   if(Z>.6&&!overlay)for(const p2 of PEDS)put(p2.i,0,()=>{TX=TY=0;person(p2)});
   for(const tr of trams)for(let k=0;k<2;k++){const p0=along(tr,k*.42),p={...p0,u:p0.u-p0.dy*.08,v:p0.v+p0.dx*.08},hu=p.dx?.2:.075,hv=p.dx?.075:.2,z=p.z;
     put(p.tile,0,()=>{TX=TY=0;ZO=z;if(!z)shadow(p.u-hu,p.v-hv,p.u+hu,p.v+hv,6);box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,0,2,'#3a3d42');box(p.u-hu,p.v-hv,p.u+hu,p.v+hv,2,5,TH.id==='usa'?'#2f7fd6':TH.id==='japan'?'#3c9c48':'#d4493a','#f4efe4');band(p.u-hu,p.v-hv,p.u+hu,p.v+hv,4,6,'#bfe0f5');
@@ -1648,6 +1650,6 @@ requestAnimationFrame(loop);
 </script>
 <script>/* App-Installation (nur auf GitHub Pages) */(()=>{if(!location.hostname.endsWith('github.io'))return;const h=document.head,L=(r,u)=>{const l=document.createElement('link');l.rel=r;l.href=u;h.append(l)};L('manifest','manifest.webmanifest');L('apple-touch-icon','icon-192.png');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.createElement('button');b.textContent='📲 Als App installieren';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;padding:10px 14px;border-radius:12px;border:0;font:600 15px sans-serif;background:#ffd23f;color:#14120c;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer';b.onclick=async()=>{b.remove();ev.prompt();try{await ev.userChoice}catch(_){}ev=null};document.body.append(b);setTimeout(()=>b.remove(),20000)})})();</script>
-<script>/* Versionsanzeige */(()=>{const V='1.31',N=['Vorschau beim Bauen: Gebäude und Größe sieht man vorher auf der Karte','Größe steht in der Bauleiste (z. B. 3×3)','Alte Spielstände: Gebäude wachsen automatisch auf die neue Größe','Neue Universität mit Campus'],K='oppidum-ver';let o=null;try{o=localStorage.getItem(K);localStorage.setItem(K,V)}catch(_){}
+<script>/* Versionsanzeige */(()=>{const V='1.32',N=['Hauptstraße bleibt auch hinter der Stadtgrenze Hauptstraße','Güterzüge sehen anders aus: dunkle Diesellok, Container-, Kessel- und Kohlewagen','Personenzüge mit Fensterband'],K='oppidum-ver';let o=null;try{o=localStorage.getItem(K);localStorage.setItem(K,V)}catch(_){}
 document.querySelectorAll('.appver').forEach(e=>e.textContent='Version '+V);if(o&&o!==V){const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,520px);background:#1d2622;color:#fff;padding:12px 16px;border-radius:14px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';t.innerHTML='<b style="color:#ffd23f">Neue Version '+V+' installiert!</b><br>'+N.map(x=>'• '+x).join('<br>')+'<br><small style="opacity:.7">Tippen zum Schließen</small>';t.onclick=()=>t.remove();document.body.append(t);setTimeout(()=>t.remove(),12000)}})();</script>
 </body></html>
