@@ -42,11 +42,23 @@ button:focus-visible{outline:3px solid var(--com);outline-offset:2px}
 @media(max-width:700px){#side{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:0;width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#side::-webkit-scrollbar{display:none}}
 #tools{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
 #tools .gb span:after{content:' ▴';font-size:9px}
-#fly{position:fixed;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 96px);left:50%;transform:translateX(-50%);display:none;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px;width:max-content;max-width:calc(100vw - 16px)}
-#fly.open{display:flex}#fly h4{width:100%;margin:0 0 2px 4px;font:700 16px Fredoka,sans-serif}
+#fly{position:fixed;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 100px);left:50%;transform:translateX(-50%);display:none;padding:0;width:max-content;max-width:calc(100vw - 16px);overflow:visible;border-top:4px solid var(--gc,#2f7fd6)}
+#fly.open{display:block;animation:flyIn .16s ease-out}@keyframes flyIn{from{opacity:0;margin-bottom:-8px}to{opacity:1;margin-bottom:0}}
+#fly:after{content:'';position:absolute;left:var(--ax,50%);bottom:-8px;width:14px;height:14px;margin-left:-7px;background:var(--card);transform:rotate(45deg);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+#fly .fh{display:flex;align-items:center;gap:8px;padding:8px 12px 6px;border-bottom:1px solid var(--line)}
+#fly .fh i{width:26px;height:26px;border-radius:8px;background:var(--gc);display:grid;place-items:center;font-style:normal;font-size:15px;color:#fff}
+#fly h4{margin:0;font:700 16px Fredoka,sans-serif;flex:1}#fly .fh small{font-size:11px;color:var(--mute)}
+#fly .fg{display:grid;grid-template-columns:repeat(var(--cols,5),84px);gap:4px;padding:8px;max-height:min(62vh,520px);overflow-y:auto;scrollbar-width:thin}
+#fly .sec{grid-column:1/-1;font:600 11px Rubik,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:4px 4px 0}
 #fly button,#tools button{flex:none;width:72px;padding:2px 2px 4px;border:2px solid transparent;border-radius:10px;background:none;display:flex;flex-direction:column;align-items:center;gap:0}
-#fly button.on{border-color:var(--ink);background:#f1ecdf}#fly button.lock{opacity:.45}
-#fly img{width:48px;height:48px}#fly span{font-size:11px;font-weight:600;line-height:1.15;white-space:nowrap}#fly small{font-size:10px;color:var(--mute);white-space:nowrap}
+#fly button{width:84px!important;padding:6px 2px 6px!important;border-radius:12px!important;position:relative;transition:transform .12s,background .12s,box-shadow .12s;cursor:pointer}
+#fly button:hover{background:#f6f1e4;transform:translateY(-2px);box-shadow:0 4px 10px rgba(29,38,34,.12)}
+#fly button.on{border-color:var(--gc,var(--ink));background:#f1ecdf}#fly button.lock{opacity:.55;filter:grayscale(.7)}#fly button.lock:hover{transform:none;box-shadow:none}
+#fly button.lock:before{content:'🔒';position:absolute;top:4px;right:6px;font-size:11px}
+#fly small{background:#f1ecdf;border-radius:6px;padding:1px 5px;margin-top:2px}#fly button.lock small{background:none}
+#tools .gb.hov{background:#f1ecdf}
+@media (max-width:700px){#fly .fg{grid-template-columns:repeat(var(--colsM,4),74px)}#fly button{width:74px!important}}
+#fly img{width:44px;height:44px}#fly span{font-size:11px;font-weight:600;line-height:1.15;white-space:nowrap}#fly small{font-size:10px;color:var(--mute);white-space:nowrap}
 #tools button.on{border-color:var(--ink);background:#f1ecdf}
 #tools img{width:48px;height:48px}
 #tools span{font-size:11px;font-weight:600;line-height:1.15;white-space:nowrap}
@@ -936,6 +948,9 @@ function elevated(i,x,y){const f=elZ(i),zc=f(.5,.5),d=rampDir(i),m=mask(x,y,j=>!
   if(zc>8){const ps=ax?[[.5,.15],[.5,.85]]:[[.15,.5],[.85,.5]];for(const[u,v]of ps)box(u-.05,v-.05,u+.05,v+.05,0,zc-4,'#c3bfb6');
     ax?box(.42,.08,.58,.92,zc-5,2,'#b3aea4'):box(.08,.42,.92,.58,zc-5,2,'#b3aea4')}
   ZF=f;slab('#9a968e','#b7b2a8',4);highway(m);for(const o2 of[.03,.97]){const a=ax?[P(0,o2,3),P(1,o2,3)]:[P(o2,0,3),P(o2,1,3)],b=ax?[P(0,o2,0),P(1,o2,0)]:[P(o2,0,0),P(o2,1,0)];poly([b[0],b[1],a[1],a[0]],'#d6d2c9')}ZF=null}
+function elevStub(m,zc){const ax=m===5;ZF=null;g.globalAlpha=.2;const o=zc/40;poly([P(.08+o,.08),P(.92+o,.08),P(.92+o,.92),P(.08+o,.92)],'#14280a');g.globalAlpha=1;
+  if(zc>8){const ps=ax?[[.5,.15],[.5,.85]]:[[.15,.5],[.85,.5]];for(const[u,v]of ps)box(u-.05,v-.05,u+.05,v+.05,0,zc-4,'#c3bfb6');ax?box(.42,.08,.58,.92,zc-5,2,'#b3aea4'):box(.08,.42,.92,.58,zc-5,2,'#b3aea4')}
+  ZF=()=>zc;slab('#9a968e','#b7b2a8',4);highway(m);for(const o2 of[.03,.97]){const a=ax?[P(0,o2,3),P(1,o2,3)]:[P(o2,0,3),P(o2,1,3)],b=ax?[P(0,o2,0),P(1,o2,0)]:[P(o2,0,0),P(o2,1,0)];poly([b[0],b[1],a[1],a[0]],'#d6d2c9')}ZF=null}
 function elevated2(){const zf=ZF;ZF=null;for(const u of[.5])box(u-.06,.44,u+.06,.56,0,10,'#c3bfb6');ZF=zf;slab('#9a968e','#b7b2a8',4);highway(5)}
 function uLines(i,x,y){if(!UL[i]&&T[i]!==US)return;const ok=j=>UL[j]||T[j]===US;const c=P(.5,.5);D4.forEach(([dx,dy])=>{if(inb(x+dx,y+dy)&&ok(idx(x+dx,y+dy)))ln(c,P(.5+dx*.5,.5+dy*.5),'#4a8cff',4)});
   if(T[i]===US){g.fillStyle='#fff';g.beginPath();g.arc(c[0],c[1],6*Z,0,7);g.fill();g.fillStyle='#2f5fd8';g.font=`700 ${8*Z}px Rubik,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('U',c[0],c[1])}}
@@ -970,7 +985,7 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
   const VB=vehicles(),L=-RG,H=N+RG,vis=(x,y)=>{const s=iso(x,y);return!(s[0]<-TW*Z*2||s[0]>VW+TW*Z*2||s[1]<-20*Z||s[1]>VH+150*Z)};
   g.setTransform(DPR,0,0,DPR,shx*DPR,shy*DPR);cliff();
   for(let d=2*L;d<2*H-1;d++)for(let X=Math.max(L,d-H+1);X<=Math.min(d-L,H-1);X++){const[x,y]=tu(X,d-X);TX=x;TY=y;if(!vis(x,y))continue;
-    if(!inb(x,y)){const h=rh(x,y);grass(h,sh(GR[h&3],.94));if((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&!(SEAS===3&&TH.snow)&&rh(x>>2,y>>2)%3===0&&!ringStub(x,y)){const fc=TH.id==='med'?['#8a9a4a','#6f7f3a']:rh(x>>2,y>>2)&8?['#d9c45a','#c4ae48']:['#9ab34a','#86a03e'];poly(dia(),fc[0]);for(const o of[.2,.4,.6,.8])ln(P(o,0),P(o,1),fc[1],1)}const st_=ringStub(x,y);if(st_){const m=st_.s%2?5:10;for(const k of st_.ks){if(k==='road'){if(T[st_.e]===HS)avenue(m);else road(m)}else if(k==='hw')highway(m);else rail(m)}}continue}
+    if(!inb(x,y)){const h=rh(x,y);grass(h,sh(GR[h&3],.94));if((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&!(SEAS===3&&TH.snow)&&rh(x>>2,y>>2)%3===0&&!ringStub(x,y)){const fc=TH.id==='med'?['#8a9a4a','#6f7f3a']:rh(x>>2,y>>2)&8?['#d9c45a','#c4ae48']:['#9ab34a','#86a03e'];poly(dia(),fc[0]);for(const o of[.2,.4,.6,.8])ln(P(o,0),P(o,1),fc[1],1)}const st_=ringStub(x,y);if(st_){const m=st_.s%2?5:10;for(const k of st_.ks){if(k==='road'){if(T[st_.e]===HS)avenue(m);else road(m)}else if(k==='hw'){if(!EL[st_.e])highway(m)}else rail(m)}}continue}
     const i=idx(x,y),t=T[i];ground(x,y,BR[i]?WA:t===PART?T[OWN[i]]:t,VR[i],LV[i],i);{const sl=slopeShade(x,y);if(sl)poly(dia(),sl)}
     if(BR[i])bridgeDeck(i,x,y);else if(TN[i]&&t===RO)tunnelPiece(i,x,y);else piece(i,x,y);
     if(overlay===8)poly(dia(),'rgba(12,18,30,.62)');
@@ -986,7 +1001,7 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
     if(sel.has(i)){const c=tl.k==='info'?0:costAt(tl,x,y);poly(dia(),c===-1?'rgba(220,40,30,.45)':tl.k==='doze'?'rgba(255,120,60,.4)':'rgba(255,255,255,.45)')}}
   TX=0;TY=0;g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.5;g.setLineDash([6,5]);g.beginPath();g.moveTo(...iso(0,0));g.lineTo(...iso(N,0));g.lineTo(...iso(N,N));g.lineTo(...iso(0,N));g.closePath();g.stroke();g.setLineDash([]);
   for(let d=2*L;d<2*H-1;d++)for(let X=Math.max(L,d-H+1);X<=Math.min(d-L,H-1);X++){const[x,y]=tu(X,d-X);TX=x;TY=y;if(!vis(x,y))continue;
-    if(!inb(x,y)){const h=rh(x,y);if(TH.id==='nord'&&h%53===0&&!ringStub(x,y)){windmill(h);continue}if(h%4===0&&!ringStub(x,y)&&!((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&rh(x>>2,y>>2)%3===0)){tree(.35,.4,1,h&16);if(h&32)tree(.72,.6,.85,h&8)}continue}
+    if(!inb(x,y)){const h=rh(x,y),sE=ringStub(x,y);if(sE&&sE.ks.includes('hw')&&EL[sE.e]){elevStub(sE.s%2?5:10,elZ(sE.e)(.5,.5));continue}if(TH.id==='nord'&&h%53===0&&!sE){windmill(h);continue}if(h%4===0&&!ringStub(x,y)&&!((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&rh(x>>2,y>>2)%3===0)){tree(.35,.4,1,h&16);if(h&32)tree(.72,.6,.85,h&8)}continue}
     const i=idx(x,y),t=T[i];const vb=VB.get(i);if(vb){for(const f of vb[0])f();TX=x;TY=y}
     if(overlay)g.globalAlpha=.35;FLATZ=th(x+.5,y+.5);
     if(sizeOf(i)>1)bigDraw(i,x,y);
@@ -1180,16 +1195,30 @@ function iconFor0(k,n){const c=document.createElement('canvas');c.width=c.height
   const u=c.toDataURL();[g,Z,ox,oy]=old;return u}
 const ICON={};TOOLS.forEach(t=>ICON[t.k]=iconFor(t.k));
 const RI=TOOLS.findIndex(t=>t.k==='road'),lastIn={1:RI,3:TOOLS.findIndex(t=>t.k==='plant'),4:TOOLS.findIndex(t=>t.k==='police'),5:TOOLS.findIndex(t=>t.k==='park'),6:TOOLS.findIndex(t=>t.k==='museum')};
-let flyG=0;const locked=t=>!SANDBOX&&t.min&&(!st||st.pop<t.min),lab=t=>(locked(t)?'ab '+fmt(t.min)+' Einw.':t.c?fmt(t.c)+' '+CUR:'&nbsp;')+(t.t!==undefined&&t.m==='one'?' · '+SZT(t.t)+'×'+SZT(t.t):'');
+let flyG=0;const locked=t=>!SANDBOX&&t.min&&(!st||st.pop<t.min),lab=t=>(locked(t)?'ab '+fmt(t.min)+' Einw.':t.c?fmt(t.c)+' '+CUR:'&nbsp;')+(t.t!==undefined&&t.m==='one'&&SZT(t.t)>1?' · '+SZT(t.t)+'×'+SZT(t.t):'');
 const btn=(t,i,extra='')=>`<button data-i="${i}" aria-label="${t.n}" ${extra}><img alt="" src="${ICON[t.k]}"><span>${t.n}</span><small>${lab(t)}</small></button>`;
 function drawBar(){let h='';TOOLS.forEach((t,i)=>{if(t.g===0||t.g===2)h+=btn(t,i,`class="${tool===i?'on':''}"`)});
   for(const g of[1,3,4,5,6]){const t=TOOLS[lastIn[g]],on=TOOLS[tool].g===g;h+=`<button class="gb ${on?'on':''}" data-g="${g}" aria-label="${GROUPS[g]}"><img alt="" src="${ICON[t.k]}"><span>${GROUPS[g]}</span><small>${on?TOOLS[tool].n:'&nbsp;'}</small></button>`}
   $('tools').innerHTML=h;if(flyG)drawFly()}
-function drawFly(){$('fly').innerHTML=`<h4>${GROUPS[flyG]}</h4>`+TOOLS.map((t,i)=>t.g===flyG?btn(t,i,`class="${tool===i?'on':''} ${locked(t)?'lock':''}"`):'').join('');$('fly').classList.add('open')}
-function closeFly(){flyG=0;$('fly').classList.remove('open')}
+const GCOL={1:['#2f7fd6','🚦'],3:['#d39b12','⚡'],4:['#d4493a','🏛'],5:['#3c9c48','🌳'],6:['#8a4fb0','🏰']};
+const SECS={1:[['Straßen',['road','main','hw','exit','bridge','tunnel','elev','under']],['Bahn',['rail','station','hbf','freight']],['Nahverkehr',['bus','tram','ul','ust','cable','ferry']],['Groß',['air','harbor']]]};
+function drawFly(){const f=$('fly'),items=TOOLS.map((t,i)=>[t,i]).filter(([t])=>t.g===flyG),B=([t,i])=>btn(t,i,`class="${tool===i?'on':''} ${locked(t)?'lock':''}"`),[gc,ic]=GCOL[flyG]||['#2f7fd6','•'];
+  let body='';const sec=SECS[flyG];if(sec){const used=new Set();for(const[n,ks]of sec){const its=items.filter(([t])=>ks.includes(t.k)).sort((a,b)=>ks.indexOf(a[0].k)-ks.indexOf(b[0].k));if(!its.length)continue;its.forEach(([t])=>used.add(t.k));body+=`<div class="sec">${n}</div>`+its.map(B).join('')}const rest=items.filter(([t])=>!used.has(t.k));if(rest.length)body+=`<div class="sec">Weitere</div>`+rest.map(B).join('')}else body=items.map(B).join('');
+  const n=items.length,cols=Math.min(n,n>12?6:5),open=items.filter(([t])=>!locked(t)).length;
+  f.style.setProperty('--gc',gc);f.style.setProperty('--cols',cols);f.style.setProperty('--colsM',Math.min(n,4));
+  f.innerHTML=`<div class="fh"><i>${ic}</i><h4>${GROUPS[flyG]}</h4><small>${open} von ${n} verfügbar</small></div><div class="fg">${body}</div>`;f.classList.add('open');placeFly()}
+function placeFly(){const f=$('fly'),b=document.querySelector(`#tools .gb[data-g="${flyG}"]`);if(!b||!f.classList.contains('open'))return;const r=b.getBoundingClientRect(),w=f.offsetWidth,cx=r.left+r.width/2,L=Math.max(8+w/2,Math.min(innerWidth-8-w/2,cx));
+  f.style.left=L+'px';f.style.setProperty('--ax',(cx-(L-w/2))+'px');document.querySelectorAll('#tools .gb').forEach(e=>e.classList.toggle('hov',e===b))}
+let flyHold=false,flyT=0;const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function flyLeave(){if(flyHold)return;clearTimeout(flyT);flyT=setTimeout(()=>{if(!flyHold)closeFly()},280)}
+$('tools').addEventListener('mouseover',e=>{if(!hoverOK)return;const b=e.target.closest('.gb');clearTimeout(flyT);if(b){const g=+b.dataset.g;if(flyG!==g){flyHold=false;flyG=g;drawFly()}}else if(flyG&&!flyHold)flyLeave()});
+$('tools').addEventListener('mouseleave',()=>{if(hoverOK)flyLeave()});
+$('fly').addEventListener('mouseenter',()=>clearTimeout(flyT));$('fly').addEventListener('mouseleave',()=>{if(hoverOK)flyLeave()});
+addEventListener('resize',placeFly);
+function closeFly(){flyG=0;flyHold=false;$('fly').classList.remove('open');document.querySelectorAll('#tools .gb.hov').forEach(e=>e.classList.remove('hov'))}
 function setTool(i){if(tool===i&&TOOLS[i].m==='big'){rotAP=(rotAP+1)%4;news('Gedreht ('+(rotAP+1)+' von 4).')}
   tool=i;const g=TOOLS[i].g;if(lastIn[g]!==undefined)lastIn[g]=i;cv.classList.toggle('pan',TOOLS[i].k==='pan');drag=null;pend=null;$('tip').style.display='none';drawBar()}
-$('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){const g=+b.dataset.g;if(flyG===g)closeFly();else{flyG=g;drawFly()}return}closeFly();setTool(+b.dataset.i)});
+$('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){const g=+b.dataset.g;if(flyG===g&&(flyHold||!hoverOK))closeFly();else{flyG=g;flyHold=true;drawFly()}return}closeFly();setTool(+b.dataset.i)});
 $('fly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=TOOLS[+b.dataset.i];if(locked(t)){news(t.n+' gibt es ab '+fmt(t.min)+' Einwohnern.');return}setTool(+b.dataset.i);closeFly()});
 let pend=null;
 function setSpeed(s){speed=s;[...$('speed').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===s))}
@@ -1684,6 +1713,6 @@ requestAnimationFrame(loop);
 </script>
 <script>/* App-Installation (nur auf GitHub Pages) */(()=>{if(!location.hostname.endsWith('github.io'))return;const h=document.head,L=(r,u)=>{const l=document.createElement('link');l.rel=r;l.href=u;h.append(l)};L('manifest','manifest.webmanifest');L('apple-touch-icon','icon-192.png');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.createElement('button');b.textContent='📲 Als App installieren';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;padding:10px 14px;border-radius:12px;border:0;font:600 15px sans-serif;background:#ffd23f;color:#14120c;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer';b.onclick=async()=>{b.remove();ev.prompt();try{await ev.userChoice}catch(_){}ev=null};document.body.append(b);setTimeout(()=>b.remove(),20000)})})();</script>
-<script>/* Versionsanzeige */(()=>{const V='1.34',N=['Neu: Hauptbahnhof (4×2, ab 15.000 Einwohnern) – mehr Züge, großer Einzugsbereich','Neu: Unterführung macht aus einem Bahnübergang eine kreuzungsfreie Strecke','Zug antippen: Kamera fährt mit','Statistik: Bahn-Fahrgäste und Güter pro Monat','Containerzüge zum Hafen, beleuchtete Züge bei Nacht'],K='oppidum-ver';let o=null;try{o=localStorage.getItem(K);localStorage.setItem(K,V)}catch(_){}
+<script>/* Versionsanzeige */(()=>{const V='1.35',N=['Hochstraße bleibt auch hinter der Stadtgrenze oben','Baumenü klappt beim Drüberfahren mit der Maus auf','Schöneres Baumenü: Farben je Gruppe, Abschnitte, Schloss-Symbol für gesperrte Gebäude','Neu: Hauptbahnhof (4×2, ab 15.000 Einwohnern) – mehr Züge, großer Einzugsbereich','Neu: Unterführung macht aus einem Bahnübergang eine kreuzungsfreie Strecke','Zug antippen: Kamera fährt mit','Statistik: Bahn-Fahrgäste und Güter pro Monat','Containerzüge zum Hafen, beleuchtete Züge bei Nacht'],K='oppidum-ver';let o=null;try{o=localStorage.getItem(K);localStorage.setItem(K,V)}catch(_){}
 document.querySelectorAll('.appver').forEach(e=>e.textContent='Version '+V);if(o&&o!==V){const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,520px);background:#1d2622;color:#fff;padding:12px 16px;border-radius:14px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';t.innerHTML='<b style="color:#ffd23f">Neue Version '+V+' installiert!</b><br>'+N.map(x=>'• '+x).join('<br>')+'<br><small style="opacity:.7">Tippen zum Schließen</small>';t.onclick=()=>t.remove();document.body.append(t);setTimeout(()=>t.remove(),12000)}})();</script>
 </body></html>
