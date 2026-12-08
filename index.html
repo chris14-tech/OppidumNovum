@@ -42,6 +42,9 @@ button:focus-visible{outline:3px solid var(--com);outline-offset:2px}
 @media(max-width:700px){#side{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:0;width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#side::-webkit-scrollbar{display:none}}
 #tools{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
 #tools .gb span:after{content:' ▴';font-size:9px}
+#landMap{display:flex;justify-content:center;margin:6px 0 10px}#landMap svg{width:min(300px,80vw);height:auto}.lsub{font-size:13px;color:var(--mute);margin:4px 0 6px}
+#landC{display:grid;grid-template-columns:1fr 1fr;gap:8px}#landC .lc{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px}#landC .lc b{font:700 15px Fredoka,sans-serif}#landC .dots{display:flex;gap:4px}#landC .dots i{width:14px;height:8px;border-radius:4px;background:#e3dccb}#landC .dots i.on{background:#3c9c48}#landC .lc small{color:var(--mute);font-size:12px}#landC button{padding:7px 8px;border-radius:9px;border:0;background:#2f7fd6;color:#fff;font:600 13px Rubik,sans-serif;cursor:pointer}#landC button:disabled{background:#c9c4b8;cursor:default}#landC .lc:hover{border-color:#e7a91a}
+@media (max-width:480px){#landC{grid-template-columns:1fr}}
 #fly{position:fixed;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 100px);left:50%;transform:translateX(-50%);display:none;padding:0;width:max-content;max-width:calc(100vw - 16px);overflow:visible;border-top:4px solid var(--gc,#2f7fd6)}
 #fly.open{display:block;animation:flyIn .16s ease-out}@keyframes flyIn{from{opacity:0;margin-bottom:-8px}to{opacity:1;margin-bottom:0}}
 #fly:after{content:'';position:absolute;left:var(--ax,50%);bottom:-8px;width:14px;height:14px;margin-left:-7px;background:var(--card);transform:rotate(45deg);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -136,7 +139,7 @@ h3.sub{font:700 16px Fredoka,sans-serif;margin:14px 0 4px}.mute{color:var(--mute
     <div id="rci" title="Bedarf: Wohnen, Gewerbe, Industrie"><div><i id="dR" style="background:var(--res)"></i><em>W</em></div><div><i id="dC" style="background:var(--com)"></i><em>G</em></div><div><i id="dI" style="background:var(--ind)"></i><em>I</em></div></div>
   </div>
   <div id="speed" class="card"><button class="btn" data-s="0" aria-label="Pause">❚❚</button><button class="btn" data-s="1" aria-label="Normal">▶</button><button class="btn" data-s="2" aria-label="Schnell">▶▶</button><button class="btn" data-s="3" aria-label="Sehr schnell">▶▶▶</button></div>
-  <div id="side"><button class="btn card" id="bRotL" aria-label="Ansicht nach links drehen">⟲</button><button class="btn card" id="bRotR" aria-label="Ansicht nach rechts drehen">⟳</button><button class="btn card" id="bView">Ansicht: Normal</button><button class="btn card" id="bBudget">Finanzen</button><button class="btn card" id="bNb">Nachbarn</button><button class="btn card" id="bAdv">Ratgeber</button><button class="btn card" id="bPaper">Zeitung</button><button class="btn card" id="bPhoto">Foto</button><button class="btn card" id="bStat">Statistik</button><button class="btn card" id="bUndo" aria-label="Rückgängig">↶</button><button class="btn card" id="bMenu">Menü</button></div>
+  <div id="side"><button class="btn card" id="bRotL" aria-label="Ansicht nach links drehen">⟲</button><button class="btn card" id="bRotR" aria-label="Ansicht nach rechts drehen">⟳</button><button class="btn card" id="bView">Ansicht: Normal</button><button class="btn card" id="bBudget">Finanzen</button><button class="btn card" id="bNb">Nachbarn</button><button class="btn card" id="bLand">🗺 Land</button><button class="btn card" id="bAdv">Ratgeber</button><button class="btn card" id="bPaper">Zeitung</button><button class="btn card" id="bPhoto">Foto</button><button class="btn card" id="bStat">Statistik</button><button class="btn card" id="bUndo" aria-label="Rückgängig">↶</button><button class="btn card" id="bMenu">Menü</button></div>
 </div>
 <div id="mini" class="card" title="Minikarte – klicken zum Springen"><canvas id="miniC" width="384" height="200"></canvas></div><div id="goal" class="card" style="display:none"></div><div id="news"></div>
 <div id="tip" class="card"></div>
@@ -160,6 +163,7 @@ h3.sub{font:700 16px Fredoka,sans-serif;margin:14px 0 4px}.mute{color:var(--mute
 <div id="scRes" class="ov hide"><div class="modal card"><h2 id="scT"></h2><p id="scP"></p><div class="grid"><button class="btn go" id="scGo">Weiterspielen</button><button class="btn" id="scMenu">Zum Menü</button></div></div></div>
 <div id="ask" class="ov hide"><div class="modal card"><h2 id="askT"></h2><p id="askP"></p><ul id="askL"></ul>
   <div class="grid"><button class="btn go" id="askY">Verbinden</button><button class="btn" id="askN">Ablehnen</button></div></div></div>
+<div id="lands" class="ov hide"><div class="modal card" style="width:min(520px,100%)"><button class="x" id="landX" aria-label="Schließen">×</button><h2>Land kaufen</h2><p class="lsub">Deine Stadt kann in jede Richtung um bis zu 5 Gebiete wachsen. Straßen, Bahn und Leitungen darfst du auch ohne Kauf durchs Umland bauen (doppelter Preis) – Zonen und Gebäude nur auf eigenem Land.</p><div id="landMap"></div><div id="landC"></div></div></div>
 <div id="nbs" class="ov hide"><div class="modal card"><button class="x" id="nbX" aria-label="Schließen">×</button><h2>Nachbarstädte</h2>
   <div class="rows" id="nbSum"></div><div id="nbL"></div></div></div>
 <div id="stat" class="ov hide"><div class="modal card wide"><button class="x" id="statX" aria-label="Schließen">×</button><h2>Statistik</h2><div id="statC"></div></div></div>
@@ -186,7 +190,9 @@ h3.sub{font:700 16px Fredoka,sans-serif;margin:14px 0 4px}.mute{color:var(--mute
 <script>
 {
 /* ---------- Grunddaten ---------- */
-const N=96,TW=32,HH=16,APL=12,APS=6;
+const N=176,MG=40,LS=8,TW=32,HH=16,APL=12,APS=6;
+let LAND=[0,0,0,0],ORC=[MG,MG,N-1-MG,N-1-MG];const landUpd=()=>{ORC=[MG-LS*LAND[3],MG-LS*LAND[0],N-1-MG+LS*LAND[1],N-1-MG+LS*LAND[2]]},own=(x,y)=>x>=ORC[0]&&y>=ORC[1]&&x<=ORC[2]&&y<=ORC[3];
+const INFRA=new Set(['road','main','hw','rail','elev','line','pipe','tunnel','exit','under','doze','info','pan','route','dist','ul','tram','dike']);
 const THEMES={
  nord:{id:'nord',n:'Nordeuropa',cur:'€',grass:['#79b552','#74b04e','#7dba57','#72ad4c'],water:['#3a88cf','#3f8fd4','#3784c9','#4192d6'],sand:'#e3d49c',bg:['#bfe3f5','#e8f3e0'],snow:1,church:'Kirche',
    towns:['Altdorf','Bergheim','Seestadt','Waldau','Hafenburg','Lindenfeld','Mühlbach','Steinbrück','Rosental','Kirchberg'],gen:{river:2.6,lakes:2,coast:0,blobs:34,stray:.025,hills:10,hmax:6}},
@@ -271,15 +277,15 @@ const nb4=(i,f)=>{const x=i%N,y=i/N|0,o=[];for(const[dx,dy]of D4){const X=x+dx,Y
 /* ---------- Welt erzeugen ---------- */
 function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const TOWNS=['Altdorf','Bergheim','Seestadt','Waldau','Hafenburg','Lindenfeld','Mühlbach','Steinbrück','Rosental','Kirchberg'];
-function newWorld(seed){
+function newWorld(seed,noRiver){
   const r=rnd(seed);T=new Uint8Array(N*N);LV=new Uint8Array(N*N);VR=new Uint8Array(N*N).map(()=>r()*256|0);BR=new Uint8Array(N*N);XR=new Uint8Array(N*N);
   OWN=new Int32Array(N*N).fill(-1);EL=new Uint8Array(N*N);UL=new Uint8Array(N*N);PI=new Uint8Array(N*N);TM=new Uint8Array(N*N);TN=new Uint8Array(N*N);AL=new Uint8Array(N*N);HP=new Uint8Array(N*N);const a=r()*6,b=r()*6,side=r()<.5;
-  const G2=TH.gen;if(G2.river)for(let i=0;i<N;i++){const c=N*.74+Math.sin(i/11+a)*7+Math.sin(i/4.3+b)*2,w=G2.river+Math.sin(i/7+b)*.8;
+  const G2=TH.gen;if(G2.river&&!noRiver)for(let i=0;i<N;i++){const c=MG+71+Math.sin(i/11+a)*7+Math.sin(i/4.3+b)*2,w=G2.river+Math.sin(i/7+b)*.8;
     for(let j=0;j<N;j++)if(Math.abs(j-c)<w)T[side?idx(i,j):idx(j,i)]=WA}
-  if(G2.coast){const cs=r()*4|0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const d=[y,N-1-x,N-1-y,x][cs],e=[x,y,x,y][cs];if(d<6+Math.sin(e/6+a)*2.5+Math.sin(e/2.3)*1)T[idx(x,y)]=WA}}
-  for(let k=0;k<G2.lakes;k++){const big=TH.id==='usa',lx=8+r()*(N-16),ly=8+r()*N*.4,lr=big?8+r()*4:TH.id==='arab'?2.5+r()*2:4+r()*4;if(Math.hypot(lx-N/2,ly-N/2)<20)continue;
+  if(G2.coast){const cs=r()*4|0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const d=[y,N-1-x,N-1-y,x][cs],e=[x,y,x,y][cs];if(d<MG+6+Math.sin(e/6+a)*2.5+Math.sin(e/2.3)*1)T[idx(x,y)]=WA}}
+  for(let k=0;k<G2.lakes*3;k++){const big=TH.id==='usa',lx=8+r()*(N-16),ly=8+r()*N*.4,lr=big?8+r()*4:TH.id==='arab'?2.5+r()*2:4+r()*4;if(Math.hypot(lx-N/2,ly-N/2)<20)continue;
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){const d=Math.hypot(x-lx,(y-ly)*1.3);if(d<lr+Math.sin(x*.9+y*.7)*1.2)T[idx(x,y)]=WA}}
-  const blobs=[];for(let k=0;k<G2.blobs;k++)blobs.push([r()*N,r()*N,3+r()*8]);
+  const blobs=[];for(let k=0;k<G2.blobs*3;k++)blobs.push([r()*N,r()*N,3+r()*8]);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(T[idx(x,y)])continue;
     for(const[bx,by,br]of blobs){const d=Math.hypot(x-bx,y-by);if(d<br&&r()<1.1-d/br){T[idx(x,y)]=TR;break}}
     if(!T[idx(x,y)]&&r()<G2.stray)T[idx(x,y)]=TR}
@@ -288,7 +294,7 @@ function newWorld(seed){
   for(let y=N/2-7;y<N/2+7;y++)for(let x=N/2-7;x<N/2+7;x++)if(T[idx(x,y)]===TR)T[idx(x,y)]=G;
   genHills(r);
   const names=TH.towns.slice().sort(()=>r()-.5);NB=[0,1,2,3].map(k=>({n:names[k],pop:2000+r()*16000|0,c:{}}));
-  money=20000;month=0;tax=9;CNT={wish:0,evt:0,dis:0};PEDS=[];TAX={r:9,c:9,i:9};LOANS=[];ORD={};TRADE={};MOOD=0;INITF={};PROM=null;INIT=null;DEMO=null;PAPER=[];NLOG=[];dem={r:1,c:.5,i:.8};last={inc:0,trade:0,out:0,p:{}};rank=0;hinted={};asks=[];DIST=[];EVT=null;WISH=[];ROUTES=null;cars=[];trains=[];trams=[];utrains=[];HIST=[];UNDO=[];BOATS=[];
+  LAND=[0,0,0,0];landUpd();money=20000;month=0;tax=9;CNT={wish:0,evt:0,dis:0};PEDS=[];TAX={r:9,c:9,i:9};LOANS=[];ORD={};TRADE={};MOOD=0;INITF={};PROM=null;INIT=null;DEMO=null;PAPER=[];NLOG=[];dem={r:1,c:.5,i:.8};last={inc:0,trade:0,out:0,p:{}};rank=0;hinted={};asks=[];DIST=[];EVT=null;WISH=[];ROUTES=null;cars=[];trains=[];trams=[];utrains=[];HIST=[];UNDO=[];BOATS=[];
   alloc();recalc();stats()}
 function genHills(r){HC=new Float32Array(NC*NC);const dW=new Uint8Array(N*N).fill(99),q=[];for(let i=0;i<N*N;i++)if(T[i]===WA){dW[i]=0;q.push(i)}
   let qi=0;while(qi<q.length){const i=q[qi++];if(dW[i]>=10)continue;for(const j of nb4(i,()=>true))if(dW[j]>dW[i]+1){dW[j]=dW[i]+1;q.push(j)}}
@@ -471,7 +477,8 @@ $('nbL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('bNb').onclick=()=>{nbUI();$('nbs').classList.remove('hide')};$('nbX').onclick=()=>$('nbs').classList.add('hide');
 
 /* ---------- Bauen ---------- */
-function costAt(tool,x,y){const i=idx(x,y),t=T[i];
+function costAt(tool,x,y){if(!own(x,y)){if(!INFRA.has(tool.k))return -1;const c=costAt0(tool,x,y);return c>0?c*2:c}return costAt0(tool,x,y)}
+function costAt0(tool,x,y){const i=idx(x,y),t=T[i];
   if(tool.k==='dist'||tool.k==='route')return 0;
   if(tool.k==='under')return t===RO&&XR[i]===1?tool.c:XR[i]===2?null:-1;
   if(tool.t===FD&&!nearWater(i))return -1;
@@ -987,9 +994,10 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
   const VB=vehicles(),L=-RG,H=N+RG,vis=(x,y)=>{const s=iso(x,y);return!(s[0]<-TW*Z*2||s[0]>VW+TW*Z*2||s[1]<-20*Z||s[1]>VH+150*Z)};
   g.setTransform(DPR,0,0,DPR,shx*DPR,shy*DPR);cliff();
   for(let d=2*L;d<2*H-1;d++)for(let X=Math.max(L,d-H+1);X<=Math.min(d-L,H-1);X++){const[x,y]=tu(X,d-X);TX=x;TY=y;if(!vis(x,y))continue;
-    if(!inb(x,y)){const h=rh(x,y);grass(h,sh(GR[h&3],.94));if((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&!(SEAS===3&&TH.snow)&&rh(x>>2,y>>2)%3===0&&!ringStub(x,y)){const fc=TH.id==='med'?['#8a9a4a','#6f7f3a']:rh(x>>2,y>>2)&8?['#d9c45a','#c4ae48']:['#9ab34a','#86a03e'];poly(dia(),fc[0]);for(const o of[.2,.4,.6,.8])ln(P(o,0),P(o,1),fc[1],1)}const st_=ringStub(x,y);if(st_){const m=st_.s%2?5:10;for(const k of st_.ks){if(k==='road'){if(T[st_.e]===HS)avenue(m);else road(m)}else if(k==='hw'){if(!EL[st_.e])highway(m)}else rail(m)}}continue}
+    if(!inb(x,y)){const h=rh(x,y),eW=idx(Math.max(0,Math.min(N-1,x)),Math.max(0,Math.min(N-1,y)));if(T[eW]===WA&&!BR[eW]&&(x<0||x>=N)!==(y<0||y>=N)){poly(dia(),WC[0]);continue}grass(h,sh(GR[h&3],.94));if((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&!(SEAS===3&&TH.snow)&&rh(x>>2,y>>2)%3===0&&!ringStub(x,y)){const fc=TH.id==='med'?['#8a9a4a','#6f7f3a']:rh(x>>2,y>>2)&8?['#d9c45a','#c4ae48']:['#9ab34a','#86a03e'];poly(dia(),fc[0]);for(const o of[.2,.4,.6,.8])ln(P(o,0),P(o,1),fc[1],1)}const st_=ringStub(x,y);if(st_){const m=st_.s%2?5:10;for(const k of st_.ks){if(k==='road'){if(T[st_.e]===HS)avenue(m);else road(m)}else if(k==='hw'){if(!EL[st_.e])highway(m)}else rail(m)}}continue}
     const i=idx(x,y),t=T[i];ground(x,y,BR[i]?WA:t===PART?T[OWN[i]]:t,VR[i],LV[i],i);{const sl=slopeShade(x,y);if(sl)poly(dia(),sl)}
     if(BR[i])bridgeDeck(i,x,y);else if(TN[i]&&t===RO)tunnelPiece(i,x,y);else piece(i,x,y);
+    if(!own(x,y))poly(dia(),LANDV&&landNext(x,y)>=0?'rgba(255,196,40,.30)':'rgba(16,26,14,.24)');
     if(overlay===8)poly(dia(),'rgba(12,18,30,.62)');
     if(overlay===9){const n2=NOISE[i];if(n2>.04)poly(dia(),`rgba(200,40,170,${Math.min(.75,.15+n2*.8)})`)}
     if(overlay===10&&T[i]===RE&&LV[i]){const h=HAP[i]/100;poly(dia(),`rgba(${Math.round(230-h*170)},${Math.round(60+h*150)},70,.6)`)}
@@ -1001,7 +1009,7 @@ function render(){LW=[];LG=[];const shx=shake>0?(Math.random()-.5)*10*Math.min(1
       if(PI[i]||t===WW||t===WP||t===WT){const ok=j=>PI[j]||T[j]===WW||T[j]===WP||T[j]===WT,c=P(.5,.5);D4.forEach(([dx,dy])=>{if(inb(x+dx,y+dy)&&ok(idx(x+dx,y+dy)))ln(c,P(.5+dx*.5,.5+dy*.5),'#4fc3ff',3.5)});g.fillStyle='#4fc3ff';g.beginPath();g.arc(c[0],c[1],2.2*Z,0,7);g.fill()}}
     if(overlay&&overlay<5){const c=ovCol(i,t);if(c)poly(dia(),c)}
     if(sel.has(i)){const c=tl.k==='info'?0:costAt(tl,x,y);poly(dia(),c===-1?'rgba(220,40,30,.45)':tl.k==='doze'?'rgba(255,120,60,.4)':'rgba(255,255,255,.45)')}}
-  TX=0;TY=0;g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.5;g.setLineDash([6,5]);g.beginPath();g.moveTo(...iso(0,0));g.lineTo(...iso(N,0));g.lineTo(...iso(N,N));g.lineTo(...iso(0,N));g.closePath();g.stroke();g.setLineDash([]);
+  TX=0;TY=0;g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.5;g.setLineDash([6,5]);g.beginPath();g.moveTo(...iso(0,0));g.lineTo(...iso(N,0));g.lineTo(...iso(N,N));g.lineTo(...iso(0,N));g.closePath();g.globalAlpha=.5;g.stroke();g.globalAlpha=1;g.strokeStyle='rgba(255,236,170,.9)';g.lineWidth=2.2;g.setLineDash([9,6]);g.beginPath();g.moveTo(...iso(ORC[0],ORC[1]));g.lineTo(...iso(ORC[2]+1,ORC[1]));g.lineTo(...iso(ORC[2]+1,ORC[3]+1));g.lineTo(...iso(ORC[0],ORC[3]+1));g.closePath();g.stroke();g.setLineDash([]);
   for(let d=2*L;d<2*H-1;d++)for(let X=Math.max(L,d-H+1);X<=Math.min(d-L,H-1);X++){const[x,y]=tu(X,d-X);TX=x;TY=y;if(!vis(x,y))continue;
     if(!inb(x,y)){const h=rh(x,y),sE=ringStub(x,y),rE=ringEl(x,y);if(rE>=0){elevStub(elOut(rE)&5?5:10,ELH);continue}if(TH.id==='nord'&&h%53===0&&!sE){windmill(h);continue}if(h%4===0&&!ringStub(x,y)&&!((TH.id==='nord'||TH.id==='usa'||TH.id==='med')&&rh(x>>2,y>>2)%3===0)){tree(.35,.4,1,h&16);if(h&32)tree(.72,.6,.85,h&8)}continue}
     const i=idx(x,y),t=T[i];const vb=VB.get(i);if(vb){for(const f of vb[0])f();TX=x;TY=y}
@@ -1315,12 +1323,23 @@ $('budget').addEventListener('change',e=>{const o=e.target.dataset.ord,t2=e.targ
 /* ---------- Speichern / Menü ---------- */
 const KEY='neustadt-v1',REGK='oppidum-region',ACHK='oppidum-ach';const slotKey=k=>KEY+(k?'-'+k:'');
 const regGet=()=>{try{return JSON.parse(localStorage.getItem(REGK))||{}}catch(e){return{}}};
-function save(auto){try{const R2=regGet();R2[SLOT]={n:name,p:st.pop,reg:TH.id,m:month};localStorage.setItem(REGK,JSON.stringify(R2));localStorage.setItem(slotKey(SLOT),JSON.stringify({name,T:[...T],LV:[...LV],VR:[...VR],BR:[...BR],XR:[...XR],OWN:[...OWN],EL:[...EL],UL:[...UL],PI:[...PI],TM:[...TM],TN:[...TN],AL:[...AL],HP:[...HP],N,NB,HIST,dayT,dayOn,disOn,wxOn,SCN,DIST,EVT,WISH,SEED,SANDBOX,CNT,TAX,LOANS,ORD,TRADE,MOOD,INITF,PROM,DEMO,PAPER:PAPER.slice(-3),REG:TH.id,HC:HC?[...HC]:null,money,month,tax,rank,cam:[ox,oy,Z]}));if(!auto)$('msg').textContent='Gespeichert (in diesem Browser).';$('bLoad').disabled=false}catch(e){if(!auto)$('msg').textContent='Speichern geht hier leider nicht.'}}
-function load(){try{const d=JSON.parse(localStorage.getItem(slotKey(SLOT))),M=Math.round(Math.sqrt(d.T.length));applyTheme(d.REG||'nord');selReg=TH.id;
-  if(M!==N){newWorld(Math.random()*1e9|0);HC=new Float32Array(NC*NC);const off=(N-M)>>1;for(let y=0;y<M;y++)for(let x=0;x<M;x++){const o=y*M+x,i=idx(x+off,y+off);T[i]=d.T[o];LV[i]=d.LV[o];VR[i]=d.VR[o];BR[i]=d.BR?d.BR[o]:0;XR[i]=d.XR?d.XR[o]:0}d.cam=null}
+function migrate(d,M){const off=(N-M)>>1,rm=v=>v==null||v<0?v:idx(v%M+off,(v/M|0)+off);
+  const arrs={T,LV,VR,BR,XR,EL,UL,PI,TM,TN,AL,HP};for(let y=0;y<M;y++)for(let x=0;x<M;x++){const o=y*M+x,i=idx(x+off,y+off);for(const k in arrs)arrs[k][i]=d[k]?d[k][o]:0;OWN[i]=d.OWN?rm(d.OWN[o]):-1}
+  if(d.HC){const MC=M+1,nh=HC;for(let gy=0;gy<NC;gy++)for(let gx=0;gx<NC;gx++){const ox2=gx-off,oy2=gy-off,cx=Math.max(0,Math.min(M,ox2)),cy=Math.max(0,Math.min(M,oy2)),dd=Math.max(Math.abs(ox2-cx),Math.abs(oy2-cy)),w=Math.min(1,dd/12);nh[gy*NC+gx]=d.HC[cy*MC+cx]*(1-w)+nh[gy*NC+gx]*w}}
+  else HC.fill(0);
+  if(d.DIST)for(const r of d.DIST){r.x0+=off;r.x1+=off;r.y0+=off;r.y1+=off}if(d.WISH)for(const w of d.WISH)w.i=rm(w.i);if(d.EVT&&d.EVT.pos!=null)d.EVT.pos=rm(d.EVT.pos);if(d.DEMO&&d.DEMO.pos!=null)d.DEMO.pos=rm(d.DEMO.pos);
+  const sides=[[0,-1],[1,0],[0,1],[-1,0]];for(let pass=0;pass<2;pass++)for(let s=0;s<4;s++){const[dx,dy]=sides[s];for(let k=0;k<M;k++){const ex=s===0||s===2?off+k:s===1?off+M-1:off,ey=s===1||s===3?off+k:s===0?off:off+M-1,e=idx(ex,ey),t=T[e];
+    if(pass===0){if(t!==WA||BR[e])continue;for(let j=1;j<=off;j++){const q=idx(ex+dx*j,ey+dy*j);T[q]=WA;BR[q]=0;LV[q]=0}}
+    else{const tt=(t===RO||t===HS||t===AB)?t:(t===RA||XR[e])?RA:0,el=EL[e];if(!tt&&!el)continue;for(let j=1;j<=off;j++){const q=idx(ex+dx*j,ey+dy*j);if(tt){if(T[q]===WA)BR[q]=1;T[q]=tt;LV[q]=0;OWN[q]=-1}if(el)EL[q]=1}}}}
+  NEARW=null}
+function pkA(a,raw){const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let o;if(raw)o=u;else{const r=[];for(let k=0;k<u.length;){const v=u[k];let n=1;while(n<256&&k+n<u.length&&u[k+n]===v)n++;r.push(n-1,v);k+=n}o=Uint8Array.from(r)}let s='';for(let k=0;k<o.length;k+=8192)s+=String.fromCharCode.apply(null,o.subarray(k,k+8192));return(raw?'b:':'r:')+btoa(s)}
+function upA(v,C){if(v==null)return null;if(typeof v!=='string')return C.from(v);const b=atob(v.slice(2)),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);let o=u;if(v[0]==='r'){let n=0;for(let k=0;k<u.length;k+=2)n+=u[k]+1;o=new Uint8Array(n);let p=0;for(let k=0;k<u.length;k+=2){o.fill(u[k+1],p,p+u[k]+1);p+=u[k]+1}}return new C(o.buffer)}
+function save(auto){try{const R2=regGet();R2[SLOT]={n:name,p:st.pop,reg:TH.id,m:month};localStorage.setItem(REGK,JSON.stringify(R2));localStorage.setItem(slotKey(SLOT),JSON.stringify({name,T:pkA(T),LV:pkA(LV),VR:pkA(VR,1),BR:pkA(BR),XR:pkA(XR),OWN:pkA(OWN),EL:pkA(EL),UL:pkA(UL),PI:pkA(PI),TM:pkA(TM),TN:pkA(TN),AL:pkA(AL),HP:pkA(HP),N,LAND,NB,HIST,dayT,dayOn,disOn,wxOn,SCN,DIST,EVT,WISH,SEED,SANDBOX,CNT,TAX,LOANS,ORD,TRADE,MOOD,INITF,PROM,DEMO,PAPER:PAPER.slice(-3),REG:TH.id,HC:HC?pkA(HC,1):null,money,month,tax,rank,cam:[ox,oy,Z]}));if(!auto)$('msg').textContent='Gespeichert (in diesem Browser).';$('bLoad').disabled=false}catch(e){if(!auto)$('msg').textContent='Speichern geht hier leider nicht.'}}
+function load(){try{const d=JSON.parse(localStorage.getItem(slotKey(SLOT)));for(const k of['T','LV','VR','BR','XR','EL','UL','PI','TM','TN','AL','HP'])if(d[k]!=null)d[k]=upA(d[k],Uint8Array);if(d.OWN!=null)d.OWN=upA(d.OWN,Int32Array);if(d.HC!=null)d.HC=upA(d.HC,Float32Array);const M=d.N||Math.round(Math.sqrt(d.T.length));applyTheme(d.REG||'nord');selReg=TH.id;
+  if(M!==N){newWorld(Math.random()*1e9|0,true);migrate(d,M);d.cam=null}
   else{T=Uint8Array.from(d.T);LV=Uint8Array.from(d.LV);VR=Uint8Array.from(d.VR);BR=d.BR?Uint8Array.from(d.BR):new Uint8Array(N*N);XR=d.XR?Uint8Array.from(d.XR):new Uint8Array(N*N);
     HC=d.HC?Float32Array.from(d.HC):new Float32Array(NC*NC);OWN=d.OWN?Int32Array.from(d.OWN):new Int32Array(N*N).fill(-1);EL=d.EL?Uint8Array.from(d.EL):new Uint8Array(N*N);UL=d.UL?Uint8Array.from(d.UL):new Uint8Array(N*N);PI=d.PI?Uint8Array.from(d.PI):new Uint8Array(N*N);TM=d.TM?Uint8Array.from(d.TM):new Uint8Array(N*N);TN=d.TN?Uint8Array.from(d.TN):new Uint8Array(N*N);AL=d.AL?Uint8Array.from(d.AL):new Uint8Array(N*N);HP=d.HP?Uint8Array.from(d.HP):new Uint8Array(N*N);NB=d.NB||NB}
-  if(!NB)NB=TOWNS.slice(0,4).map(n=>({n,pop:6000,c:{}}));money=d.money;month=d.month;tax=d.tax;rank=d.rank||0;SCN=d.SCN||null;DIST=d.DIST||[];EVT=d.EVT||null;WISH=d.WISH||[];SEED=d.SEED||0;SANDBOX=!!d.SANDBOX;CNT=d.CNT||{wish:0,evt:0,dis:0};TAX=d.TAX||{r:d.tax,c:d.tax,i:d.tax};LOANS=d.LOANS||[];ORD=d.ORD||{};TRADE=d.TRADE||{};MOOD=d.MOOD||0;INITF=d.INITF||{};PROM=d.PROM||null;DEMO=d.DEMO||null;PAPER=d.PAPER||[];NEARW=new Uint8Array(N*N).fill(99);{const q=[];for(let i=0;i<N*N;i++)if(T[i]===WA){NEARW[i]=0;q.push(i)}let qi=0;while(qi<q.length){const i=q[qi++];if(NEARW[i]>=12)continue;for(const j of nb4(i,()=>true))if(NEARW[j]>NEARW[i]+1){NEARW[j]=NEARW[i]+1;q.push(j)}}}SEAS=-1;HIST=d.HIST||[];dayT=d.dayT??.32;dayOn=d.dayOn??true;disOn=d.disOn??true;wxOn=d.wxOn??true;$('optWx').checked=wxOn;BOATS=[];$('optDay').checked=dayOn;$('optDis').checked=disOn;UNDO=[];name=d.name||'OppidumNovum';
+  if(!NB)NB=TOWNS.slice(0,4).map(n=>({n,pop:6000,c:{}}));LAND=d.LAND||[0,0,0,0];landUpd();money=d.money;month=d.month;tax=d.tax;rank=d.rank||0;SCN=d.SCN||null;DIST=d.DIST||[];EVT=d.EVT||null;WISH=d.WISH||[];SEED=d.SEED||0;SANDBOX=!!d.SANDBOX;CNT=d.CNT||{wish:0,evt:0,dis:0};TAX=d.TAX||{r:d.tax,c:d.tax,i:d.tax};LOANS=d.LOANS||[];ORD=d.ORD||{};TRADE=d.TRADE||{};MOOD=d.MOOD||0;INITF=d.INITF||{};PROM=d.PROM||null;DEMO=d.DEMO||null;PAPER=d.PAPER||[];NEARW=new Uint8Array(N*N).fill(99);{const q=[];for(let i=0;i<N*N;i++)if(T[i]===WA){NEARW[i]=0;q.push(i)}let qi=0;while(qi<q.length){const i=q[qi++];if(NEARW[i]>=12)continue;for(const j of nb4(i,()=>true))if(NEARW[j]>NEARW[i]+1){NEARW[j]=NEARW[i]+1;q.push(j)}}}SEAS=-1;HIST=d.HIST||[];dayT=d.dayT??.32;dayOn=d.dayOn??true;disOn=d.disOn??true;wxOn=d.wxOn??true;$('optWx').checked=wxOn;BOATS=[];$('optDay').checked=dayOn;$('optDis').checked=disOn;UNDO=[];name=d.name||'OppidumNovum';
   upgradeOld();dem={r:.5,c:.3,i:.3};hinted={};asks=[];cars=[];trains=[];trams=[];utrains=[];CAB=[];alloc();recalc();stats();demand();budget();money-=last.inc+last.trade-last.out;
   if(d.cam)[ox,oy,Z]=d.cam;else center();seasonUpd();taxUI();$('nameIn').value=name;return true}catch(e){return false}}
 function hasSave(){try{return!!localStorage.getItem(slotKey(SLOT))}catch(e){return false}}
@@ -1329,6 +1348,23 @@ function regionNB(){const R2=regGet();let k=0;for(let s2=0;s2<4;s2++){if(s2===SL
 function pickSeed(){const v=parseInt($('seedIn').value,10);return isFinite(v)&&v>0?v:(Math.random()*9e8|0)+1e5}
 $('bLoad').disabled=!hasSave();
 function rotateView(dir){const w=pickC(VW/2,VH/2);ROT=(ROT+dir+4)%4;const[X,Y]=rotF(w[0],w[1]);ox=VW/2-(X-Y)*TW*Z;oy=VH/2-(X+Y)*HH*Z+th(w[0],w[1])*HV*Z;miniDraw()}
+let LANDV=false,LANDH=-1;
+function landPrice(){const n=LAND.reduce((a,b)=>a+b,0);return Math.round(12000*Math.pow(1.38,n)/500)*500}
+function landNeed(){const n=LAND.reduce((a,b)=>a+b,0);return n<2?0:1200*(n-1)}
+function landStrip(s){const[x0,y0,x1,y1]=ORC;return s===0?[x0,y0-LS,x1,y0-1]:s===1?[x1+1,y0,x1+LS,y1]:s===2?[x0,y1+1,x1,y1+LS]:[x0-LS,y0,x0-1,y1]}
+function landNext(x,y){for(let s=0;s<4;s++){if(LAND[s]>=5||(LANDH>=0&&LANDH!==s))continue;const[a,b,c,e]=landStrip(s);if(x>=a&&x<=c&&y>=b&&y<=e)return s}return -1}
+function landUI(){const k=300/N,P2=(x,y)=>[((x-y)*k/2+150).toFixed(1),((x+y)*k/4+4).toFixed(1)],poly2=(x0,y0,x1,y1,f,st)=>`<polygon points="${[P2(x0,y0),P2(x1,y0),P2(x1,y1),P2(x0,y1)].map(p=>p.join(',')).join(' ')}" fill="${f}" ${st||''}/>`;
+  let svg=`<svg viewBox="0 0 300 160">`+poly2(0,0,N,N,'#cfd8c4','stroke="#9aa58f"');
+  for(let s=0;s<4;s++)if(LAND[s]<5){const[a,b,c,e]=landStrip(s);svg+=poly2(a,b,c+1,e+1,LANDH===s?'#f2b630':'#f6d77a',`data-s="${s}"`)}
+  svg+=poly2(ORC[0],ORC[1],ORC[2]+1,ORC[3]+1,'#7cc76a','stroke="#2f6b2a" stroke-width="1.5"');
+  const lab=[[N/2,-6],[N+8,N/2],[N/2,N+8],[-8,N/2]];for(let s=0;s<4;s++){const q=P2(...lab[s]);svg+=`<text x="${q[0]}" y="${q[1]}" font-size="9" text-anchor="middle" fill="#55604f" font-family="Rubik,sans-serif">${(NB&&NB[s]?NB[s].n:'')}</text>`}
+  $('landMap').innerHTML=svg+'</svg>';
+  const pr=landPrice(),nd=landNeed();
+  $('landC').innerHTML=[0,1,2,3].map(s=>{const full=LAND[s]>=5,ok=!full&&money>=pr&&st.pop>=nd;return`<div class="lc" data-s="${s}"><b>Richtung ${NB&&NB[s]?NB[s].n:'Rand'}</b><div class="dots">${[0,1,2,3,4].map(k=>`<i class="${k<LAND[s]?'on':''}"></i>`).join('')}</div><small>${full?'Alle 5 Gebiete gekauft':`Gebiet ${LAND[s]+1} von 5 · ${LS} Felder breit`}</small>${full?'':`<small>${fmt(pr)} €${nd?` · ab ${fmt(nd)} Einwohnern`:''}</small><button data-buy="${s}" ${ok?'':'disabled'}>${st.pop<nd?'Noch zu wenig Einwohner':money<pr?'Zu wenig Geld':'Kaufen'}</button>`}</div>`}).join('')}
+function buyLand(s){const pr=landPrice();if(LAND[s]>=5||money<pr||st.pop<landNeed())return;money-=pr;LAND[s]++;landUpd();sfx&&sfx('build');news(`Neues Land Richtung ${NB[s].n} gekauft! Die Stadtgrenze ist gewachsen.`);miniDraw();landUI();save(true)}
+$('bLand').onclick=()=>{LANDV=true;landUI();$('lands').classList.remove('hide')};$('landX').onclick=()=>{LANDV=false;LANDH=-1;$('lands').classList.add('hide')};
+$('landC').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(b)buyLand(+b.dataset.buy)});
+$('landC').addEventListener('mouseover',e=>{const c=e.target.closest('.lc');const h=c?+c.dataset.s:-1;if(h!==LANDH){LANDH=h;landUI()}});
 function center(){Z=VW<700?.7:.9;ox=VW/2;oy=VH/2-N*HH*Z}
 function regUI(){const old=TH.id;$('regs').innerHTML=Object.values(THEMES).map(t=>{applyTheme(t.id,1);const c=document.createElement('canvas');c.width=c.height=96;const o=[g,Z,ox,oy];g=c.getContext('2d');Z=1.15;ox=48;oy=94-HH*2*Z-4;TX=0;TY=0;
     poly(dia(),t.oasis?t.oasis[0]:GR[0]);building(RE,1,5);tree(.12,.85,.6,0);const u=c.toDataURL();[g,Z,ox,oy]=o;return`<button data-r="${t.id}" class="${t.id===selReg?'on':''}"><img alt="" src="${u}">${t.n}</button>`}).join('');applyTheme(old,1)}
@@ -1630,7 +1666,8 @@ $('scens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(playing&&scArm!==sc.id){scArm=sc.id;$('msg').textContent=`„${sc.n}“ startet eine neue Stadt. Nochmal tippen zum Starten.`;return}scArm=null;startScen(sc)});
 /* Minikarte */
 const MM=document.createElement('canvas');MM.width=2*N;MM.height=N;let mmT=0;
-function mmCol(i){const t=T[i];if(EL[i])return[140,140,140];if(t===WA&&!BR[i])return hexRGB(WC[0]);if(t===TR)return TH.id==='arab'?[110,150,70]:[40,100,45];if(t===G)return hexRGB(SEAS===3&&TH.snow?'#e8edf0':TH.oasis&&NEARW&&NEARW[i]<=2?TH.oasis[0]:GR[0]);
+function mmCol(i){const c=mmCol0(i);return own(i%N,i/N|0)?c:[c[0]*.62|0,c[1]*.62|0,c[2]*.62|0]}
+function mmCol0(i){const t=T[i];if(EL[i])return[140,140,140];if(t===WA&&!BR[i])return hexRGB(WC[0]);if(t===TR)return TH.id==='arab'?[110,150,70]:[40,100,45];if(t===G)return hexRGB(SEAS===3&&TH.snow?'#e8edf0':TH.oasis&&NEARW&&NEARW[i]<=2?TH.oasis[0]:GR[0]);
   if(cls(i)||isRail(i))return[90,90,96];if(t===RE)return LV[i]?[200,90,70]:[150,210,130];if(t===CO)return LV[i]?[70,120,200]:[150,190,235];if(t===IN)return LV[i]?[200,160,40]:[235,215,140];if(t===PA)return[120,200,90];return[170,165,155]}
 const hexRGB=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
 function miniDraw(){if(!T||getComputedStyle($('mini')).display==='none')return;const x2=MM.getContext('2d'),im=x2.createImageData(2*N,N),d=im.data;
@@ -1715,6 +1752,6 @@ requestAnimationFrame(loop);
 </script>
 <script>/* App-Installation (nur auf GitHub Pages) */(()=>{if(!location.hostname.endsWith('github.io'))return;const h=document.head,L=(r,u)=>{const l=document.createElement('link');l.rel=r;l.href=u;h.append(l)};L('manifest','manifest.webmanifest');L('apple-touch-icon','icon-192.png');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.createElement('button');b.textContent='📲 Als App installieren';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;padding:10px 14px;border-radius:12px;border:0;font:600 15px sans-serif;background:#ffd23f;color:#14120c;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer';b.onclick=async()=>{b.remove();ev.prompt();try{await ev.userChoice}catch(_){}ev=null};document.body.append(b);setTimeout(()=>b.remove(),20000)})})();</script>
-<script>/* Versionsanzeige */(()=>{const V='1.36',N=['Winter: Zonen (Wohnen, Gewerbe, Industrie) sind im Schnee deutlich besser zu sehen','Hochstraße bleibt hinter der Stadtgrenze oben – auch ohne Autobahn-Anschluss beim Nachbarn','Baumenü klappt beim Drüberfahren mit der Maus auf','Schöneres Baumenü: Farben je Gruppe, Abschnitte, Schloss-Symbol für gesperrte Gebäude','Neu: Hauptbahnhof (4×2, ab 15.000 Einwohnern) – mehr Züge, großer Einzugsbereich','Neu: Unterführung macht aus einem Bahnübergang eine kreuzungsfreie Strecke','Zug antippen: Kamera fährt mit','Statistik: Bahn-Fahrgäste und Güter pro Monat','Containerzüge zum Hafen, beleuchtete Züge bei Nacht'],K='oppidum-ver';let o=null;try{o=localStorage.getItem(K);localStorage.setItem(K,V)}catch(_){}
+<script>/* Versionsanzeige */(()=>{const V='1.37',N=['Neu: Land kaufen – je Himmelsrichtung 5 Gebiete (Knopf „🗺 Land“)','Die Karte ist jetzt viel größer: Umland rund um die Stadt, Flüsse fließen weiter','Straßen, Bahn und Leitungen darf man durchs Umland bauen (doppelter Preis)','Alte Spielstände: Straßen, Bahnen und Flüsse am Rand werden automatisch bis zum neuen Rand verlängert','Winter: Zonen im Schnee gut sichtbar','Spielstände brauchen weniger Speicher'],K='oppidum-ver';let o=null;try{o=localStorage.getItem(K);localStorage.setItem(K,V)}catch(_){}
 document.querySelectorAll('.appver').forEach(e=>e.textContent='Version '+V);if(o&&o!==V){const t=document.createElement('div');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,520px);background:#1d2622;color:#fff;padding:12px 16px;border-radius:14px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';t.innerHTML='<b style="color:#ffd23f">Neue Version '+V+' installiert!</b><br>'+N.map(x=>'• '+x).join('<br>')+'<br><small style="opacity:.7">Tippen zum Schließen</small>';t.onclick=()=>t.remove();document.body.append(t);setTimeout(()=>t.remove(),12000)}})();</script>
 </body></html>
